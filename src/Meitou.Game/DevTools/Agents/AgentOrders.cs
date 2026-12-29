@@ -2180,6 +2180,37 @@ sealed class AgentOrders(PlayerInterface player)
         "putdown", out message);
 
     /// <summary>
+    /// The <c>spar</c> command: the first selected character challenges the one <paramref name="args"/> names.
+    /// </summary>
+    public bool ControlSpar(IReadOnlyList<string> args, out string message)
+    {
+        if (args.Count != 1 || !TryParseCharacter(args[0], out var target))
+        {
+            message = "usage: spar <id>|accept";
+            return false;
+        }
+
+        return ControlOrder(w => new Simulation.Combat.SparCommand(w[0], target) { Tick = player.Session.CommandTick }, "spar", out message);
+    }
+
+    /// <summary>
+    /// The command of the <c>coalition</c> control command's <paramref name="args"/>; null when they name none.
+    /// </summary>
+    public SimCommand? ControlCoalition(IReadOnlyList<string> args)
+    {
+        var viewer = player.Session.CurrentSnapshot.Viewer;
+        long tick = player.Session.CommandTick;
+        return (args.Count, args.Count > 0 ? args[0] : "") switch
+        {
+            (2, "create") => new Simulation.Factions.CoalitionCreateCommand(args[1]) { Tick = tick },
+            (2, "invite") when TryParseCharacter(args[1], out var id) && ControlCharacter(id) is { } c => new Simulation.Factions.CoalitionInviteCommand(c.Faction) { Tick = tick },
+            (1, "accept") when viewer.CoalitionInvites.Count > 0 => new Simulation.Factions.CoalitionRespondCommand(viewer.CoalitionInvites[0].CoalitionId, true) { Tick = tick },
+            (1, "leave") => new Simulation.Factions.CoalitionLeaveCommand { Tick = tick },
+            _ => null,
+        };
+    }
+
+    /// <summary>
     /// Takes the carried bodies to the nearest free cage.
     /// </summary>
     public bool ControlCage(out string message) => ControlOrder(w => new Simulation.Crime.PutInCageOrder(w) { Tick = player.Session.CommandTick },

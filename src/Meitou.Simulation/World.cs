@@ -322,7 +322,7 @@ public sealed partial class World : IDisposable
             CombatHitObservers, CombatHitFilters, TradePriceFilters, StockFillFilters, TradeObservers, CombatSpeedFilters, ArmourFilters,
             CombatDefenceObservers, StorageHooks, ItemUseObservers, GoodsTakenObservers, TownSwitchObservers,
             RaidObservers, RelationObservers, DeathObservers, PlatoonObservers, OffscreenFightRules, ExperienceFilters,
-            CrimeObservers, BountyPaymentObservers, BountyPaymentRules, NeedRateFilters, HealthObservers, StateObservers, DialogueChoiceObservers,
+            CrimeObservers, BountyPaymentObservers, BountyPaymentRules, CombatExperienceFilters, NeedRateFilters, HealthObservers, StateObservers, DialogueChoiceObservers,
             RemovalVetoes, ItemCreatedObservers, CombatEngageFilters, BlowReactionFilters, CombatDefenceFilters, ArrangeFilters,
             TargetScoreFilters, DitchItemFilters, BedFilters, BedRestFilters, InventoryAccessFilters, JobScoreFilters, PartMaxFilters,
             GroundItemMoveObservers, ContainerSectionRules, ProductionHolds, TownBuildingObservers, SpawnCustomizers, SpawnObservers, IdleSeats,
@@ -1229,6 +1229,11 @@ public sealed partial class World : IDisposable
     /// The systems that may refuse a bounty payment (<see cref="Crime.IBountyPaymentRule"/>).
     /// </summary>
     internal Crime.BountyPaymentRules BountyPaymentRules { get; } = new();
+
+    /// <summary>
+    /// The systems scaling the combat experience of a pair (<see cref="Combat.ICombatExperienceFilter"/>).
+    /// </summary>
+    internal Combat.CombatExperienceFilters CombatExperienceFilters { get; } = new();
     /// <summary>
     /// The systems asked about the rates of characters' needs (<see cref="Bodies.INeedRateFilter"/>).
     /// </summary>

@@ -840,6 +840,41 @@ sealed class AgentPlay(GameHost host)
             if (Loaded(con)) Result(con, host.Player.AgentOrders.ControlCage(out string m), m);
         });
 
+        add("spar", "spar <id>|accept", "the lead challenges another clan's fighter to spar, or takes the challenge it was sent", (args, con) =>
+        {
+            if (!Loaded(con)) return;
+            var viewer = host.Session.CurrentSnapshot.Viewer;
+            if (args.Count == 1 && args[0] == "accept")
+            {
+                foreach (var o in viewer.CarryOffers)
+                {
+                    if (!o.Sparring || o.TargetFaction != viewer.Faction || o.Expires == 0) continue;
+                    host.Player.Say(new Simulation.Combat.SparCommand(o.Carrier, o.Target, true, o.Expires) { Tick = host.Session.CommandTick });
+                    Result(con, true, "accept sent");
+                    return;
+                }
+
+                Result(con, false, "refused: no challenge waits for this player");
+                return;
+            }
+
+            Result(con, host.Player.AgentOrders.ControlSpar(args, out string m), m);
+        });
+
+        add("coalition", "coalition create <name>|invite <character id>|accept|leave", "the group commands of the Diplomacy window", (args, con) =>
+        {
+            if (!Loaded(con)) return;
+            Simulation.SimCommand? command = host.Player.AgentOrders.ControlCoalition(args);
+            if (command is null)
+            {
+                Result(con, false, "usage: coalition create <name>|invite <character id>|accept|leave (accept needs an invitation)");
+                return;
+            }
+
+            host.Player.Say(command);
+            Result(con, true, "sent");
+        });
+
         add("getout", "getout", "the selected prisoners get out of their unlocked cage", (_, con) =>
         {
             if (Loaded(con)) Result(con, host.Player.AgentOrders.ControlGetOut(out string m), m);

@@ -207,6 +207,8 @@ print one line every 5 s (seated, refused, closed, frames, KB/s a bot, failed fr
 | `putdown` | `putdown` |
 | `cage` | `cage` (take whom they carry to the nearest free cage) |
 | `getout` | `getout` (a prisoner leaves its unlocked cage) |
+| `spar` | `spar <id>\|accept` (challenge another clan's fighter, or take its challenge) |
+| `coalition` | `coalition create <name>\|invite <character id>\|accept\|leave` |
 | `restart-clan` | `restart-clan` (the pause menu's Restart on a clans server, unasked: the old characters die) |
 | `quickload` | `quickload [name [reset]]` |
 | `quicksave` | `quicksave [name]` |

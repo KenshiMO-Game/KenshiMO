@@ -64,7 +64,7 @@ public sealed partial class CombatSystem
     void ApplyMassCombat(World world, in Effect e)
     {
         if (world.Characters.Cold(e.Target) is { Stats: { } asked })
-            _xp.MassCombat(asked, world.Players.Sparring.XpFactor(world, e.Source, e.Target));
+            _xp.MassCombat(asked, world.CombatExperienceFilters.Scale(world, e.Source, e.Target));
     }
 
     /// <summary>
@@ -75,7 +75,7 @@ public sealed partial class CombatSystem
         if (world.Characters.Cold(e.Target) is not { Stats: not null, Race: not null, Fighter: not null, Medical: not null } dc) return;
 
         int attacker = e.Arg - 1;
-        float xpScale = attacker >= 0 ? world.Players.Sparring.XpFactor(world, e.Target, attacker) : 1;
+        float xpScale = attacker >= 0 ? world.CombatExperienceFilters.Scale(world, attacker, e.Target) : 1;
         DodgeXp(world, e.Target, dc, e.Position.X, dodged: e.Position.Y > 0, xpScale);
     }
 
@@ -155,7 +155,7 @@ public sealed partial class CombatSystem
                 ReportDefence(world, a, d, seq, blow, CombatDefenceKind.Blocked, ac, dc, tech);
                 return;
             case BlowOutcome.Dodged:
-                float dodgeXpScale = world.Players.Sparring.XpFactor(world, a, d);
+                float dodgeXpScale = world.CombatExperienceFilters.Scale(world, a, d);
                 aSlot.Evaded++;
                 dSlot.Dodges++;
                 GainCombatXp(world, a, d, ac, dc, XpEvent.Event6, null, xpScale: dodgeXpScale);
@@ -215,7 +215,7 @@ public sealed partial class CombatSystem
         aSlot.Parried++;
         dSlot.Blocks++;
         dSlot.ReactCheckTick = now + 1;
-        float xpScale = world.Players.Sparring.XpFactor(world, a, d);
+        float xpScale = world.CombatExperienceFilters.Scale(world, a, d);
         GainCombatXp(world, a, d, ac, dc, XpEvent.GlancingHit, XpEvent.Defended, xpScale: xpScale);
 
         // A dodge technique that counts as a block (the base game's "Dodge back" rows are flagged both) is silent: it looks like a dodge, and
@@ -271,7 +271,7 @@ public sealed partial class CombatSystem
         // towards +X).
         var toAttacker = new Vector2(prev[a].Position.X - prev[d].Position.X, prev[a].Position.Z - prev[d].Position.Z);
         dSlot.HitBehind = toAttacker.X * StrictMathF.Sin(prev[d].Yaw) + toAttacker.Y * StrictMathF.Cos(prev[d].Yaw) < 0;
-        float xpScale = world.Players.Sparring.XpFactor(world, a, d);
+        float xpScale = world.CombatExperienceFilters.Scale(world, a, d);
         var (knockout, death) = HitEvents(world, d, dc, medical, dc.Race!, part, events, table.IdOf(a), xpScale);
         if (ShackledKnockOut(world, a, seq, blow, d, dc, medical, ctx)) knockout = true;
 

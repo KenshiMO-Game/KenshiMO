@@ -719,6 +719,12 @@ type 1000 (VARIABLE) refuse a mod as taken by `BFrizz_Extra_Extensions` ([dialog
   Engine API, not in the original. **Observed** by a scratch run (not in the repo; a 1-against-2 fight, `Fight` asks only): an unchanged answer
   keeps hash and log and is asked the same on 1 and 4 threads; lowering one candidate's score changes the pick, the same on 4 threads; a throw or
   a NaN or infinite answer keeps the scores, is asked in one tick and is hashed.
+- **Combat experience:** a registered system implementing `ICombatExperienceFilter` (`Meitou.Simulation.Combat`) is asked `Scale(World, CharacterId
+  attacker, CharacterId defender, float scale)` for every blow that lands, is blocked or is dodged and every bolt that hits, before either side's
+  gains: the answer multiplies all that both learn from it, a knock-out's toughness included. `scale` comes with the sparring multiplier in.
+  `IExperienceFilter` does not know the opponent; this does. Toughness from getting up, a shooter's own reload and aim, and a lost limb have no
+  opponent and are not asked. Any thread, quick, a pure read; a throw or a negative or not finite answer keeps the scale, drops the filter from the
+  next tick and is hashed. Engine API of the KenshiMO fork, not in the original (`CombatExperienceFilterTests`).
 - **Refusing a bounty payment:** a registered system implementing `IBountyPaymentRule` (`Meitou.Simulation.Crime`) is asked before each native
   payment, serially and in system order: `Refuse(World, in BountyPayment)` returns null to let it be paid, or the line the player reads. A refused
   bounty stays unclaimed. It only reads the world; a throw disables it for that world and is hashed. Engine API of the KenshiMO fork, not in the
