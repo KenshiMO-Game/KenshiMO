@@ -98,7 +98,7 @@ sealed class SpeechBubbles(PlayerInterface player)
         if (entry is not null) alpha *= ChatLog.SpeechAlphaOf(entry);
         if (alpha <= 0 || player.Project(head) is not { } at) return null;
 
-        var text = SpeechText(bubble, entry is null ? bubble.Text : MyGuiColours.Literal(bubble.Text));
+        var text = SpeechText(bubble, entry is null ? ServerTexts.Of(bubble.Text) : MyGuiColours.Literal(bubble.Text));
         float w = (text.Width + 4) / 0.855556f, h = MathF.Max(text.Height / 0.75f, player.Height * 0.0222222f);
         float gap = entry is null ? 0 : player.StealthView.TagClearance(who);
         if (anchor != who) gap += player.StealthView.TagClearance(anchor);

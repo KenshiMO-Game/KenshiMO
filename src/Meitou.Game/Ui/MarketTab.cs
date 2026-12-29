@@ -74,6 +74,7 @@ sealed class MarketTab(PlayerInterface player)
         if (player.Viewer.Store is not { } store || command != "/" + store.Command) return false;
 
         ShowStore = true;
+        player.Chat.Menus.PutAway();
         player.FaithfulScreens.SetTab("overview", "TabsMain", Index);
         player.FaithfulScreens.Open("overview");
         return true;

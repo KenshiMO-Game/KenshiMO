@@ -40,6 +40,14 @@ Addresses are `kenshi_x64.exe` (1.0.68).
   folder's copy replaces `data/`'s.
 - **Observed**: `factionNames.txt`, `tips_DE.txt` and `translated.txt` are not read by the game.
 
+## Server texts
+
+KenshiMO fork only. A server sends notices, dialogue, menus and names as finished text in its own language, and tells that language with its world
+settings (protocol 9160). `ServerTexts` on the client finds the message (`{1}`) or record text (`/TOKEN/`) each was written from and writes it again
+in the player's language; one it does not recognise shows as it came. KenshiMO's own texts are Spanish with English in
+`Localisation/kenshimo/kenshimo.po`. The player's language is `UserConfig.Language` (Settings > Interface > Language), over `settings.cfg`;
+`--language <code>` sets it for one run.
+
 ## Meitou implementation
 
 - `GameLanguage.Detect` applies the rules above; Meitou also accepts a code it has built-in texts for (`MeitouTranslations.HasEmbedded`)

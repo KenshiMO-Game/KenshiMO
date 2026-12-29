@@ -10,7 +10,7 @@ namespace Meitou.Data;
 /// All game records after applying the files of a load order, with the merge rules in docs/formats/fcs-mod.md ("Merging"): the game's own loader
 /// rules, which differ from the editor's in places.
 /// </summary>
-public sealed class GameDatabase
+public sealed partial class GameDatabase
 {
     #region Records
 
@@ -237,7 +237,10 @@ public sealed class GameDatabase
         Version++;
         Translations.Add(fileName);
         while (loader.Next() is { } source)
+        {
+            if (fileName == "es_ES.translation" && source.Name == "El Meollob") source.Name = "The Hub";   // Kenshi's own slip
             ApplyTranslated(source, fileName);
+        }
         ReportLoad(loader, fileName, path);
     }
 

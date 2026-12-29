@@ -507,6 +507,7 @@ public sealed class ReplicaLink : IDisposable
                     return false;
                 case ServerMessage.WorldSettings:
                     Volatile.Write(ref _worldSettings, _reader.ReadString());
+                    Localisation.ServerTexts.Use(_reader.ReadString() ?? "");
                     return false;
                 case ServerMessage.ServerRules:
                     Volatile.Write(ref _serverRules, HubProtocol.ReadServerRules(_reader));

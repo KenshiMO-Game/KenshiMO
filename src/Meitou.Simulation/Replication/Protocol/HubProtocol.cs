@@ -1092,8 +1092,9 @@ public static class HubProtocol
     /// Version 9158 is the KenshiMO fork's 158: the menus a server offers a player (<see cref="Player.SeatView.Menus"/>, command 9000). The 9 keeps it
     /// apart from the original's versions, whose clients and servers do not understand it.
     /// Version 9159 adds the store a server runs for a player (<see cref="Player.SeatView.Store"/>, command 9001).
+    /// Version 9160 tells the server's language with its world settings (<see cref="Localisation.ServerTexts"/>).
     /// </summary>
-    public const int Version = 9159;
+    public const int Version = 9160;
 
     /// <summary>
     /// Refusal reason when the server has reached <see cref="Hub.HubSettings.MaxPlayers"/>.
@@ -1446,6 +1447,7 @@ public static class HubProtocol
     {
         writer.WriteByte((byte)ServerMessage.WorldSettings);
         writer.WriteString(json);
+        writer.WriteString(Localisation.Loc.Language.Code);
     }
 
     /// <summary>

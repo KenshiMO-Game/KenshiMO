@@ -42,6 +42,11 @@ public static class Loc
     public static bool Translating => s_catalog.Count > 0 || s_meitou.Count > 0;
 
     /// <summary>
+    /// The messages of the language chosen, by their English.
+    /// </summary>
+    internal static IEnumerable<KeyValuePair<string, string>> Messages() => s_catalog.Messages.Concat(s_meitou.Messages);
+
+    /// <summary>
     /// Selects the language of <paramref name="install"/> (stored in its settings.cfg as the original does, <see cref="GameLanguage.StoreChoice"/>)
     /// and loads its message catalog.
     /// </summary>
@@ -79,7 +84,14 @@ public static class Loc
     /// <summary>
     /// <paramref name="english"/> in the active language, before the mods' text sources.
     /// </summary>
-    static string Translated(string english) => !Translating ? english : s_catalog.Find(english) ?? s_meitou.Find(english) ?? english;
+    static string Translated(string english)
+    {
+        if (!Translating) return english;
+
+        // a text the game's own translation leaves in English ("Off") may have one of Meitou's
+        string? game = s_catalog.Find(english);
+        return game is not null && game != english ? game : s_meitou.Find(english) ?? game ?? english;
+    }
 
     /// <summary>
     /// <paramref name="english"/> under the message context <paramref name="context"/> in the active language, before the mods' text sources: the

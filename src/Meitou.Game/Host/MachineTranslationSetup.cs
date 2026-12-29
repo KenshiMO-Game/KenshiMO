@@ -28,6 +28,17 @@ static class MachineTranslationSetup
             "Українська", "Polski", "Čeština", "Türkçe", "Nederlands", "Svenska", "Magyar", "Română", "ไทย", "Tiếng Việt", "Bahasa Indonesia"];
 
     /// <summary>
+    /// The languages the game itself comes in, for its Language setting: "" the Kenshi install's, then each with built-in texts.
+    /// </summary>
+    internal static readonly string[] GameLanguages = [.. Languages.Where(c => c.Length == 0 || c == GameLanguage.DefaultCode || MeitouTranslations.HasEmbedded(c))];
+
+    /// <summary>
+    /// The names of <see cref="GameLanguages"/>.
+    /// </summary>
+    internal static IReadOnlyList<string> GameLanguageNames() =>
+        [.. GameLanguages.Select(c => c.Length == 0 ? Loc.Tr("As in Kenshi") : Names[Array.IndexOf(Languages, c) - 1])];
+
+    /// <summary>
     /// The services, by the Interface page's choice.
     /// </summary>
     internal static readonly TranslatorKind[] Kinds =

@@ -302,10 +302,10 @@ public sealed class ReplicaSessionEvents(Func<long> shownTick) : ISessionEvents
     }
 
     /// <inheritdoc />
-    public IReadOnlyList<string> TakeMessages() => TakeAll(_messages, (MessageWorldEvent e) => e.Text);
+    public IReadOnlyList<string> TakeMessages() => TakeAll(_messages, (MessageWorldEvent e) => ServerTexts.Of(e.Text));
 
     /// <inheritdoc />
-    public IReadOnlyList<SaidLine> TakeSaid() => TakeAll(_said, (SaidWorldEvent e) => e.Line);
+    public IReadOnlyList<SaidLine> TakeSaid() => TakeAll(_said, (SaidWorldEvent e) => e.Line with { Owner = ServerTexts.Of(e.Line.Owner), Text = ServerTexts.Of(e.Line.Text) });
 
     /// <inheritdoc />
     public IReadOnlyList<KnockoutNotice> TakeKnockouts() => TakeAll(_knockouts, (KnockoutWorldEvent e) => e.Notice);

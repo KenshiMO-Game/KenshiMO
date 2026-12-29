@@ -247,7 +247,7 @@ sealed class CharacterEditorPanel(PlayerInterface player)
         Editor = new EditorSession(kind, listed, animals, surgeon, paid)
         {
             AnyCharacter = anyCharacter,
-            SpawnTowns = kind == EditKind.Creation && player.Viewer.SpawnTowns is { Count: > 1 } towns ? new SpawnTownPicker(towns) : null,
+            SpawnTowns = kind == EditKind.Creation && player.Viewer.SpawnTowns is { Count: > 1 } towns ? new SpawnTownPicker([.. towns.Select(ServerTexts.Of)]) : null,
         };
         player.FaithfulScreens.ClearSelection("editor", "SpawnTown");
         Previews.Clear();

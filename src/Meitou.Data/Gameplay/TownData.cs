@@ -79,6 +79,16 @@ public sealed record TownData
     public required string Name { get; init; }
 
     /// <summary>
+    /// The data files' name when set apart from <see cref="Name"/>; null: the same.
+    /// </summary>
+    readonly string? _baseName;
+
+    /// <summary>
+    /// The name in the data files (<see cref="GameRecord.BaseName"/>): to find a town by its English name in any language.
+    /// </summary>
+    public string BaseName { get => _baseName ?? Name; init => _baseName = value; }
+
+    /// <summary>
     /// The TOWN whose name <see cref="Name"/> is, which its shown text is asked under; null: <see cref="Id"/>.
     /// </summary>
     public string? NameRecord { get; init; }
@@ -258,6 +268,7 @@ public sealed record TownData
         {
             Id = r.StringId,
             Name = r.Name,
+            BaseName = r.BaseName,
             Type = type,
             Faction = faction.Count > 0 ? faction[0].TargetStringId : null,
             IsPublic = r.GetBool("is public"),

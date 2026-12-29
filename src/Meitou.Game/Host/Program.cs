@@ -113,6 +113,7 @@ static class Program
         // A play bench reads the saved settings but never writes them: what it changes for the run is not the player's.
         var config = game.Benchmark is null ? UserConfig.Load(readOnly: game.PlayBench is not null) : UserConfig.ForBenchmark();
         if (PrepareJoin(game, world, config) is { } joinExit) return joinExit;
+        GameLanguage.Chosen = game.Language ?? (config.Language.Length > 0 ? config.Language : null);
         Loc.Use(install);   // the language of settings.cfg: texts from locale/<code>/LC_MESSAGES/main.mo (docs/formats/localisation.md)
         MachineTranslationSetup.Apply(config);   // the player's own translation service and chat translation choices (Interface settings)
         if (CheckSteamTransport(game, world) is { } steamExit) return steamExit;

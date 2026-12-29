@@ -167,9 +167,9 @@ sealed class DialogueWindow(PlayerInterface player)
     {
         if (player.Session.CurrentSnapshot.Conversation is not { } talk) return;
 
-        b.Text["NpcName"] = talk.SpeakerName;
+        b.Text["NpcName"] = ServerTexts.Of(talk.SpeakerName);
         b.Text["PlayerName"] = talk.PlayerName;
-        b.Text["NpcDialog"] = talk.Text;
+        b.Text["NpcDialog"] = ServerTexts.Of(talk.Text);
         b.Properties["NpcDialog"] = new Dictionary<string, string> { ["Static"] = "true", ["WordWrap"] = "true", ["TextAlign"] = "Left Top" };
 
         // A line longer than the NPC box scrolls under the EditBox's own bar (the original grows the frame instead); each new line starts at the top.
@@ -208,7 +208,7 @@ sealed class DialogueWindow(PlayerInterface player)
     internal IReadOnlyList<string> Choices(ConversationView talk)
     {
         var replies = ModReplies(talk);
-        return replies.Count == 0 ? talk.Choices : [.. talk.Choices, .. replies.Select(r => r.Text)];
+        return [.. talk.Choices.Select(ServerTexts.Of), .. replies.Select(r => r.Text)];
     }
 
     /// <summary>

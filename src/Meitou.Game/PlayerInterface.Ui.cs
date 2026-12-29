@@ -519,14 +519,14 @@ sealed partial class PlayerInterface
     /// <paramref name="name"/> itself when no mod adds a source or no world is loaded.
     /// </summary>
     internal string ShownName(string what, string record, string name) =>
-        ShownText.Any && PopulationOf?.Invoke() is { } d ? d.Db.ShownName(what, record, name) : name;
+        ShownText.Any && PopulationOf?.Invoke() is { } d ? d.Db.ShownName(what, record, name) : ServerTexts.Name(name);
 
     /// <summary>
     /// As <see cref="ShownName(string, string, string)"/>, for one character's name: <paramref name="character"/> its lasting id (0: none known),
     /// <paramref name="place"/> where it is shown.
     /// </summary>
     internal string ShownName(string what, string record, string name, ulong character, ShownPlace place) =>
-        ShownText.Any && PopulationOf?.Invoke() is { } d ? d.Db.ShownName(what, record, name, character, place) : name;
+        ShownText.Any && PopulationOf?.Invoke() is { } d ? d.Db.ShownName(what, record, name, character, place) : ServerTexts.Name(name);
 
     /// <summary>
     /// Character <paramref name="c"/>'s name as shown at <paramref name="place"/> (<see cref="ShownName(string, string, string)"/>, with the record
@@ -559,7 +559,7 @@ sealed partial class PlayerInterface
     internal string? ShownFactionName(int faction)
     {
         var name = FactionName?.Invoke(faction);
-        if (name is null || !ShownText.Any) return name;
+        if (name is null || !ShownText.Any) return name is null ? null : ServerTexts.Of(name);
 
         return PopulationOf?.Invoke() is { } d && d.Relations.Knows(faction)
             ? d.ShownFactionName(faction, name)
@@ -590,7 +590,7 @@ sealed partial class PlayerInterface
     /// </summary>
     internal string ShownFactionName(string name)
     {
-        if (!ShownText.Any || PopulationOf?.Invoke() is not { } d) return name;
+        if (!ShownText.Any || PopulationOf?.Invoke() is not { } d) return ServerTexts.Of(name);
 
         string record = "";
         foreach (var f in d.Factions)

@@ -1487,6 +1487,11 @@ sealed class UserConfig
     [BenchmarkNeutral]
     public string MachineTranslationLanguage { get; set; } = "";
     /// <summary>
+    /// The language of the game and its interface (a locale code such as <c>es_ES</c>); "" the Kenshi install's.
+    /// </summary>
+    [BenchmarkNeutral]
+    public string Language { get; set; } = "";
+    /// <summary>
     /// The machine translation service's address ("" its own: LibreTranslate's on this computer, Google's, Azure's global one).
     /// </summary>
     [BenchmarkNeutral]

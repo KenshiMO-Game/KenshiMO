@@ -27,13 +27,25 @@ sealed class SeatMenuWindow(PlayerInterface player)
         foreach (var menu in viewer.Menus)
         {
             if (menu.Prompt <= 0 || _prompted.GetValueOrDefault(menu.Command) == menu.Prompt) continue;
-            if (player.Frontend.PendingConfirmation is not null) return;
+            if (player.Frontend.PendingConfirmation is not null || player.FaithfulScreens.OpenScreens.Count > 0) return;
             if (player.ContextMenuWindow.OpenMenu is { } open && (!ReferenceEquals(open, _shown.Drawn) || _shown.Command != menu.Command)) return;
 
             _prompted[menu.Command] = menu.Prompt;
             Show(menu);
             return;
         }
+    }
+
+    /// <summary>
+    /// Puts away the menu this opened, for a window that opens over it; a menu the server asked to show comes back once that closes.
+    /// </summary>
+    internal void PutAway()
+    {
+        if (_shown.Drawn is null || !ReferenceEquals(player.ContextMenuWindow.OpenMenu, _shown.Drawn)) return;
+
+        player.ContextMenuWindow.OpenMenu = null;
+        _prompted.Remove(_shown.Command);
+        _shown = default;
     }
 
     /// <summary>
@@ -53,8 +65,8 @@ sealed class SeatMenuWindow(PlayerInterface player)
     void Show(SeatMenu menu)
     {
         var at = new System.Numerics.Vector2(Math.Max(0, player.Width / 2 - 260), player.Height / 4);
-        List<(string Caption, Action Give)> rows = [.. menu.Options.Select(o => (o.Caption, (Action)(() => Choose(menu, o))))];
-        player.ContextMenuWindow.OpenMenu = new(menu.Title, at, rows) { MinimumWidth = 520 };
+        List<(string Caption, Action Give)> rows = [.. menu.Options.Select(o => (ServerTexts.Of(o.Caption), (Action)(() => Choose(menu, o))))];
+        player.ContextMenuWindow.OpenMenu = new(ServerTexts.Of(menu.Title), at, rows) { MinimumWidth = 520 };
         _shown = (player.ContextMenuWindow.OpenMenu, menu.Command);
     }
 
@@ -74,6 +86,6 @@ sealed class SeatMenuWindow(PlayerInterface player)
 
         void Send() => player.Say(new SeatMenuCommand(menu.Command, option.Id) { Tick = player.Session.CommandTick });
         if (option.Confirm.Length == 0) Send();
-        else player.Confirm(menu.Title, option.Confirm, Send);
+        else player.Confirm(ServerTexts.Of(menu.Title), ServerTexts.Of(option.Confirm), Send);
     }
 }

@@ -106,7 +106,7 @@ internal sealed class MeitouDialogueWindow
         }
 
         var npcWellR = new UiRect(rightX, headR.Y + headH + 6f * s, rightColW, npcWellH);
-        DrawNpcLine(canvas, talk.Text, npcWellR, s);
+        DrawNpcLine(canvas, ServerTexts.Of(talk.Text), npcWellR, s);
 
         // Divider rule between NPC and Player halves
         float divY = topY + topSectionH + 8f * s;
@@ -149,7 +149,7 @@ internal sealed class MeitouDialogueWindow
         }
 
         float px = 14.5f * s;
-        string name = canvas.Renderer.FitText(talk.SpeakerName, MathF.Max(20f, closeR.X - headR.X - 18f * s), px, 0.5f * s, uppercase: true);
+        string name = canvas.Renderer.FitText(ServerTexts.Of(talk.SpeakerName), MathF.Max(20f, closeR.X - headR.X - 18f * s), px, 0.5f * s, uppercase: true);
         canvas.Renderer.DrawText(name, headR.X + 10f * s, headR.Y + (headR.Height - canvas.Renderer.LineHeight(px)) * 0.5f,
             px, canvas.Tokens.Secondary, 0.5f * s);
         return false;

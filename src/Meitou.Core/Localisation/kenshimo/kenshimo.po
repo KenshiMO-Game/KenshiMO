@@ -1,0 +1,283 @@
+# Textos que el servidor de KenshiMO escribe en español, con su inglés (para jugadores en otro idioma).
+# Al cambiar un texto del plugin, cambia aquí su plantilla: {1}, {2}... son los huecos; "num" marca cantidades con miles.
+msgid ""
+msgstr "Content-Type: text/plain; charset=UTF-8\n"
+
+msgid "Has muerto. Reapareces en {1} s; lo que llevabas queda donde has caído."
+msgstr "You died. You respawn in {1} s; what you carried stays where you fell."
+
+msgid "Reapareces en {1}."
+msgstr "You respawn in {1}."
+
+msgid "Reapareces en {1}. Tus cosas quedan 24 h donde caíste, marcado en tu mapa. Cualquiera puede llevárselas."
+msgstr "You respawn in {1}. Your things stay 24 h where you fell, marked on your map. Anyone can take them."
+
+msgid "Aquí caíste"
+msgstr "You fell here"
+
+msgid "{1} está preso en {2}. Sale en {3} como mucho, también si te desconectas."
+msgstr "{1} is in prison in {2}. Out in {3} at most, even if you disconnect."
+
+msgid "{1} está preso. Sale en {2} como mucho, también si te desconectas."
+msgstr "{1} is in prison. Out in {2} at most, even if you disconnect."
+
+msgid "{1} está preso en {2}. Sale en {3} como mucho."
+msgstr "{1} is in prison in {2}. Out in {3} at most."
+
+msgid "{1} está preso. Sale en {2} como mucho."
+msgstr "{1} is in prison. Out in {2} at most."
+
+msgid "Has cumplido y la celda está abierta. Sal andando, o quédate dentro {1} min para morir y reaparecer sin tus cosas."
+msgstr "You served your time and the cell is open. Walk out, or stay inside for {1} min to die and respawn without your things."
+
+msgid "Queda 1 min: sal de la celda o mueres y reapareces en tu ciudad."
+msgstr "1 min left: leave the cell, or you die and respawn in your town."
+
+msgid "{1} queda libre."
+msgstr "{1} is free."
+
+msgid "{1} queda libre. Quien te cogió no puede tocarte durante {2} h, salvo que le ataques."
+msgstr "{1} is free. Whoever caught you cannot touch you for {2} h, unless you attack them."
+
+msgid "No cobras por alguien de tu grupo."
+msgstr "You are not paid for someone of your own group."
+
+msgid "Visto en {1} hace {2} min."
+msgstr "Seen in {1} {2} min ago."
+
+msgid "Nadie lo ha visto en una ciudad."
+msgstr "Nobody has seen them in a town."
+
+msgid "Se busca a {1}: {2} cats. {3} Entrégalo vivo en una comisaría."
+msgstr "{1} is wanted: {2} cats. {3} Hand them in alive at a police station."
+
+msgid "Cada jugador tiene su propia facción. Para jugar juntos, formad un grupo. Para cambiar, usa Restart: pierdes el personaje."
+msgstr "Each player has their own faction. To play together, form a group. To change, use Restart: you lose the character."
+
+msgid "Eres independiente: no perteneces a ninguna nación."
+msgstr "You are independent: you belong to no nation."
+
+msgid "Perteneces a: {1}."
+msgstr "You belong to: {1}."
+
+msgid "Protección de novato: {1} h de juego sin PvP."
+msgstr "Newcomer protection: {1} h of play without PvP."
+
+msgid "Se acabó tu protección de novato: fuera de las zonas seguras pueden atacarte."
+msgstr "Your newcomer protection is over: outside the safe zones you can be attacked."
+
+msgid "{1} te perdona: relación {2}."
+msgstr "{1} forgives you: relation {2}."
+
+msgid "{1} ya no te considera enemigo."
+msgstr "{1} no longer sees you as an enemy."
+
+msgid "{1} te considera enemigo."
+msgstr "{1} sees you as an enemy."
+
+msgid "Has matado a uno de los tuyos. {1}: relación {2}."
+msgstr "You killed one of your own. {1}: relation {2}."
+
+msgid "Has atacado a uno de los tuyos. {1}: relación {2}."
+msgstr "You attacked one of your own. {1}: relation {2}."
+
+msgid "Has matado a uno de los tuyos. {1}: relación {2}, recompensa por ti {3} cats."
+msgstr "You killed one of your own. {1}: relation {2}, bounty on you {3} cats."
+
+msgid "Has atacado a uno de los tuyos. {1}: relación {2}, recompensa por ti {3} cats."
+msgstr "You attacked one of your own. {1}: relation {2}, bounty on you {3} cats."
+
+msgid "Zona segura ({1})."
+msgstr "Safe zone ({1})."
+
+msgid "PvP libre: aquí te protege ser novato."
+msgstr "Free PvP: here you are protected as a newcomer."
+
+msgid "PvP libre: cualquier jugador puede atacarte."
+msgstr "Free PvP: any player can attack you."
+
+msgid "Es de tu grupo."
+msgstr "They are in your group."
+
+msgid "Eres novato: todavía no puedes hacer eso a otro jugador."
+msgstr "You are a newcomer: you cannot do that to another player yet."
+
+msgid "Lo encerraste hace poco: tú y tu grupo no podéis tocarlo todavía."
+msgstr "You locked them up recently: you and your group cannot touch them yet."
+
+msgid "Es novato: está protegido."
+msgstr "They are a newcomer: they are protected."
+
+msgid "Zona segura: aquí no puedes hacer eso a otro jugador."
+msgstr "Safe zone: you cannot do that to another player here."
+
+msgid "Reino Shek"
+msgstr "Shek Kingdom"
+
+msgid "Nación Sagrada"
+msgstr "Holy Nation"
+
+msgid "Puedes elegir un oficio. Escribe /oficios en el chat."
+msgstr "You can choose a trade. Type /oficios in chat."
+
+msgid "Puedes elegir {1} oficios. Escribe /oficios en el chat."
+msgstr "You can choose {1} trades. Type /oficios in chat."
+
+msgid "✓ {1}. Podrás dejarlo en {2}"
+msgstr "✓ {1}. You can leave it in {2}"
+
+msgid "✓ {1}. Pulsa para dejarlo"
+msgstr "✓ {1}. Click to leave it"
+
+msgid "¿Dejar {1}? Conservas el nivel, pero subirá mucho más despacio."
+msgstr "Leave {1}? You keep the level, but it will rise much more slowly."
+
+msgid "¿Elegir {1}? No podrás dejarlo hasta dentro de {2} días."
+msgstr "Choose {1}? You cannot leave it for {2} days."
+
+msgid "Oficios: puedes elegir {1}"
+msgstr "Trades: you can choose {1}"
+
+msgid "Tus oficios"
+msgstr "Your trades"
+
+msgid "{1} días"
+msgstr "{1} days"
+
+msgid "Has dejado {1}. Puedes elegir otro oficio."
+msgstr "You left {1}. You can choose another trade."
+
+msgid "Ahora eres {1}. Te queda uno por elegir."
+msgstr "You are now: {1}. You have one more to choose."
+
+msgid "Ahora eres {1}. Te quedan {2} por elegir."
+msgstr "You are now: {1}. You have {2} more to choose."
+
+msgid "Ahora eres {1}. Los demás oficios te subirán mucho más despacio."
+msgstr "You are now: {1}. The other trades will rise much more slowly."
+
+msgid "Mercado"
+msgstr "Market"
+
+msgid "Mercado de {1}"
+msgstr "{1} market"
+
+msgid "Mercado: cobras {1,num} cats por tus ventas."
+msgstr "Market: you receive {1,num} cats for your sales."
+
+msgid "Mercado de {1}: nadie recogió {2} y se ha perdido."
+msgstr "{1} market: nobody picked up {2} and it is lost."
+
+msgid "Hay mercado en {1}."
+msgstr "There is a market in {1}."
+
+msgid "{1} ({2} a la venta)"
+msgstr "{1} ({2} for sale)"
+
+msgid "{1} no puede comerciar ahora."
+msgstr "{1} cannot trade now."
+
+msgid "En combate no se puede comerciar."
+msgstr "You cannot trade in combat."
+
+msgid "{1}, quedan {2}"
+msgstr "{1}, {2} left"
+
+msgid "{1}, sin vender, recógelo en {2}"
+msgstr "{1}, unsold, pick it up within {2}"
+
+msgid "Ya no llevas eso."
+msgstr "You no longer carry that."
+
+msgid "El precio mínimo es {1,num} cats, lo que vale en el juego."
+msgstr "The lowest price is {1,num} cats, its value in the game."
+
+msgid "No puedes tener más de {1} ventas a la vez."
+msgstr "You cannot have more than {1} sales at once."
+
+msgid "Pones a la venta {1} en {2}, a {3,num} cats."
+msgstr "You put up {1} for sale in {2}, at {3,num} cats."
+
+msgid "Pones a la venta {1} en {2}, a {3,num} cats cada uno."
+msgstr "You put up {1} for sale in {2}, at {3,num} cats each."
+
+msgid "Eso ya no está a la venta."
+msgstr "That is no longer for sale."
+
+msgid "No te llega el dinero."
+msgstr "You do not have enough money."
+
+msgid "El juego ya no conoce {1}."
+msgstr "The game no longer knows {1}."
+
+msgid "A {1} no le cabe {2}."
+msgstr "{1} has no room for {2}."
+
+msgid "Recoges {1}."
+msgstr "You pick up {1}."
+
+msgid "Recoges {1}. El resto no cabe."
+msgstr "You pick up {1}. There is no room for the rest."
+
+msgid "Compras {1} por {2,num} cats."
+msgstr "You buy {1} for {2,num} cats."
+
+msgid "Compras {1} por {2,num} cats. El resto no cabe."
+msgstr "You buy {1} for {2,num} cats. There is no room for the rest."
+
+msgid "Minero"
+msgstr "Miner"
+
+msgid "Minero: minar y trabajo manual"
+msgstr "Miner: mining and manual work"
+
+msgid "Herrero"
+msgstr "Weaponsmith"
+
+msgid "Herrero: armas y ballestas"
+msgstr "Weaponsmith: weapons and crossbows"
+
+msgid "Armero"
+msgstr "Armourer"
+
+msgid "Armero: armaduras y ropa"
+msgstr "Armourer: armour and clothes"
+
+msgid "Ingeniero"
+msgstr "Engineer"
+
+msgid "Ingeniero: construir, reparar e investigar"
+msgstr "Engineer: build, repair and research"
+
+msgid "Granjero"
+msgstr "Farmer"
+
+msgid "Granjero: cultivar y cocinar"
+msgstr "Farmer: farm and cook"
+
+msgid "Médico"
+msgstr "Medic"
+
+msgid "Médico: curar"
+msgstr "Medic: heal"
+
+msgid "Robótico"
+msgstr "Roboticist"
+
+msgid "Robótico: esqueletos y miembros artificiales"
+msgstr "Roboticist: skeletons and artificial limbs"
+
+msgid "Ladrón"
+msgstr "Thief"
+
+msgid "Ladrón: robar y forzar cerraduras"
+msgstr "Thief: steal and pick locks"
+
+msgid "The Hub: independiente"
+msgstr "The Hub: independent"
+
+msgid "Squin: Reino Shek"
+msgstr "Squin: Shek Kingdom"
+
+msgid "Stack: Nación Sagrada (ataca a colmena y esqueletos)"
+msgstr "Stack: Holy Nation (attacks hivers and skeletons)"

@@ -67,6 +67,7 @@ public sealed record GameLanguage(string Code, bool IsDefault, string? OverlayFo
     /// </summary>
     public static GameLanguage Detect(GameInstall install)
     {
+        s_root = install.Root;
         var mods = ModList.FindMods(install);
         return Detect(install, ModList.ReadEnabled(install).Where(mods.ContainsKey).Select(n => Path.GetDirectoryName(mods[n])!));
     }
@@ -178,6 +179,7 @@ public sealed record GameLanguage(string Code, bool IsDefault, string? OverlayFo
     /// </summary>
     public static void StoreChoice(GameInstall install)
     {
+        if (Chosen is { Length: > 0 }) return;   // Meitou's own choice leaves Kenshi's settings.cfg alone
         var (code, steamLanguage) = Choose(install);
         try
         {
@@ -218,6 +220,28 @@ public sealed record GameLanguage(string Code, bool IsDefault, string? OverlayFo
     }
 
     /// <summary>
+    /// The install <see cref="Detect(GameInstall)"/> last chose a language for, whose <c>locale/</c> has the other languages.
+    /// </summary>
+    static string? s_root;
+
+    /// <summary>
+    /// The first of the folders of language <paramref name="code"/> with its interface messages; null none.
+    /// </summary>
+    internal static string? MessagesOf(string code) =>
+        LanguageFolders(code, Path.Combine(s_root ?? "", "locale"), BuiltInLocaleRoot).Select(f => Path.Combine(f, "LC_MESSAGES")).FirstOrDefault(Directory.Exists);
+
+    /// <summary>
+    /// The record translation of language <paramref name="code"/> in <paramref name="install"/>; null none, as for English.
+    /// </summary>
+    public static string? TranslationOf(GameInstall install, string code) =>
+        LanguageFolders(code, Path.Combine(install.Root, "locale"), BuiltInLocaleRoot).Select(f => CoreTranslation(f, code)).FirstOrDefault(c => c is not null);
+
+    /// <summary>
+    /// The language chosen for Meitou itself (its settings, or <c>--language</c>), which wins over the install's; null: the install's.
+    /// </summary>
+    public static string? Chosen { get; set; }
+
+    /// <summary>
     /// The language of the install's settings.cfg and the Steam client (<see cref="Choose(string, string, string?, string)"/>).
     /// </summary>
     static (string Code, string SteamLanguage) Choose(GameInstall install)
@@ -225,7 +249,9 @@ public sealed record GameLanguage(string Code, bool IsDefault, string? OverlayFo
         var settings = ReadSettings(Path.Combine(install.Root, "settings.cfg"));
         string language = settings.GetValueOrDefault("language") ?? "";
         string steamLanguage = settings.GetValueOrDefault("steam_language") ?? "";
-        return Choose(language, steamLanguage, SteamClientLanguage, Path.Combine(install.Root, "locale"));
+        string localeRoot = Path.Combine(install.Root, "locale");
+        if (Chosen is { Length: > 0 } chosen && IsKnownCode(chosen, localeRoot)) return (chosen, steamLanguage);
+        return Choose(language, steamLanguage, SteamClientLanguage, localeRoot);
     }
 
     /// <summary>

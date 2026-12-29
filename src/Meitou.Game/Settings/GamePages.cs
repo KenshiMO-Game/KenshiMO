@@ -1915,6 +1915,13 @@ sealed class GamePages(SettingsMenu menu)
     /// </summary>
     void AddMachineTranslationRows(List<SettingsMenu.Entry> result)
     {
+        string started = GameLanguage.Chosen ?? "";
+        bool changed = menu.Config.Language != started;
+        result.Insert(0, new("Language", "The language of the game: interface, items, dialogue and server messages.",
+            Choice: new(MachineTranslationSetup.GameLanguageNames,
+                () => Math.Max(0, Array.IndexOf(MachineTranslationSetup.GameLanguages, menu.Config.Language)),
+                i => menu.Config.Language = MachineTranslationSetup.GameLanguages[i]),
+            Tag: changed ? "Restart to apply" : "Needs restart", TagHot: changed));
         var config = menu.Config;
         var kind = TranslatorSettings.KindOf(config.MachineTranslation);
         result.Add(new("My translation service", MachineTranslationHint(kind), Help: MachineTranslationSetup.GuideUrl(Loc.Language.Code),

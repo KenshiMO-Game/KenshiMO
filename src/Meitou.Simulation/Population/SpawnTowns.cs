@@ -31,6 +31,7 @@ internal sealed class SpawnTowns(List<TownSite> towns, IReadOnlyDictionary<TownS
             string key = parts[0];
             var matches = data.Sites
                 .Where(site => key.Equals(site.Record.Id, StringComparison.OrdinalIgnoreCase)
+                    || key.Equals(site.Record.BaseName, StringComparison.OrdinalIgnoreCase)
                     || key.Equals(site.Record.Name, StringComparison.OrdinalIgnoreCase))
                 .Take(2)
                 .ToArray();

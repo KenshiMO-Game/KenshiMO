@@ -12,5 +12,6 @@
   <ItemGroup>
     <!-- Meitou's own texts per language (docs/formats/localisation.md), read by the game and the launcher. -->
     <EmbeddedResource Include="Localisation/locale/*.po" LogicalName="Meitou.locale.%(Filename).po" />
+    <EmbeddedResource Include="Localisation/kenshimo/kenshimo.po" LogicalName="Meitou.kenshimo.po" />
   </ItemGroup>
 </Project>

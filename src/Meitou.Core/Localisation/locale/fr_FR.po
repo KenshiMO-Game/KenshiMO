@@ -17149,3 +17149,9 @@ msgstr "Mes ventes"
 
 msgid "This market needs the Meitou UI style. Choose it in Settings."
 msgstr "Ce marché nécessite le style d'interface Meitou. Choisissez-le dans les paramètres."
+
+msgid "As in Kenshi"
+msgstr "Comme dans Kenshi"
+
+msgid "The language of the game: interface, items, dialogue and server messages."
+msgstr "La langue du jeu : interface, objets, dialogues et messages du serveur."

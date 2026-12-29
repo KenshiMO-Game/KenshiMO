@@ -400,11 +400,14 @@ static class DebugRecords
         if (db.Find(text) is { } exact && fits(exact.Type)) return exact;
 
         var candidates = db.Records.Values.Where(r => fits(r.Type));
-        return candidates.FirstOrDefault(r => string.Equals(r.Name, text, StringComparison.OrdinalIgnoreCase))
+        return ByName(r => r.Name) ?? ByName(r => r.BaseName);   // the English name works in a translated game too
+
+        GameRecord? ByName(Func<GameRecord, string> name) =>
+            candidates.FirstOrDefault(r => string.Equals(name(r), text, StringComparison.OrdinalIgnoreCase))
             ?? candidates
-                .Where(r => r.Name.Contains(text, StringComparison.OrdinalIgnoreCase))
-                .OrderBy(r => r.Name.Length)
-                .ThenBy(r => r.Name, StringComparer.Ordinal)
+                .Where(r => name(r).Contains(text, StringComparison.OrdinalIgnoreCase))
+                .OrderBy(r => name(r).Length)
+                .ThenBy(name, StringComparer.Ordinal)
                 .FirstOrDefault();
     }
 

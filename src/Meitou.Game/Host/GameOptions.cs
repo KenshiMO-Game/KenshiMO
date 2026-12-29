@@ -894,6 +894,10 @@ sealed class GameOptions
     /// </summary>
     public string? PlayerId;
     /// <summary>
+    /// <c>--language &lt;code&gt;</c>: the run's language (a locale code such as <c>es_ES</c>), over the settings' (<see cref="UserConfig.Language"/>).
+    /// </summary>
+    public string? Language;
+    /// <summary>
     /// <c>--net-delay</c>, <c>--net-jitter</c>, <c>--net-loss</c>: with <c>--connect</c>, the latency, jitter and loss the replica's link is made to have
     /// (a test aid, <see cref="Simulation.Replication.Transport.DelayedConnection"/>); null: the link as it is.
     /// </summary>
@@ -2077,6 +2081,9 @@ sealed class GameOptions
                 break;
             case "--player-id":
                 g.PlayerId = Next();
+                break;
+            case "--language":
+                g.Language = Next();
                 break;
             case "--net-delay":
                 g.NetImpairment = (g.NetImpairment ?? new(0)) with { RoundTripMs = Math.Max(0, double.Parse(Next(), CultureInfo.InvariantCulture)) };
