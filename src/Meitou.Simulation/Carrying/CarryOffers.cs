@@ -171,6 +171,14 @@ public sealed class CarryOffers
         }
 
         var carrierCold = table.Cold(carrierSlot)!;
+
+        // A downed one a harm rule lets him take needs no offer: the client cannot know the rule, so its offer is the pick-up.
+        if (Bodies.CharacterFacts.TargetDown(targetCold) && !CarrySystem.NeedsConsent(world, carrierSlot, target))
+        {
+            carry.PickUp(world, new PickUpOrder([table.IdOf(carrierSlot)], command.Target) { Tick = command.Tick, Seat = command.Seat });
+            return;
+        }
+
         if (Bodies.CharacterFacts.Down(targetCold)
             && world.Players.Relations?.IsTacticalAlly(carrierFaction.Index, targetFaction.Index) == true
             && CarrySystem.ConsentLiftable(world, targetCold, carrierCold)

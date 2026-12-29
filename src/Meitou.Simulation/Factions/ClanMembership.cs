@@ -25,6 +25,12 @@ static class ClanMembership
             return;
         }
 
+        if (world.Players.ClansFixed is { } why)
+        {
+            world.Post(command, why);
+            return;
+        }
+
         switch (command)
         {
             case ClanFoundCommand found:

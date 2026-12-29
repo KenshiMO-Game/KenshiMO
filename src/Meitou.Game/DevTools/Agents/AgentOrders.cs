@@ -2179,6 +2179,18 @@ sealed class AgentOrders(PlayerInterface player)
     public bool ControlPutDown(out string message) => ControlOrder(w => new Simulation.Carrying.PutDownOrder(w) { Tick = player.Session.CommandTick },
         "putdown", out message);
 
+    /// <summary>
+    /// Takes the carried bodies to the nearest free cage.
+    /// </summary>
+    public bool ControlCage(out string message) => ControlOrder(w => new Simulation.Crime.PutInCageOrder(w) { Tick = player.Session.CommandTick },
+        "cage", out message);
+
+    /// <summary>
+    /// The selected prisoners get out of their unlocked cage.
+    /// </summary>
+    public bool ControlGetOut(out string message) => ControlOrder(w => new Simulation.Locks.GetOutOrder(w) { Tick = player.Session.CommandTick },
+        "getout", out message);
+
     // ---- trade
 
     /// <summary>

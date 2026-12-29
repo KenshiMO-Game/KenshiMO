@@ -52,6 +52,12 @@ public sealed record BodyOptions
     public Dismemberment Dismemberment { get; set; } = Dismemberment.Rare;
 
     /// <summary>
+    /// The chance (0 to 1) that a blow the dismemberment rule cuts a limb off by does so on a player's character; 1 as in the game. The part stays
+    /// destroyed otherwise, and the next such blow rolls again. Settable, as <see cref="Dismemberment"/>. Engine API, not in the original.
+    /// </summary>
+    public float PlayerSeverChance { get; set; } = 1;
+
+    /// <summary>
     /// Meitou (on; Faithful off, the original never cuts a head off): a blow that destroys the head also cuts it off, under the rule a limb is cut
     /// off by (<see cref="MedicalState.Decapitated"/>). Settable, as <see cref="Dismemberment"/>.
     /// </summary>

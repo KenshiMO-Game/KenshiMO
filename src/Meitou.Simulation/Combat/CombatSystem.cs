@@ -1393,6 +1393,7 @@ public sealed partial class CombatSystem : ITickSystem, IStateHashed, ITaskOwner
             Toughness = cold.Stats!.ScaledToughness,
             Strength = cold.Stats[StatsEnumerated.Strength],
             DamageTaken = Bodies.ModifierTable.Apply(cold, Bodies.BodyNumber.DamageTaken, 1),
+            SeverChance = cold.IsPlayer ? _options.PlayerSeverChance : 1,
             EncumbranceFactor = cold.Fighter?.EncumbranceFactor ?? 1,
             Seed = world.Seed,
             CharacterKey = Rng.Key(world.Characters.IdOf(slot)),

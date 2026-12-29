@@ -7,6 +7,19 @@ namespace Meitou.Simulation.Crime;
 public readonly record struct BountyPayment(long Tick, CharacterId Claimant, CharacterId Target, int PayingFaction, int Amount);
 
 /// <summary>
+/// A system asked before a native bounty payment to a player whether it is made (docs/modding.md "Bounty payments"). Asked serially, in system order,
+/// until one refuses. A refused bounty stays unclaimed. It may read the world and must not change it. One that throws is disabled for this world and
+/// its fault enters the state hash. Engine API, not in the original.
+/// </summary>
+public interface IBountyPaymentRule : ITickSystem
+{
+    /// <summary>
+    /// Null to let <paramref name="payment"/> be made, else what the player reads instead.
+    /// </summary>
+    string? Refuse(World world, in BountyPayment payment);
+}
+
+/// <summary>
 /// A system told once after the game pays a bounty at a desk or cage. Observers are called serially in system order.
 /// They may read the world and update their own hashed state. Gameplay changes go through commands.
 /// An observer that throws is disabled for this world and its fault enters the state hash.

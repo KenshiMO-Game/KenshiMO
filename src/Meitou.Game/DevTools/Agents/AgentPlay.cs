@@ -835,6 +835,24 @@ sealed class AgentPlay(GameHost host)
         add("carry", "carry <id>", "the selected characters pick up a downed character (a knocked-out or dead body, or a stranger: "
             + "a kidnap)", ControlCarry);
 
+        add("cage", "cage", "the selected characters take whom they carry to the nearest free cage", (_, con) =>
+        {
+            if (Loaded(con)) Result(con, host.Player.AgentOrders.ControlCage(out string m), m);
+        });
+
+        add("getout", "getout", "the selected prisoners get out of their unlocked cage", (_, con) =>
+        {
+            if (Loaded(con)) Result(con, host.Player.AgentOrders.ControlGetOut(out string m), m);
+        });
+
+        add("restart-clan", "restart-clan", "what the pause menu's Restart does on a clans server, without its two questions: a new faction and a new "
+            + "character; the old ones die", (_, con) =>
+        {
+            if (!Loaded(con)) return;
+            host.Player.Say(new Simulation.RestartClanCommand(host.Player.Viewer.Faction, "") { Tick = host.Session.CommandTick });
+            Result(con, true, "restart sent");
+        });
+
         add("putdown", "putdown", "the selected characters put down whom they carry", ControlPutdown);
 
         add("say", "say <text> [--id <c:slot.gen>]", "write in game as a character: the text (at most 200 characters) "

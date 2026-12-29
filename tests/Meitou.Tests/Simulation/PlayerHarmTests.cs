@@ -4,6 +4,7 @@ using Meitou.Simulation.Combat;
 using Meitou.Simulation.Factions;
 using Meitou.Simulation.Player;
 using Meitou.Simulation.Population;
+using Meitou.Data.Gameplay.Ai;
 using SimWorld = Meitou.Simulation.World;
 
 namespace Meitou.Tests.Simulation;
@@ -120,5 +121,103 @@ public class PlayerHarmTests
         Assert.True(ClanShield.Shields(world, a.Slot, b.Slot));
         edge = float.MinValue;
         Assert.False(ClanShield.Shields(world, a.Slot, b.Slot));
+    }
+
+    /// <summary>
+    /// The rule is told when the harm is caging a carried body, and may allow that alone.
+    /// </summary>
+    [Fact]
+    public void Caging_can_be_allowed_alone()
+    {
+        var (world, _, a, b) = Two(ask => ask.Caging ? HarmAnswer.Allow : HarmAnswer.Forbid);
+        using var _ = world;
+        world.Characters.Cold(a.Slot)!.Carrying = b;
+
+        Assert.Null(ClanShield.Refusal(world, a.Slot, new OrderEntry(TaskType.FindCageAndPutIn, null!)));
+        Assert.NotNull(ClanShield.Refusal(world, a.Slot, new OrderEntry(TaskType.KidnapOrder, null!) { Target = b }));
+    }
+
+    /// <summary>
+    /// With the clans fixed nobody founds one with its characters; a restart still gives a new one, and the old characters die.
+    /// </summary>
+    [Fact]
+    public void Fixed_clans_change_only_by_a_restart()
+    {
+        var (world, _, _, b) = Two(null);
+        using var _ = world;
+        var seat = world.Players.Seats[^1];
+        var own = seat.Faction;
+        world.Players.ClansFixed = "fixed";
+
+        ServerTown.Give(world, new ClanFoundCommand("Others", [b]) { Tick = world.Tick, Seat = seat.Id });
+        Assert.Same(own, seat.Faction);
+        Assert.Equal(own.Index, Faction(world, b));
+
+        ServerTown.Give(world, new RestartClanCommand(own.Index, "") { Tick = world.Tick, Seat = seat.Id });
+        Assert.NotSame(own, seat.Faction);
+        Assert.True(own.Dissolved);
+        Assert.True(world.Characters.Cold(b.Slot)!.Medical!.Dead);
+    }
+
+    sealed class Payer(Func<string?> answer) : Meitou.Simulation.Crime.IBountyPaymentRule
+    {
+        public string? Refuse(SimWorld world, in Meitou.Simulation.Crime.BountyPayment payment) => answer();
+    }
+
+    /// <summary>
+    /// A payment rule refuses with a reason; without one, or once it throws, the payment is made.
+    /// </summary>
+    [Fact]
+    public void A_payment_rule_refuses_a_bounty()
+    {
+        var (world, _, a, b) = Two(null);
+        using var _ = world;
+        var pay = new Meitou.Simulation.Crime.BountyPayment(world.Tick, a, b, 0, 100);
+        var claimer = world.Players.Of(Faction(world, a))!;
+        Assert.False(world.BountyPaymentRules.Refused(world, claimer, pay));
+
+        Func<string?> answer = () => "no";
+        world.BountyPaymentRules.Register(new Payer(() => answer()), 999);
+        Assert.True(world.BountyPaymentRules.Refused(world, claimer, pay));
+        answer = () => null;
+        Assert.False(world.BountyPaymentRules.Refused(world, claimer, pay));
+        answer = () => throw new InvalidOperationException("test");
+        Assert.False(world.BountyPaymentRules.Refused(world, claimer, pay));
+    }
+
+    /// <summary>
+    /// A downed character of another clan is lifted without its consent only where a rule allows the harm, by the order and by the client's offer
+    /// alike, and gets dropped where the rule forbids holding it.
+    /// </summary>
+    [Theory]
+    [InlineData(HarmAnswer.Allow, false, true)]
+    [InlineData(HarmAnswer.Allow, true, true)]
+    [InlineData(HarmAnswer.Default, false, false)]
+    [InlineData(HarmAnswer.Forbid, false, false)]
+    public void A_downed_rival_is_captured_only_where_allowed(HarmAnswer answer, bool offer, bool carried)
+    {
+        var said = answer;
+        var (world, _, a, b) = Two(_ => said);
+        using var _ = world;
+        var body = world.Characters.Cold(b.Slot)!;
+        int seat = world.Players.Seats.First(s => s.Faction == world.Players.Of(Faction(world, a))).Id;
+        Assert.True(Meitou.Simulation.Carrying.CarrySystem.NeedsConsent(world, a.Slot, b.Slot));   // standing
+
+        body.Race = body.Race! with { Carriable = true };
+        body.Medical!.KnockOut(60);
+        world.RunTicks(2);
+        SimCommand take = offer ? new Meitou.Simulation.Carrying.OfferPickUpCommand([a], b) { Tick = world.Tick, Seat = seat }
+            : new Meitou.Simulation.Carrying.PickUpOrder([a], b) { Tick = world.Tick, Seat = seat };
+        ServerTown.Give(world, take);
+        world.RunTicks(200);
+        Assert.Equal(carried ? a : CharacterId.None, body.CarriedBy);
+        if (!carried) return;
+
+        var release = new ReleaseCarriedCommand(b) { Tick = world.Tick, Seat = world.Players.Seats[^1].Id };
+        ServerTown.Give(world, release);
+        Assert.Equal(a, body.CarriedBy);
+        said = HarmAnswer.Forbid;
+        ServerTown.Give(world, release with { Tick = world.Tick });
+        Assert.True(body.CarriedBy.IsNone);
     }
 }

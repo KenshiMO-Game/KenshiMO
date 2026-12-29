@@ -57,6 +57,11 @@ public readonly struct MedicalContext(GameConstants constants, BodyOptions optio
     public float DamageTaken { get; init; } = 1;
 
     /// <summary>
+    /// The chance that a blow which would cut a limb off does (<see cref="BodyOptions.PlayerSeverChance"/>); 1, without a roll, for the others.
+    /// </summary>
+    public float SeverChance { get; init; } = 1;
+
+    /// <summary>
     /// The strength stat, for the blood capacity.
     /// </summary>
     public float Strength { get; init; } = 50;

@@ -104,6 +104,13 @@ public sealed class PlayerRoster
     public bool MutualWar { get; set; }
 
     /// <summary>
+    /// What a player reads when founding, joining, leaving or sharing a clan is not allowed: every player keeps a faction of its own, and only a
+    /// restart (<see cref="RestartClanCommand"/>) gives another. Null: allowed. Set by a code mod, which sets it again at every load. Engine API,
+    /// not in the original.
+    /// </summary>
+    public string? ClansFixed { get; set; }
+
+    /// <summary>
     /// The record id of the start the game was begun with (<see cref="Population.PopulationSystem.StartPlayer"/>), which a clan restart takes
     /// (<see cref="RestartClanCommand"/>); null for a game begun before it was kept (the Wanderer start then).
     /// </summary>

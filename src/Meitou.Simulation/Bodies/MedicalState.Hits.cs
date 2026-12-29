@@ -231,7 +231,7 @@ public sealed partial class MedicalState
             return;
         }
         bool severs = inHitPath
-            ? blowSevers
+            ? blowSevers && (ctx.SeverChance >= 1 || NextRoll(ctx) < ctx.SeverChance)
             : setting >= Dismemberment.Frequent && HasStatsObject && p.Limb == LimbState.Original && p.Template.Severance;
         if (severs) Sever(index, cause, ctx, events);
     }

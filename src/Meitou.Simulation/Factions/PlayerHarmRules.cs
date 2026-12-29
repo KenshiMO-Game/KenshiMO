@@ -28,7 +28,13 @@ public enum HarmAnswer : byte
 /// A harm one human faction would do another (<see cref="IPlayerHarmRule"/>): the two factions, where the harmer stands and where the harmed
 /// character stands (last tick's positions); null for a harmed site, item or carried body, and both null when only the factions are compared.
 /// </summary>
-public readonly record struct HarmAsk(PlayerFaction Harmer, PlayerFaction Victim, Vector3? HarmerAt, Vector3? VictimAt);
+public readonly record struct HarmAsk(PlayerFaction Harmer, PlayerFaction Victim, Vector3? HarmerAt, Vector3? VictimAt)
+{
+    /// <summary>
+    /// The harm is putting the body the harmer carries into a cage.
+    /// </summary>
+    public bool Caging { get; init; }
+}
 
 /// <summary>
 /// A system asked whether one human faction may harm another (docs/modding.md "Player harm"): attack, loot, rob, kidnap or cage. It lifts or lays

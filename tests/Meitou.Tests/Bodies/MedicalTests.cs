@@ -66,6 +66,38 @@ public class BloodAndKoTests
         Assert.Equal(LimbState.Original, noStats.Parts[RArm].Limb);
     }
 
+    /// <summary>
+    /// With a sever chance a destroyed limb stays on unless the roll says so, and rolls again at the next blow; the head's death is untouched.
+    /// </summary>
+    [Fact]
+    public void A_sever_chance_spares_most_limbs()
+    {
+        int Lost(float chance)
+        {
+            int lost = 0;
+            for (ulong n = 0; n < 400; n++)
+            {
+                var m = Healthy();
+                m.ApplyHit(RArm, new HitDamage(250, 0, 0), Context() with { SeverChance = chance, CharacterKey = n });
+                if (m.Parts[RArm].Limb == LimbState.Stump) lost++;
+            }
+
+            return lost;
+        }
+
+        Assert.Equal(0, Lost(0));
+        Assert.Equal(400, Lost(1));
+        Assert.InRange(Lost(0.25f), 70, 130);
+
+        var head = Healthy();
+        head.ApplyHit(HeadIx, new HitDamage(250, 0, 0), Context() with { SeverChance = 0 });
+        Assert.True(head.Dead);
+
+        var again = Healthy();
+        for (int i = 0; i < 60; i++) again.ApplyHit(RArm, new HitDamage(i == 0 ? 250 : 0.01f, 0, 0), Context() with { SeverChance = 0.25f });
+        Assert.Equal(LimbState.Stump, again.Parts[RArm].Limb);
+    }
+
     [Fact]
     public void Wounds_clot_and_blood_recovers_once_bleeding_stops()
     {

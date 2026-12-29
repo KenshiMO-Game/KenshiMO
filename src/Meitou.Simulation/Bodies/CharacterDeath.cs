@@ -91,7 +91,7 @@ public static class Deaths
     /// <summary>
     /// Kills each character in place, leaving its body and inventory for the normal death handling.
     /// </summary>
-    internal static void Kill(World world, IEnumerable<CharacterId> characters)
+    public static void Kill(World world, IEnumerable<CharacterId> characters)
     {
         var table = world.Characters;
         foreach (var id in characters)

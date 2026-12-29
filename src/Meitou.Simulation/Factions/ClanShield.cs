@@ -24,12 +24,12 @@ static class ClanShield
     /// the second: an <see cref="IPlayerHarmRule"/> says so, or none answers and they are not at war. <paramref name="at"/> and
     /// <paramref name="target"/>: where the harmer and the harmed character stand (<see cref="HarmAsk"/>). Any thread.
     /// </summary>
-    static bool NonWarClans(World world, PlayerFaction? a, PlayerFaction? b, Vector3? at = null, Vector3? target = null)
+    static bool NonWarClans(World world, PlayerFaction? a, PlayerFaction? b, Vector3? at = null, Vector3? target = null, bool caging = false)
     {
         if (a == b) return false;
         if (a is not { Exists: true, Dissolved: false } || b is not { Exists: true, Dissolved: false }) return false;
 
-        return world.PlayerHarmRules.Answer(world, new HarmAsk(a, b, at, target)) switch
+        return world.PlayerHarmRules.Answer(world, new HarmAsk(a, b, at, target) { Caging = caging }) switch
         {
             HarmAnswer.Allow => false,
             HarmAnswer.Forbid => true,
@@ -53,14 +53,25 @@ static class ClanShield
     internal static bool Shields(World world, PlayerFaction? a, PlayerFaction? b) => world.Players.MutualWar && NonWarClans(world, a, b);
 
     /// <summary>
-    /// Whether mutual war keeps the character <paramref name="actor"/>, standing at <paramref name="at"/>, from the site or carried body of the faction
+    /// Whether an <see cref="IPlayerHarmRule"/> allows the character in slot <paramref name="actor"/> to harm the one in <paramref name="target"/>
+    /// without a war. Any thread.
+    /// </summary>
+    internal static bool Permits(World world, int actor, int target)
+    {
+        var table = world.Characters;
+        return world.PlayerHarmRules.Active && world.Players.OfCharacter(table.Cold(actor)) is { } a && world.Players.OfCharacter(table.Cold(target)) is { } t
+            && world.PlayerHarmRules.Answer(world, new HarmAsk(a, t, Where(world, actor), Where(world, target))) == HarmAnswer.Allow;
+    }
+
+    /// <summary>
+    /// Whether mutual war keeps the character <paramref name="actor"/>, standing at <paramref name="at"/>, from holding the carried body of the faction
     /// at <paramref name="owner"/>: not inside the PvP zone.
     /// </summary>
     internal static bool Shields(World world, CharacterCold actor, int owner, Vector3 at)
     {
         if (!world.Players.MutualWar || world.PvpZone?.Holds(at) == true) return false;
 
-        return NonWarClans(world, world.Players.OfCharacter(actor), world.Players.Of(owner), at);
+        return NonWarClans(world, world.Players.OfCharacter(actor), world.Players.Of(owner), at, caging: true);
     }
 
     /// <summary>
@@ -153,13 +164,14 @@ static class ClanShield
         var actor = world.Characters.Cold(slot)!;
         int victim = VictimOf(world, actor, order, out int body, out bool combat);
         var (at, target) = (Where(world, slot), Where(world, body));
-        if (victim < 0 || !NonWarClans(world, world.Players.OfCharacter(actor), world.Players.Of(victim), at, target)) return null;
+        bool caging = order.Row is TaskType.PutInCage or TaskType.FindCageAndPutIn;
+        if (victim < 0 || !NonWarClans(world, world.Players.OfCharacter(actor), world.Players.Of(victim), at, target, caging)) return null;
         if (order.Row == TaskType.FocusedMeleeAttack && body >= 0 && world.Players.Sparring.Opponent(slot) == body) return null;
         if (PvpZone.Holds(world, slot) && (body < 0 || PvpZone.Holds(world, body))) return null;
 
         if (world.SystemOf<PopulationSystem>() is not { Data: var data } || world.Players.Of(victim) is not { } faction) return null;
         if (world.PlayerHarmRules.Active && world.Players.OfCharacter(actor) is { } own
-            && world.PlayerHarmRules.Reason(world, new HarmAsk(own, faction, at, target)) is { } reason)
+            && world.PlayerHarmRules.Reason(world, new HarmAsk(own, faction, at, target) { Caging = caging }) is { } reason)
             return OrderCheck.Blocked(reason, posted: true);
 
         if (combat)

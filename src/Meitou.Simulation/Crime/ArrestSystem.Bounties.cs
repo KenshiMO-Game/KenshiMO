@@ -479,6 +479,8 @@ public sealed partial class ArrestSystem : IOrderOwner
         if (bc.Bounties?.BookedFor(Crimes.Factions.Relations, owner) is not { Amount: > 0, Claimed: false } entry) return 0;
 
         int amount = bc.Medical is { Dead: true } ? entry.Amount / 2 : entry.Amount;
+        if (world.BountyPaymentRules.Refused(world, claimer, new BountyPayment(world.Tick, table.IdOf(carrier), captive, owner, amount))) return 0;
+
         claimer.Money += amount;
         if (amount > 0)
             world.Economy?.Record(world, Trading.EconomyEvent.Cash(world.Tick, Trading.EconomyFlowKind.Inflow,
@@ -533,6 +535,8 @@ public sealed partial class ArrestSystem : IOrderOwner
 
         int amount = bc.Medical is { Dead: true } ? entry.Amount / 2 : entry.Amount;
         var claimer = world.Players.OfOrFirst(cc);
+        if (world.BountyPaymentRules.Refused(world, claimer, new BountyPayment(world.Tick, carrier, cc.Carrying, sc.Faction, amount))) return 0;
+
         claimer.Money += amount;
         if (amount > 0)
             world.Economy?.Record(world, Trading.EconomyEvent.Cash(world.Tick, Trading.EconomyFlowKind.Inflow,

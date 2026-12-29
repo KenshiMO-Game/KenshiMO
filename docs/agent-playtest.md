@@ -205,6 +205,9 @@ print one line every 5 s (seated, refused, closed, frames, KB/s a bot, failed fr
 | `property-offers` | `property-offers [<seat>]` |
 | `prospect` | `prospect` |
 | `putdown` | `putdown` |
+| `cage` | `cage` (take whom they carry to the nearest free cage) |
+| `getout` | `getout` (a prisoner leaves its unlocked cage) |
+| `restart-clan` | `restart-clan` (the pause menu's Restart on a clans server, unasked: the old characters die) |
 | `quickload` | `quickload [name [reset]]` |
 | `quicksave` | `quicksave [name]` |
 | `quit` | `quit` |

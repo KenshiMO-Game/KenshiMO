@@ -220,7 +220,8 @@ public sealed partial class CarrySystem(GameConstants constants, BodyOptions opt
     /// <summary>
     /// Whether lifting <paramref name="body"/> by <paramref name="carrier"/> requires an accepted pick-up offer (<see cref="CarryOffers"/>):
     /// both belong to different started, undissolved human factions, <paramref name="body"/> is alive, the two factions are neither hostile/at war
-    /// nor tactical allies (permanent allies or coalition mates), they are not both inside the server's PvP zone, and <paramref name="body"/> is
+    /// nor tactical allies (permanent allies or coalition mates), no <see cref="Factions.IPlayerHarmRule"/> allows <paramref name="carrier"/> to harm
+    /// a downed <paramref name="body"/>, they are not both inside the server's PvP zone, and <paramref name="body"/> is
     /// not held in a cage owned by <paramref name="carrier"/>'s faction.
     /// </summary>
     internal static bool NeedsConsent(World world, int carrier, int body)
@@ -231,6 +232,7 @@ public sealed partial class CarrySystem(GameConstants constants, BodyOptions opt
         if (world.Players.OfCharacter(b) is not { Exists: true, Dissolved: false } bf || cf == bf) return false;
         if (world.Players.Relations?.IsTacticalAlly(cf.Index, bf.Index) == true) return false;
         if (CarryOffers.HostileFactions(world, cf.Index, bf.Index)) return false;
+        if (CharacterFacts.TargetDown(b) && Factions.ClanShield.Permits(world, carrier, body)) return false;
         if (b.IsImprisoned && InOpenCage(world, b, c) is { } cage && Locks.FixtureRegistry.OwnedBy(cage, c.Faction)) return false;
 
         return !Factions.PvpZone.HoldsBoth(world, carrier, body);
@@ -593,7 +595,7 @@ public sealed partial class CarrySystem(GameConstants constants, BodyOptions opt
             switch (command)
             {
                 case PickUpOrder order:
-                    GivePickUp(world, order);
+                    PickUp(world, order);
                     break;
                 case OfferPickUpCommand offer:
                     CarryOffers.Offer(world, this, offer);
@@ -639,7 +641,7 @@ public sealed partial class CarrySystem(GameConstants constants, BodyOptions opt
     /// lifted, and the message says why (engine choice: the original's menu offers no pick-up then, docs/game/ui-input.md "Context menu verbs", but
     /// Meitou's Ctrl + right click does); out of the carriers' own locked cage it is (locks.md "Cages and beds").
     /// </summary>
-    void GivePickUp(World world, PickUpOrder order)
+    internal void PickUp(World world, PickUpOrder order)
     {
         var table = world.Characters;
         bool admin = order.Admin;
