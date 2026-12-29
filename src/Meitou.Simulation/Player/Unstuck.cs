@@ -399,7 +399,7 @@ public sealed class CharacterUnstuck
     /// <summary>
     /// Moves <paramref name="slot"/> to <paramref name="spot"/>, releasing active orders, beds, chairs, turrets and ragdolls.
     /// </summary>
-    static void ApplyRelocation(World world, int slot, CharacterId id, CharacterCold cold, Vector3 spot)
+    internal static void ApplyRelocation(World world, int slot, CharacterId id, CharacterCold cold, Vector3 spot)
     {
         var table = world.Characters;
         PlayerOrders.Stop(world, slot, cold);

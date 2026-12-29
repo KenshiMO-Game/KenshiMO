@@ -925,6 +925,10 @@ type 1000 (VARIABLE) refuse a mod as taken by `BFrizz_Extra_Extensions` ([dialog
   read the world, change their own hashed state and change relations (a change made through `PlayerRelations` during a callback is not
   reported again), and must not change characters or other world state. A throwing callback is logged and disabled for that world, as for
   combat; faulted registrations enter the state hash.
+- **Player respawn:** `PlayerRespawn.Respawn(world, character, at, keepWorn, kit)` (`Meitou.Simulation.Bodies`, a system's `Inputs`) brings a dead player
+  character back at `at`, healed and with the `RespawnItem`s of `kit`, and leaves what it carried where it fell as `GroundItem.Remains`: kept when
+  the zone unloads and through a save, not counted against the dropped items' limit, gone at the server's 24-hour drop deadline. A character that
+  is to be respawned later needs an `IRemovalVeto` meanwhile, and its `PlayerFaction.DeadReturn` set so the player is not offered a new clan. `world.IsSparring(a, b)` tells an agreed fight. Engine API of the KenshiMO fork.
 - **Deaths:** a registered system implementing `ICharacterDeathObserver` (`Meitou.Simulation.Bodies`) receives `Died(World, in CharacterDeath)`
   once per death: every loaded character's, whatever killed it (a blow, bleeding out, hunger, a wound worsening, a death item taken, being
   eaten, the rack, the debug kill, another system's kill), and each member of an unloaded platoon an off-screen fight kills (the winner's

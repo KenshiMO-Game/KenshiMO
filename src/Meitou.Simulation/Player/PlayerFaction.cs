@@ -89,6 +89,12 @@ public sealed class PlayerFaction
     public bool NobodyLeft { get; internal set; }
 
     /// <summary>
+    /// A mod brings this faction's dead back (<see cref="Bodies.PlayerRespawn"/>), so it never counts as having nobody left: its player is not offered
+    /// a new clan while waiting. Not saved: the mod sets it again.
+    /// </summary>
+    public bool DeadReturn { get; set; }
+
+    /// <summary>
     /// Whether <paramref name="c"/> is of this faction's side: one of its characters (the original's <c>isWithThePlayer</c>, <c>FUN_140856bc0</c>; its
     /// owner path, a slave's or a pet's, is not modelled). A player character (<see cref="CharacterCold.IsPlayer"/>) is of its human faction (in a
     /// game always: **Observed** on four saves, at load and 300 ticks on); one whose faction no human faction plays counts for the first, as it always

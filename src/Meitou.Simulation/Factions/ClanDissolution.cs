@@ -30,7 +30,7 @@ static class ClanDissolution
         if (world.Tick % CheckTicks != 0 || players.Factions.Count < 2) return;
 
         var peopled = Peopled(world.Characters);
-        foreach (var faction in players.Factions) faction.NobodyLeft = faction.Exists && !peopled.Contains(faction.Index);
+        foreach (var faction in players.Factions) faction.NobodyLeft = faction.Exists && !faction.DeadReturn && !peopled.Contains(faction.Index);
 
         foreach (var clan in Unplayed(world, data.Relations))
         {

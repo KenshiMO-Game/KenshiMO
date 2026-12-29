@@ -1422,7 +1422,7 @@ static class DebugCheats
     /// <summary>
     /// Brings dead characters back to life, clearing corpse state, returning player characters from the dead squad, and reviving squad/unique state.
     /// </summary>
-    static void Resuscitate(World world, PopulationData data, CharacterAssembly? assembly, DebugResuscitate command)
+    internal static void Resuscitate(World world, PopulationData data, CharacterAssembly? assembly, DebugResuscitate command)
     {
         var table = world.Characters;
         foreach (var id in command.Characters)

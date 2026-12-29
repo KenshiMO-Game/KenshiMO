@@ -144,7 +144,7 @@ sealed class GroundItemUnload
     /// </summary>
     static bool Keeps(World world, PopulationData data, GroundItem g)
     {
-        if (g.Slot is not null || g.Camp is not null) return true;
+        if (g.Slot is not null || g.Camp is not null || g.Remains) return true;
 
         var saved = g.Item.Saved;
         if (saved is not null && !Hand.Read(saved, "persist").IsNull) return true;

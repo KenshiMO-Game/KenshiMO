@@ -32,6 +32,27 @@ public static class GroundItemSave
     }
 
     /// <summary>
+    /// Marks a placement as <see cref="GroundItem.Remains"/>; beside the deadline and cleared with it.
+    /// </summary>
+    const string RemainsKey = "meitou drop remains";
+
+    /// <summary>
+    /// Writes or clears <see cref="RemainsKey"/>.
+    /// </summary>
+    static void WriteRemains(FcsRecord? record, bool remains)
+    {
+        if (record is null) return;
+
+        if (remains) record.Strings[RemainsKey] = "1";
+        else record.Strings.Remove(RemainsKey);
+    }
+
+    /// <summary>
+    /// Whether a saved placement was a dead player's (<see cref="GroundItem.Remains"/>).
+    /// </summary>
+    internal static bool IsRemains(FcsRecord? record) => record?.Strings.ContainsKey(RemainsKey) == true;
+
+    /// <summary>
     /// Missing on old saves and on ordinary world loot.
     /// </summary>
     internal static long Deadline(FcsRecord? record) =>
@@ -126,7 +147,11 @@ public static class GroundItemSave
                 if (items[k].Camp is { } camp && items[k].Item.Saved is null) camps.Add((saved[k].Item, camp));
 
             SaveGroundItems.Write(zone, saved, kept);
-            for (int k = 0; k < items.Count; k++) WriteDeadline(saved[k].Item.Written, items[k].ExpiryUtc);
+            for (int k = 0; k < items.Count; k++)
+            {
+                WriteDeadline(saved[k].Item.Written, items[k].ExpiryUtc);
+                WriteRemains(saved[k].Item.Written, items[k].Remains);
+            }
 
             if (zone.File.Records.Count == 0) game.Zones.Remove(z);
         }
@@ -166,7 +191,7 @@ public static class GroundItemSave
     {
         if (item.Item.Saved is not { } saved || !placed.TryGetValue(saved.StringId, out var entry)) return false;
         if (pose.Position != entry.Position || pose.Rotation != entry.Rotation) return false;
-        if (Deadline(saved) != item.ExpiryUtc) return false;
+        if (Deadline(saved) != item.ExpiryUtc || IsRemains(saved) != item.Remains) return false;
         if (item.Item.Contents is { Items.Count: > 0 } || held.Contains(saved.StringId)) return false;
 
         return SaveItem.TagsOf(saved) == item.Item.Tags;

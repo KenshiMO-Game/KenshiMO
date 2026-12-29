@@ -48,6 +48,11 @@ public sealed partial class PopulationSystem : ITickSystem, Bodies.ICharacterDea
     /// Assembles the characters made (race, stats, medical state, inventory, fighter).
     /// </summary>
     readonly CharacterAssembly _assembly;
+
+    /// <summary>
+    /// The assembly that dresses this world's characters.
+    /// </summary>
+    internal CharacterAssembly Assembly => _assembly;
     /// <summary>
     /// Each site's resident state, by site index.
     /// </summary>

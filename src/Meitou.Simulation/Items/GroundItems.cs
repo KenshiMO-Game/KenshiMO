@@ -105,6 +105,12 @@ public sealed record GroundItem(int Id, ItemInstance Item, Vector3 Position, Qua
     /// item-slot props, camp/nest items or world items loaded from a save without a deadline.
     /// </summary>
     internal long ExpiryUtc { get; init; }
+
+    /// <summary>
+    /// What a player's character that died and came back left where it fell (<see cref="Bodies.PlayerRespawn"/>): it stays when its zone unloads and
+    /// does not count against <see cref="GroundItems.Limit"/>, until <see cref="ExpiryUtc"/>. Saved.
+    /// </summary>
+    public bool Remains { get; init; }
 }
 
 /// <summary>
@@ -280,7 +286,12 @@ public sealed class GroundItems
     /// item lies owned by the faction it was stolen from: the original keeps the item's <c>ownedby</c> on the ground (<b>Observed</b>,
     /// docs/game/ui-input.md "Ground item labels").
     /// </summary>
-    public void Drop(ItemInstance item, Vector3 position, float yaw, FallSource? fall = null)
+    public void Drop(ItemInstance item, Vector3 position, float yaw, FallSource? fall = null) => Drop(item, position, yaw, fall, remains: false);
+
+    /// <summary>
+    /// <see cref="Drop(ItemInstance, Vector3, float, FallSource?)"/>, for <paramref name="remains"/> one kept as <see cref="GroundItem.Remains"/>.
+    /// </summary>
+    internal void Drop(ItemInstance item, Vector3 position, float yaw, FallSource? fall, bool remains)
     {
         var rotation = SimRotation.AroundAxis(Vector3.UnitY, yaw);
         var entry = new GroundItem(_nextId++, item, position, rotation)
@@ -289,6 +300,7 @@ public sealed class GroundItems
             Fall = fall,
             OwnedBy = item.Mark.Faction,
             ExpiryUtc = DropDeadline(item),
+            Remains = remains,
         };
         _items.Add(entry);
         MarkChunkDirty(_items.Count - 1);
@@ -334,7 +346,7 @@ public sealed class GroundItems
     /// <summary>
     /// Whether the item counts against <see cref="Limit"/>: dropped in play, kept by no slot and no camp.
     /// </summary>
-    static bool Capped(GroundItem i) => i.Item.Saved is null && i.Slot is null && i.Camp is null;
+    static bool Capped(GroundItem i) => i.Item.Saved is null && i.Slot is null && i.Camp is null && !i.Remains;
 
     /// <summary>
     /// Lays a slot's item (<see cref="ItemSlots"/>) on the ground, turned <paramref name="yaw"/> about Y and laid flat as a dropped one (no limit
@@ -405,6 +417,7 @@ public sealed class GroundItems
             OwnedBy = ownedBy,
             Dropped = NeverPlaced(item.Type, rotation),
             ExpiryUtc = Saving.GroundItemSave.Deadline(item.Saved),
+            Remains = Saving.GroundItemSave.IsRemains(item.Saved),
         };
         _items.Add(entry);
         MarkChunkDirty(_items.Count - 1);

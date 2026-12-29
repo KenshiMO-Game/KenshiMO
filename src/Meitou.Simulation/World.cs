@@ -2591,6 +2591,12 @@ public sealed partial class World : IDisposable
     }
 
     /// <summary>
+    /// Whether the two characters fight each other by agreement (a sparring pair). For a mod that judges blows between players. Serial phases.
+    /// </summary>
+    public bool IsSparring(CharacterId a, CharacterId b) =>
+        Characters.TryResolveNext(a, out int x) && Characters.TryResolveNext(b, out int y) && Players.Sparring.Opponent(x) == y;
+
+    /// <summary>
     /// Whether war rules or a player harm rule keep <paramref name="harmer"/> from fighting <paramref name="victim"/> where they stand
     /// (<see cref="Factions.IPlayerHarmRule"/>, docs/modding.md "Player harm"); false for a sparring pair and for characters not in the world. For a
     /// mod's hit filter: the shield is asked when a fight starts and when a target is chosen, not at each blow. Any thread.
