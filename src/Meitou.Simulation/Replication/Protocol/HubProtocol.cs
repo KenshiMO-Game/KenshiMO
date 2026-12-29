@@ -1089,8 +1089,10 @@ public static class HubProtocol
     /// <see cref="Production.CraftView.GradedStock"/>).
     /// Version 157 adds the squads a faction's owner chose not to control (<see cref="SquadView.OwnerSteppedBack"/>).
     /// Version 158 adds <see cref="Session.ClockMode.Hold"/>.
+    /// Version 9158 is the KenshiMO fork's 158: the menus a server offers a player (<see cref="Player.SeatView.Menus"/>, command 9000). The 9 keeps it
+    /// apart from the original's versions, whose clients and servers do not understand it.
     /// </summary>
-    public const int Version = 158;
+    public const int Version = 9158;
 
     /// <summary>
     /// Refusal reason when the server has reached <see cref="Hub.HubSettings.MaxPlayers"/>.

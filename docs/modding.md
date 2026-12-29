@@ -719,6 +719,12 @@ type 1000 (VARIABLE) refuse a mod as taken by `BFrizz_Extra_Extensions` ([dialog
   Engine API, not in the original. **Observed** by a scratch run (not in the repo; a 1-against-2 fight, `Fight` asks only): an unchanged answer
   keeps hash and log and is asked the same on 1 and 4 threads; lowering one candidate's score changes the pick, the same on 4 threads; a throw or
   a NaN or infinite answer keeps the scores, is asked in one tick and is hashed.
+- **Player menus:** a system offers a player a menu by setting `PlayerSeat.Menus` (`Meitou.Simulation.Player`) to a new list of `SeatMenu(Command,
+  Title, Options, Prompt)` in a serial step; it goes to that player alone, in both HUD styles, and is not saved. The player opens it with "/" and
+  `Command` in chat; it opens by itself each time `Prompt` is a new number above 0, once the character is made. An option has an id, a caption, a
+  question asked first ("" for none) and whether it can be chosen. The choice reaches every `ISeatMenuHandler.Chosen(World, PlayerSeat, menu,
+  option)`, serially, only for an open option the seat is offered at that moment; a throw disables the handler. A `serverOnly` plugin may use it.
+  Engine API of the KenshiMO fork, not in the original (`SeatMenuTests`).
 - **Combat experience:** a registered system implementing `ICombatExperienceFilter` (`Meitou.Simulation.Combat`) is asked `Scale(World, CharacterId
   attacker, CharacterId defender, float scale)` for every blow that lands, is blocked or is dodged and every bolt that hits, before either side's
   gains: the answer multiplies all that both learn from it, a knock-out's toughness included. `scale` comes with the sparring multiplier in.

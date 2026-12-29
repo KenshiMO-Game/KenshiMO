@@ -408,6 +408,9 @@ public static class CommandTable
         new(300, typeof(Construction.DismantleStashCommand), CommandAccess.Seat),
         new(302, typeof(Production.AdjustCraftBill), CommandAccess.Seat),
         new(303, typeof(Production.EditCraftBill), CommandAccess.Seat),
+
+        // KenshiMO fork: from 9000, clear of the original's next numbers.
+        new(9000, typeof(Player.SeatMenuCommand), CommandAccess.Seat),
     ];
 
     /// <summary>

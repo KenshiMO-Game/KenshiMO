@@ -208,6 +208,11 @@ public sealed record SeatView
     public IReadOnlyList<string> MapsRead { get; init; } = [];
 
     /// <summary>
+    /// The menus the server offers the player (<see cref="PlayerSeat.Menus"/>).
+    /// </summary>
+    public IReadOnlyList<SeatMenu> Menus { get; init; } = [];
+
+    /// <summary>
     /// Pending coalition invitations addressed to the viewer's faction.
     /// </summary>
     public IReadOnlyList<Factions.CoalitionInviteView> CoalitionInvites { get; init; } = [];
@@ -288,6 +293,7 @@ public sealed record SeatView
                 && kept.DepartedJoined == departedJoined
                 && invitesEq
                 && kept.Projects == seat.Projects
+                && ReferenceEquals(kept.Menus, seat.Menus)
                 && kept.NoPlayerShops == roster.Exchange.Disabled
                 && EqualityComparer<Trading.ExchangeView?>.Default.Equals(kept.Exchange, exchange)
                 && propEq
@@ -349,6 +355,7 @@ public sealed record SeatView
             DepartedJoined = departedJoined,
             Invites = invites,
             Projects = seat.Projects,
+            Menus = seat.Menus,
             NoPlayerShops = roster.Exchange.Disabled,
             Exchange = exchange,
             PropertyOffers = propertyOffers,

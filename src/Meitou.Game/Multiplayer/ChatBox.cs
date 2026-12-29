@@ -314,6 +314,7 @@ sealed class ChatBox(PlayerInterface player)
 
         Log.Poll(connection);
         ShowAwards(player.Viewer.Projects?.Awards ?? 0);
+        Menus.Poll();
         int arrived = Log.Received - before;
         if (arrived > 0)
         {
@@ -1232,6 +1233,11 @@ sealed class ChatBox(PlayerInterface player)
     };
 
     /// <summary>
+    /// The menus the server offers the player.
+    /// </summary>
+    internal SeatMenuWindow Menus => field ??= new SeatMenuWindow(player);
+
+    /// <summary>
     /// Handles client-side chat commands and custom channel slash commands; false when the text should be sent as a chat line.
     /// </summary>
     bool Command(string text)
@@ -1273,6 +1279,7 @@ sealed class ChatBox(PlayerInterface player)
                 if (player.Viewer.Projects is { Hub: true }) Log.Guide(Loc.Tr("/hub opens the restoration board."));
                 if (player.Viewer.Projects is { Titles: true }) Log.Guide(Loc.Tr("/titles opens chat badges."));
                 if (player.Viewer.Projects is { Titles: true } && Connection?.IsAdmin == true) Log.Guide(ChatLog.TitleUsage);
+                foreach (var menu in player.Viewer.Menus) Log.Guide("/" + menu.Command + "  ·  " + menu.Title);
                 foreach (string line in ChatHelp.Lines(Connection?.IsAdmin == true)) Log.Guide(line);
                 return true;
             case "/ignore" when rest.Length > 0:
@@ -1312,7 +1319,7 @@ sealed class ChatBox(PlayerInterface player)
                 HandleChannelSetting(rest);
                 return true;
             default:
-                return false;
+                return Menus.Open(cmd);
         }
     }
 

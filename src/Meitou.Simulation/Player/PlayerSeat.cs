@@ -102,6 +102,11 @@ public sealed class PlayerSeat
     internal Progression.ProgressionView? Projects { get; set; }
 
     /// <summary>
+    /// The menus the server offers this seat, published to its player alone. A system sets a new list to change them, serially; they are not saved.
+    /// </summary>
+    public IReadOnlyList<SeatMenu> Menus { get; set; } = [];
+
+    /// <summary>
     /// Admin cheat: allows this seat to select and issue orders to non-player characters, including hostile NPCs (runtime-only, cleared on admin
     /// logout).
     /// </summary>
@@ -153,6 +158,7 @@ public sealed class PlayerSeat
     {
         Faction = faction;
         Projects = null;
+        Menus = [];
         Starter = CharacterId.None;
         CreationMembers = null;
         OwnsFactionCreation = false;

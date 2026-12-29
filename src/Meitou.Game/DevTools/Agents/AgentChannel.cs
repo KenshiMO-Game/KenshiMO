@@ -1000,6 +1000,12 @@ sealed class AgentChannel(GameHost host)
             return;
         }
 
+        if (host.Player.Chat.Menus.Open("/" + args[0]))
+        {
+            PrintData(con, JsonSerializer.Serialize(host.Player.Viewer.Menus));
+            return;
+        }
+
         string[] parts = args[0].Split(':', 2);
         if (!parts[0].Equals("settings", StringComparison.OrdinalIgnoreCase))
         {
