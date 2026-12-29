@@ -20,16 +20,30 @@ static class ClanShield
     #region Rule
 
     /// <summary>
-    /// Whether <paramref name="a"/> and <paramref name="b"/> are two different started, undissolved human factions not at war, and no
-    /// <see cref="IPlayerHarmRule"/> lets the first harm the second. Any thread.
+    /// Whether <paramref name="a"/> and <paramref name="b"/> are two different started, undissolved human factions the first of which may not harm
+    /// the second: an <see cref="IPlayerHarmRule"/> says so, or none answers and they are not at war. <paramref name="at"/> and
+    /// <paramref name="target"/>: where the harmer and the harmed character stand (<see cref="HarmAsk"/>). Any thread.
     /// </summary>
-    static bool NonWarClans(World world, PlayerFaction? a, PlayerFaction? b)
+    static bool NonWarClans(World world, PlayerFaction? a, PlayerFaction? b, Vector3? at = null, Vector3? target = null)
     {
         if (a == b) return false;
         if (a is not { Exists: true, Dissolved: false } || b is not { Exists: true, Dissolved: false }) return false;
 
-        return world.SystemOf<PopulationSystem>() is { Data: var data } && data.Relations.Treaty(a.Index, b.Index) != FactionTreaty.War
-            && !world.PlayerHarmRules.Allow(world, a, b);
+        return world.PlayerHarmRules.Answer(world, new HarmAsk(a, b, at, target)) switch
+        {
+            HarmAnswer.Allow => false,
+            HarmAnswer.Forbid => true,
+            _ => world.SystemOf<PopulationSystem>() is { Data: var data } && data.Relations.Treaty(a.Index, b.Index) != FactionTreaty.War,
+        };
+    }
+
+    /// <summary>
+    /// Where the character in <paramref name="slot"/> stood last tick; null for a slot last tick did not hold (-1 for none). Any thread.
+    /// </summary>
+    static Vector3? Where(World world, int slot)
+    {
+        var previous = world.Characters.Previous;
+        return (uint)slot < (uint)previous.Length ? previous[slot].Position : null;
     }
 
     /// <summary>
@@ -46,7 +60,7 @@ static class ClanShield
     {
         if (!world.Players.MutualWar || world.PvpZone?.Holds(at) == true) return false;
 
-        return NonWarClans(world, world.Players.OfCharacter(actor), world.Players.Of(owner));
+        return NonWarClans(world, world.Players.OfCharacter(actor), world.Players.Of(owner), at);
     }
 
     /// <summary>
@@ -58,7 +72,7 @@ static class ClanShield
         if (world.Players.Mode != PlayerMode.FreeClans && !world.Players.MutualWar) return false;
         if (world.PvpZone?.Holds(at) == true) return false;
 
-        return NonWarClans(world, world.Players.OfCharacter(actor), world.Players.Of(owner));
+        return NonWarClans(world, world.Players.OfCharacter(actor), world.Players.Of(owner), at);
     }
 
     /// <summary>
@@ -103,7 +117,8 @@ static class ClanShield
         var table = world.Characters;
         if (table.Cold(actor) is not { } a || table.Cold(target) is not { } t) return false;
 
-        return NonWarClans(world, world.Players.OfCharacter(a), world.Players.OfCharacter(t)) && !PvpZone.HoldsBoth(world, actor, target);
+        return NonWarClans(world, world.Players.OfCharacter(a), world.Players.OfCharacter(t), Where(world, actor), Where(world, target))
+            && !PvpZone.HoldsBoth(world, actor, target);
     }
 
     /// <summary>
@@ -118,7 +133,8 @@ static class ClanShield
         var targetFaction = world.Players.OfCharacter(t);
         if (!world.Players.MutualWar && (targetFaction is null || !world.Offline.WarBlocked(targetFaction.Index))) return false;
 
-        return NonWarClans(world, world.Players.OfCharacter(a), targetFaction) && !PvpZone.HoldsBoth(world, actor, target);
+        return NonWarClans(world, world.Players.OfCharacter(a), targetFaction, Where(world, actor), Where(world, target))
+            && !PvpZone.HoldsBoth(world, actor, target);
     }
 
     #endregion
@@ -136,11 +152,15 @@ static class ClanShield
 
         var actor = world.Characters.Cold(slot)!;
         int victim = VictimOf(world, actor, order, out int body, out bool combat);
-        if (victim < 0 || !NonWarClans(world, world.Players.OfCharacter(actor), world.Players.Of(victim))) return null;
+        var (at, target) = (Where(world, slot), Where(world, body));
+        if (victim < 0 || !NonWarClans(world, world.Players.OfCharacter(actor), world.Players.Of(victim), at, target)) return null;
         if (order.Row == TaskType.FocusedMeleeAttack && body >= 0 && world.Players.Sparring.Opponent(slot) == body) return null;
         if (PvpZone.Holds(world, slot) && (body < 0 || PvpZone.Holds(world, body))) return null;
 
         if (world.SystemOf<PopulationSystem>() is not { Data: var data } || world.Players.Of(victim) is not { } faction) return null;
+        if (world.PlayerHarmRules.Active && world.Players.OfCharacter(actor) is { } own
+            && world.PlayerHarmRules.Reason(world, new HarmAsk(own, faction, at, target)) is { } reason)
+            return OrderCheck.Blocked(reason, posted: true);
 
         if (combat)
         {

@@ -952,7 +952,7 @@ sealed class AgentOrders(PlayerInterface player)
             return false;
         }
 
-        if (t.IsPlayer)
+        if (player.IsViewers(t))
         {
             message = $"refused: {t.Name} is one of the player's own";
             return false;

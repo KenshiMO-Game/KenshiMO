@@ -719,11 +719,14 @@ type 1000 (VARIABLE) refuse a mod as taken by `BFrizz_Extra_Extensions` ([dialog
   Engine API, not in the original. **Observed** by a scratch run (not in the repo; a 1-against-2 fight, `Fight` asks only): an unchanged answer
   keeps hash and log and is asked the same on 1 and 4 threads; lowering one candidate's score changes the pick, the same on 4 threads; a throw or
   a NaN or infinite answer keeps the scores, is asked in one tick and is hashed.
-- **Player harm:** a registered system implementing `IPlayerHarmRule` (`Meitou.Simulation.Factions`) is asked `MayHarm(World, harmer, victim)`
-  where mutual war or Open War would keep one human faction from harming another: attack, loot, locks, kidnap, cages, property. True lifts the
-  shield in that direction only, starts no war and changes no relation; one rule that allows is enough. Not asked for factions at war, or the same
-  or a dissolved one. Any thread, quick, a pure read. A throw allows nothing and drops the rule from the next tick; the fault is hashed. Engine
-  API of the KenshiMO fork, not in the original (`PlayerHarmTests`).
+- **Player harm:** a registered system implementing `IPlayerHarmRule` (`Meitou.Simulation.Factions`) is asked `MayHarm(World, in HarmAsk)` where
+  mutual war or Open War may keep one human faction from harming another: attack, loot, locks, kidnap, cages, property. The ask has both factions
+  and where the harmer and the harmed character stand (null: a site, item or carried body). `Allow` lifts the shield in that direction only,
+  `Forbid` lays it even at war, `Default` leaves the engine's rule; the first other answer decides. It starts no war and changes no relation, and
+  with a rule registered a refused attack proposes none; `Reason` is the line a forbidden order shows. Any thread, quick, a pure read. A throw
+  answers Default and drops the rule from the next tick; the fault is hashed. `World.Shielded(harmer, victim)` is the same question for a hit
+  filter (a running fight is not asked again at each blow). Engine API of the KenshiMO fork, not in the original
+  (`PlayerHarmTests`).
 - **Engagements:** a registered system implementing `ICombatEngageFilter` (`Meitou.Simulation.Combat`) is asked `Allows(World, in EngageAsk)`
   whether a fighter may take on a target: the tick, attacker, target, `Kind`, whether the target is the player's pick (an attack order the
   player gave, or the current target such an order named) and whether the fight is a defence. `EngageKind.Start` is every fight start

@@ -28,6 +28,12 @@ public sealed class PlayerSeat
     internal CharacterId Starter { get; set; } = CharacterId.None;
 
     /// <summary>
+    /// Whether the seat's starting characters are still in the character editor. For mods: the command that ends it does not reach their inputs, as a
+    /// seat in creation is held.
+    /// </summary>
+    public bool Creating => !Starter.IsNone || CreationMembers is { Length: > 0 };
+
+    /// <summary>
     /// The characters spawned for this seat's cooperative creation while its editor is open (either the initial start's members or a joining
     /// cooperative player's own spawned squad(s)); null otherwise. Immutable array so <see cref="Publishing.SeatViewCache"/> reuses the same
     /// reference across publishes. Consumed on <see cref="Editing.FinishCreation"/> and never restored from a save.

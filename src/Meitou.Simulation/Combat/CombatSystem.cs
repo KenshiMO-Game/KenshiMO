@@ -613,6 +613,7 @@ public sealed partial class CombatSystem : ITickSystem, IStateHashed, ITaskOwner
     static bool OfferWarForAttack(World world, CharacterTable table, AttackOrder order)
     {
         if (!order.Picked || !order.Unprovoked || !world.Players.MutualWar || world.Players.Mode != PlayerMode.FreeClans) return false;
+        if (world.PlayerHarmRules.Active) return false;   // the rules say who may attack whom: a refused pick waits blocked with their reason
         if (!table.TryResolveNext(order.Target, out int target) || table.Cold(target) is not { IsPlayer: true } victim) return false;
         if (world.Players.SeatOf(order) is not { Faction: { } own } || world.SystemOf<Population.PopulationSystem>() is not { Data: var data })
             return false;

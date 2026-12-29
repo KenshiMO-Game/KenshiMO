@@ -2591,6 +2591,15 @@ public sealed partial class World : IDisposable
     }
 
     /// <summary>
+    /// Whether war rules or a player harm rule keep <paramref name="harmer"/> from fighting <paramref name="victim"/> where they stand
+    /// (<see cref="Factions.IPlayerHarmRule"/>, docs/modding.md "Player harm"); false for a sparring pair and for characters not in the world. For a
+    /// mod's hit filter: the shield is asked when a fight starts and when a target is chosen, not at each blow. Any thread.
+    /// </summary>
+    public bool Shielded(CharacterId harmer, CharacterId victim) =>
+        Characters.TryResolveNext(harmer, out int a) && Characters.TryResolveNext(victim, out int v)
+        && Players.Sparring.Opponent(a) != v && Factions.ClanShield.Shields(this, a, v);
+
+    /// <summary>
     /// Posts a message for the first human faction, the player's (a relation crossing a threshold...); serial phases only. The host shows them.
     /// </summary>
     public void Post(string message) => Players.Factions[0].Messages.Post(message);

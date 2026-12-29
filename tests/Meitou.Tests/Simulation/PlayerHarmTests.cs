@@ -16,15 +16,16 @@ public class PlayerHarmTests
     /// <summary>
     /// A rule that answers by the pair, or throws.
     /// </summary>
-    sealed class Rule(Func<int, int, bool> allows) : IPlayerHarmRule
+    sealed class Rule(Func<HarmAsk, HarmAnswer> answer) : IPlayerHarmRule
     {
-        public bool MayHarm(SimWorld world, PlayerFaction harmer, PlayerFaction victim) => allows(harmer.Index, victim.Index);
+        public HarmAnswer MayHarm(SimWorld world, in HarmAsk ask) => answer(ask);
+        public string? Reason(SimWorld world, in HarmAsk ask) => "safe here";
     }
 
     /// <summary>
     /// Two clans side by side under mutual war, with <paramref name="rule"/> when given.
     /// </summary>
-    static (SimWorld World, PopulationData Data, CharacterId A, CharacterId B) Two(Func<int, int, bool>? rule)
+    static (SimWorld World, PopulationData Data, CharacterId A, CharacterId B) Two(Func<HarmAsk, HarmAnswer>? rule)
     {
         var db = SyntheticTown.Database(anatomy: true, items: true);
         var data = SyntheticTown.Data(db);
@@ -61,14 +62,16 @@ public class PlayerHarmTests
     /// </summary>
     [Theory]
     [InlineData("none", false)]
-    [InlineData("refuses", false)]
+    [InlineData("defaults", false)]
+    [InlineData("forbids", false)]
     [InlineData("throws", false)]
     [InlineData("allows", true)]
     public void A_rule_alone_decides_the_harm_without_a_war(string kind, bool fights)
     {
-        Func<int, int, bool>? rule = kind switch
+        Func<HarmAsk, HarmAnswer>? rule = kind switch
         {
-            "none" => null, "refuses" => (_, _) => false, "throws" => (_, _) => throw new InvalidOperationException("test"), _ => (_, _) => true,
+            "none" => null, "defaults" => _ => HarmAnswer.Default, "forbids" => _ => HarmAnswer.Forbid,
+            "throws" => _ => throw new InvalidOperationException("test"), _ => _ => HarmAnswer.Allow,
         };
         var (world, data, a, b) = Two(rule);
         using var _ = world;
@@ -80,7 +83,7 @@ public class PlayerHarmTests
         Assert.Equal(fights ? b.Slot : -1, combat.StateOf(a).TargetSlot);
         Assert.Equal(fights ? a.Slot : -1, combat.StateOf(b).TargetSlot);   // the victim defends itself
         Assert.NotEqual(FactionTreaty.War, data.Relations.Treaty(Faction(world, a), Faction(world, b)));
-        Assert.Equal(!fights, world.Players.Wars.Proposals.Count > 0);   // refused, the pick proposes a war; allowed, it does not
+        Assert.Equal(kind == "none", world.Players.Wars.Proposals.Count > 0);   // the engine's own refusal proposes a war; a rule's world does not
     }
 
     /// <summary>
@@ -90,7 +93,7 @@ public class PlayerHarmTests
     public void The_permission_has_a_direction()
     {
         int harmer = -1;
-        var (world, _, a, b) = Two((h, _) => h == harmer);
+        var (world, _, a, b) = Two(ask => ask.Harmer.Index == harmer ? HarmAnswer.Allow : HarmAnswer.Default);
         using var _ = world;
         harmer = Faction(world, a);
 
@@ -101,5 +104,21 @@ public class PlayerHarmTests
         var at = world.Characters.Next[a.Slot].Position;
         Assert.False(ClanShield.ShieldsProperty(world, world.Characters.Cold(a.Slot)!, Faction(world, b), at));
         Assert.True(ClanShield.ShieldsProperty(world, world.Characters.Cold(b.Slot)!, Faction(world, a), at));
+    }
+
+    /// <summary>
+    /// Forbid holds at war too, and the rule sees where the two stand: a safe place keeps them apart, elsewhere their war goes on.
+    /// </summary>
+    [Fact]
+    public void A_safe_place_holds_even_at_war()
+    {
+        float edge = float.MaxValue;
+        var (world, data, a, b) = Two(ask => ask.VictimAt is { } at && at.X < edge ? HarmAnswer.Forbid : HarmAnswer.Default);
+        using var _ = world;
+        data.Relations.SetTreaty(Faction(world, a), Faction(world, b), FactionTreaty.War);
+
+        Assert.True(ClanShield.Shields(world, a.Slot, b.Slot));
+        edge = float.MinValue;
+        Assert.False(ClanShield.Shields(world, a.Slot, b.Slot));
     }
 }

@@ -62,6 +62,9 @@ sealed class AgentPlay(GameHost host)
         add("stance", "stance block|hold|passive|ranged|taunt|sneak|jobs|alljobsoff [on|off]", "flip (or set) a stance toggle of the selected characters, "
             + "as the orders panel does; no on|off flips it. observe.squad[].stance lists what is on", ControlStance);
 
+        add("start-town", "start-town <text>", "in the character editor on a server that offers starting towns: picks the first whose caption holds "
+            + "the text", ControlStartTown);
+
         add("pickup", "pickup <item id | nearest>", "the selected characters (the nearest able one) walk to a loose item and take it; "
             + "ids are in observe.groundItems or ground-items", ControlPickup);
 
@@ -183,6 +186,20 @@ sealed class AgentPlay(GameHost host)
 
         Result(con, host.Player.AgentOrders.ControlStance(args[0], args.Count == 2 ? args[1].Equals("on",
             StringComparison.OrdinalIgnoreCase) : null, out string m), m);
+    }
+
+    /// <summary>
+    /// The <c>start-town</c> command (usage and help at its registration in <see cref="RegisterControlPlayCommands"/>).
+    /// </summary>
+    void ControlStartTown(IReadOnlyList<string> args, DevConsole con)
+    {
+        if (!Loaded(con)) return;
+
+        string text = string.Join(' ', args);
+        var towns = host.Player.CharacterEditor.Editor?.SpawnTowns;
+        int row = towns is null || text.Length == 0 ? -1 : Array.FindIndex(towns.Labels, l => l.Contains(text, StringComparison.OrdinalIgnoreCase));
+        if (row >= 0) towns!.Select(row);
+        Result(con, row >= 0, row >= 0 ? towns!.Labels[row] : $"refused: no starting town on offer holds '{text}'");
     }
 
     /// <summary>
