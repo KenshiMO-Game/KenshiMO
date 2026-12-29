@@ -20,14 +20,16 @@ static class ClanShield
     #region Rule
 
     /// <summary>
-    /// Whether <paramref name="a"/> and <paramref name="b"/> are two different started, undissolved human factions not at war. Any thread.
+    /// Whether <paramref name="a"/> and <paramref name="b"/> are two different started, undissolved human factions not at war, and no
+    /// <see cref="IPlayerHarmRule"/> lets the first harm the second. Any thread.
     /// </summary>
     static bool NonWarClans(World world, PlayerFaction? a, PlayerFaction? b)
     {
         if (a == b) return false;
         if (a is not { Exists: true, Dissolved: false } || b is not { Exists: true, Dissolved: false }) return false;
 
-        return world.SystemOf<PopulationSystem>() is { Data: var data } && data.Relations.Treaty(a.Index, b.Index) != FactionTreaty.War;
+        return world.SystemOf<PopulationSystem>() is { Data: var data } && data.Relations.Treaty(a.Index, b.Index) != FactionTreaty.War
+            && !world.PlayerHarmRules.Allow(world, a, b);
     }
 
     /// <summary>
@@ -234,7 +236,8 @@ static class ClanShield
         {
             for (int j = i + 1; j < factions.Count; j++)
             {
-                if (Shields(world, factions[i], factions[j])) combat.EndFightsBetween(world, factions[i].Index, factions[j].Index);
+                if (Shields(world, factions[i], factions[j]) && Shields(world, factions[j], factions[i]))
+                    combat.EndFightsBetween(world, factions[i].Index, factions[j].Index);
             }
         }
     }
