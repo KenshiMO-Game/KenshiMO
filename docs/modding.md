@@ -725,6 +725,10 @@ type 1000 (VARIABLE) refuse a mod as taken by `BFrizz_Extra_Extensions` ([dialog
   question asked first ("" for none) and whether it can be chosen. The choice reaches every `ISeatMenuHandler.Chosen(World, PlayerSeat, menu,
   option)`, serially, only for an open option the seat is offered at that moment; a throw disables the handler. A `serverOnly` plugin may use it.
   Engine API of the KenshiMO fork, not in the original (`SeatMenuTests`).
+- **Stored items:** `ItemArchive.Write(item)` (`Meitou.Simulation.Items`) gives an item as text, with the keys a save writes of it and a container's
+  contents, and `ItemArchive.Read(text, factory)` makes it again, null when the game data lacks its record: for a system that keeps items outside
+  every inventory (a market, a mailbox) in its `IModSaveData`. The stolen mark is not kept. Engine API of the KenshiMO fork, not in the original
+  (`ItemArchiveTests`).
 - **Combat experience:** a registered system implementing `ICombatExperienceFilter` (`Meitou.Simulation.Combat`) is asked `Scale(World, CharacterId
   attacker, CharacterId defender, float scale)` for every blow that lands, is blocked or is dodged and every bolt that hits, before either side's
   gains: the answer multiplies all that both learn from it, a knock-out's toughness included. `scale` comes with the sparring multiplier in.

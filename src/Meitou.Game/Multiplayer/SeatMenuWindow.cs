@@ -13,6 +13,11 @@ sealed class SeatMenuWindow(PlayerInterface player)
     readonly Dictionary<string, int> _prompted = new(StringComparer.Ordinal);
 
     /// <summary>
+    /// The menu this opened last and its command: only it is replaced while open, by a newer prompt of the same command.
+    /// </summary>
+    (object? Drawn, string Command) _shown;
+
+    /// <summary>
     /// Opens a menu the server asks to show, once the player's character is made and nothing else is open.
     /// </summary>
     internal void Poll()
@@ -22,7 +27,8 @@ sealed class SeatMenuWindow(PlayerInterface player)
         foreach (var menu in viewer.Menus)
         {
             if (menu.Prompt <= 0 || _prompted.GetValueOrDefault(menu.Command) == menu.Prompt) continue;
-            if (player.ContextMenuWindow.OpenMenu is not null || player.Frontend.PendingConfirmation is not null) return;
+            if (player.Frontend.PendingConfirmation is not null) return;
+            if (player.ContextMenuWindow.OpenMenu is { } open && (!ReferenceEquals(open, _shown.Drawn) || _shown.Command != menu.Command)) return;
 
             _prompted[menu.Command] = menu.Prompt;
             Show(menu);
@@ -49,6 +55,7 @@ sealed class SeatMenuWindow(PlayerInterface player)
         var at = new System.Numerics.Vector2(Math.Max(0, player.Width / 2 - 260), player.Height / 4);
         List<(string Caption, Action Give)> rows = [.. menu.Options.Select(o => (o.Caption, (Action)(() => Choose(menu, o))))];
         player.ContextMenuWindow.OpenMenu = new(menu.Title, at, rows) { MinimumWidth = 520 };
+        _shown = (player.ContextMenuWindow.OpenMenu, menu.Command);
     }
 
     /// <summary>
@@ -57,6 +64,13 @@ sealed class SeatMenuWindow(PlayerInterface player)
     void Choose(SeatMenu menu, SeatMenuOption option)
     {
         if (!option.Open) return;
+
+        // the server may have changed the menu since it was drawn: a row it no longer offers would be dropped without a word, so show what there is now
+        if (player.Viewer.Menus.FirstOrDefault(m => m.Command == menu.Command) is { } now && !now.Options.Contains(option))
+        {
+            Show(now);
+            return;
+        }
 
         void Send() => player.Say(new SeatMenuCommand(menu.Command, option.Id) { Tick = player.Session.CommandTick });
         if (option.Confirm.Length == 0) Send();
