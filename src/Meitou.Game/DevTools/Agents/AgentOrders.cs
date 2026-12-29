@@ -709,7 +709,7 @@ sealed class AgentOrders(PlayerInterface player)
             return false;
         }
 
-        if (t.IsPlayer)
+        if (player.IsViewers(t))
         {
             message = $"refused: {t.Name} is one of the player's own";
             return false;
@@ -721,7 +721,7 @@ sealed class AgentOrders(PlayerInterface player)
             return false;
         }
 
-        player.Say(new AttackOrder(who, target) { Tick = player.Session.CommandTick, Picked = true, Defensive = t.FightsPlayer });
+        player.Say(new AttackOrder(who, target) { Tick = player.Session.CommandTick, Picked = true, Defensive = t.FightsPlayer, Unprovoked = t.IsPlayer && !t.FightsPlayer });
         message = $"attack issued: {who.Count} on {t.Name} {CharacterKey(target)}{(t.HostileToPlayer ? "" : " (not hostile to the player)")}";
         return true;
     }
