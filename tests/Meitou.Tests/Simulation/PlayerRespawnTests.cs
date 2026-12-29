@@ -42,7 +42,7 @@ public class PlayerRespawnTests
         var fell = world.Characters.Next[who.Slot].Position;
         var at = fell + new Vector3(200, 0, 0);
 
-        Assert.Null(PlayerRespawn.Respawn(world, who, at, keepWorn: false, []));
+        world.RunOperatorStep(() => Assert.Null(PlayerRespawn.Respawn(world, who, at, keepWorn: false, [])));
         Assert.Single(cold.Inventory.Items);
 
         Deaths.Kill(world, [who]);
