@@ -54,7 +54,30 @@ sealed class MarketTab(PlayerInterface player)
     /// Whether the overview shows the Market tab: multiplayer with player shops enabled or open house listings.
     /// </summary>
     internal static bool Available(WorldSnapshot snapshot) =>
-        ClanTab.Available(snapshot) && (!snapshot.Viewer.NoPlayerShops || snapshot.HouseListings.Count > 0);
+        ClanTab.Available(snapshot) && (snapshot.Viewer.Store is not null || ListingsAvailable(snapshot));
+
+    /// <summary>
+    /// Whether there are player shops or houses to list.
+    /// </summary>
+    internal static bool ListingsAvailable(WorldSnapshot snapshot) => !snapshot.Viewer.NoPlayerShops || snapshot.HouseListings.Count > 0;
+
+    /// <summary>
+    /// Whether the tab shows the server's store (<see cref="Simulation.Player.SeatStore"/>) rather than the shops, when it has both.
+    /// </summary>
+    internal bool ShowStore { get; set; } = true;
+
+    /// <summary>
+    /// Opens the overview on the server's store; false when <paramref name="command"/> is not its chat command.
+    /// </summary>
+    internal bool OpenStore(string command)
+    {
+        if (player.Viewer.Store is not { } store || command != "/" + store.Command) return false;
+
+        ShowStore = true;
+        player.FaithfulScreens.SetTab("overview", "TabsMain", Index);
+        player.FaithfulScreens.Open("overview");
+        return true;
+    }
 
     /// <summary>
     /// Selects the Faction tab when the Market tab is selected but no longer available.

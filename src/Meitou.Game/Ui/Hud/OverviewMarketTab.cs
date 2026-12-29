@@ -60,6 +60,11 @@ internal sealed class OverviewMarketTab
     bool _onlyListed = true;
 
     /// <summary>
+    /// The server's store, when it runs one.
+    /// </summary>
+    readonly SeatStorePanel _store = new();
+
+    /// <summary>
     /// Left-pane item browser order-side filter (All by default, Selling, or Buying).
     /// </summary>
     MarketListingFilter _listingFilter = MarketListingFilter.All;
@@ -194,6 +199,27 @@ internal sealed class OverviewMarketTab
     {
         var snapshot = player.Session.CurrentSnapshot;
         if (!MarketTab.Available(snapshot)) return;
+
+        if (player.Viewer.Store is { } store)
+        {
+            float barH = 28f * s;
+            bool listings = MarketTab.ListingsAvailable(snapshot);
+            var tab = player.FactionWindow.MarketTab;
+            if (listings)
+            {
+                float w = 200f * s;
+                if (canvas.ForgedButton(KitMotion.Id(BaseId + 0xF0u), new(r.X, r.Y, w, barH), store.Title, selected: tab.ShowStore)) tab.ShowStore = true;
+                if (canvas.ForgedButton(KitMotion.Id(BaseId + 0xF1u), new(r.X + w + 6f * s, r.Y, w, barH), Loc.Tr("Shops and houses"), selected: !tab.ShowStore))
+                    tab.ShowStore = false;
+                r = new(r.X, r.Y + barH + 8f * s, r.Width, MathF.Max(40f, r.Height - barH - 8f * s));
+            }
+
+            if (tab.ShowStore || !listings)
+            {
+                _store.Draw(canvas, player, store, r, s);
+                return;
+            }
+        }
 
         var camTarget = player.Session.Camera.Current.Target;
         var (groups, ordersByItem, itemsById) = _catalog.Build(player.GameDb?.Invoke(), snapshot, camTarget, _itemSearch, _onlyListed,

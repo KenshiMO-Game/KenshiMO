@@ -1279,6 +1279,7 @@ sealed class ChatBox(PlayerInterface player)
                 if (player.Viewer.Projects is { Hub: true }) Log.Guide(Loc.Tr("/hub opens the restoration board."));
                 if (player.Viewer.Projects is { Titles: true }) Log.Guide(Loc.Tr("/titles opens chat badges."));
                 if (player.Viewer.Projects is { Titles: true } && Connection?.IsAdmin == true) Log.Guide(ChatLog.TitleUsage);
+                if (player.Viewer.Store is { } offered) Log.Guide("/" + offered.Command + "  ·  " + offered.Title);
                 foreach (var menu in player.Viewer.Menus) Log.Guide("/" + menu.Command + "  ·  " + menu.Title);
                 foreach (string line in ChatHelp.Lines(Connection?.IsAdmin == true)) Log.Guide(line);
                 return true;
@@ -1319,7 +1320,13 @@ sealed class ChatBox(PlayerInterface player)
                 HandleChannelSetting(rest);
                 return true;
             default:
-                return Menus.Open(cmd);
+                if (player.Viewer.Store is { } store && cmd == "/" + store.Command && player.UiMode != UiMode.Meitou)
+                {
+                    Log.Guide(Loc.Tr("This market needs the Meitou UI style. Choose it in Settings."));
+                    return true;
+                }
+
+                return player.FactionWindow.MarketTab.OpenStore(cmd) || Menus.Open(cmd);
         }
     }
 

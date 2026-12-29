@@ -17095,3 +17095,57 @@ msgstr "Raggio delle guardie del negozio"
 
 msgid "Combat and first aid range in metres. Vendors get 1/3, other staff 2/3. Always includes the shop. Set to 0 for unlimited range."
 msgstr "Raggio di combattimento e di primo soccorso in metri. I negozianti usano 1/3 del raggio e gli altri dipendenti 2/3. Il negozio è sempre incluso. 0 rimuove il limite."
+
+msgid "Shops and houses"
+msgstr "Negozi e case"
+
+msgid "You have {1,num} cats"
+msgstr "Hai {1,num} cats"
+
+msgid "You carry nothing you can sell. What you wear and stolen goods do not count."
+msgstr "Non porti nulla da vendere. Ciò che indossi e la merce rubata non contano."
+
+msgid "You have nothing for sale."
+msgstr "Non hai nulla in vendita."
+
+msgid "{1,num} cats"
+msgstr "{1,num} cats"
+
+msgid "Choose an item from the list"
+msgstr "Scegli un oggetto dalla lista"
+
+msgid "Worth {1,num} cats"
+msgstr "Vale {1,num} cats"
+
+msgid "{1,num} cats each"
+msgstr "{1,num} cats l'uno"
+
+msgid "Minimum: {1,num} cats, its value in the game"
+msgstr "Minimo: {1,num} cats, il suo valore nel gioco"
+
+msgid "Market fee"
+msgstr "Tassa del mercato"
+
+msgid "You get"
+msgstr "Ricevi"
+
+msgid "Put up for sale"
+msgstr "Metti in vendita"
+
+msgid "You cannot have more sales open."
+msgstr "Non puoi avere altre vendite aperte."
+
+msgid "The price is below the minimum."
+msgstr "Il prezzo è sotto il minimo."
+
+msgid "Take back"
+msgstr "Riprendi"
+
+msgid "Take it back in the town where it is."
+msgstr "Riprendilo nella città in cui si trova."
+
+msgid "My sales"
+msgstr "Le mie vendite"
+
+msgid "This market needs the Meitou UI style. Choose it in Settings."
+msgstr "Questo mercato richiede lo stile interfaccia Meitou. Sceglilo nelle impostazioni."

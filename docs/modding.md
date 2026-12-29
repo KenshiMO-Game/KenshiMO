@@ -725,6 +725,12 @@ type 1000 (VARIABLE) refuse a mod as taken by `BFrizz_Extra_Extensions` ([dialog
   question asked first ("" for none) and whether it can be chosen. The choice reaches every `ISeatMenuHandler.Chosen(World, PlayerSeat, menu,
   option)`, serially, only for an open option the seat is offered at that moment; a throw disables the handler. A `serverOnly` plugin may use it.
   Engine API of the KenshiMO fork, not in the original (`SeatMenuTests`).
+- **Player stores:** a system runs a store for a player by setting `PlayerSeat.Store` to a new `SeatStore` (what is for sale, what the player carries
+  and may put up at a price it writes, what it has up, the fee, why it is closed, the last reply) in a serial step; it goes to that player alone, is not
+  saved, and shows in the overview's Market tab (Meitou UI) and by "/" and its `Command` in chat. While it shows, the client sends `Look` every 3 s, so a
+  system need only fill the rows then. `ISeatStoreHandler.Traded(World, PlayerSeat, SeatStoreCommand)` is told serially of what the player does: only on
+  an open row of the seat's current store, with a count it has and, for a sale, at least the row's price; the handler checks everything else itself.
+  Engine API of the KenshiMO fork, not in the original (`SeatStoreTests`).
 - **Stored items:** `ItemArchive.Write(item)` (`Meitou.Simulation.Items`) gives an item as text, with the keys a save writes of it and a container's
   contents, and `ItemArchive.Read(text, factory)` makes it again, null when the game data lacks its record: for a system that keeps items outside
   every inventory (a market, a mailbox) in its `IModSaveData`. The stolen mark is not kept. Engine API of the KenshiMO fork, not in the original

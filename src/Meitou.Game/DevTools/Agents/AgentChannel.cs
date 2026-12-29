@@ -771,9 +771,56 @@ sealed class AgentChannel(GameHost host)
         Add("clipboard", "clipboard", "print the game's clipboard text as a JSON string (null when it holds none)",
             (_, con) => { string json = JsonSerializer.Serialize(host.Player.ClipboardRead?.Invoke()); PrintData(con, json); });
 
+        Add("type", "type <text>", "type text into the interface's field being edited, then Enter", ControlType);
+        Add("store", "store look | buy <row> <count> | sell <row> <count> <price> | back <row> <count>",
+            "act in the server's store as its Market tab does; answers with the store as it was before", ControlStore);
         Add("ui-open", "ui-open settings[:<page>]", "open the settings window, on a page (" + string.Join(", ", SettingsMenu.PageNames) + ")",
             ControlUiOpen, (i, typed) => i == 0 ? SettingsMenu.PageNames.Select(p => "settings:"
             + p).Where(p => p.StartsWith(typed, StringComparison.OrdinalIgnoreCase)) : []);
+    }
+
+    /// <summary>
+    /// The <c>type</c> command: the characters as the keyboard gives them, then Enter.
+    /// </summary>
+    void ControlType(IReadOnlyList<string> args, DevConsole con)
+    {
+        if (args.Count == 0)
+        {
+            con.Error("usage: type <text>");
+            return;
+        }
+
+        string text = string.Join(' ', args);
+        foreach (char c in text) host.Player.UiText(c);
+        host.Player.UiKey(Meitou.Game.Host.Input.Key.Enter, false, false);
+        con.Print($"typed {text}");
+    }
+
+    /// <summary>
+    /// The <c>store</c> command: one <see cref="Simulation.Player.SeatStoreCommand"/>, for a client that draws no window.
+    /// </summary>
+    void ControlStore(IReadOnlyList<string> args, DevConsole con)
+    {
+        var inv = System.Globalization.CultureInfo.InvariantCulture;
+        if (host.Player.Viewer.Store is not { } store)
+        {
+            con.Error("store: this server runs none");
+            return;
+        }
+
+        int action = args.Count == 0 ? -1 : Array.IndexOf(["look", "buy", "sell", "back"], args[0]);
+        long[] numbers = new long[3];
+        for (int i = 1; i < args.Count && i < 4 && action >= 0; i++)
+            if (!long.TryParse(args[i], inv, out numbers[i - 1])) action = -1;
+        if (action < 0)
+        {
+            con.Error("usage: store look | buy <row> <count> | sell <row> <count> <price> | back <row> <count>");
+            return;
+        }
+
+        host.Player.Say(new Simulation.Player.SeatStoreCommand(store.Command, (Simulation.Player.SeatStoreAction)action, numbers[0], (int)numbers[1],
+            (int)numbers[2]) { Tick = host.Player.Session.CommandTick });
+        PrintData(con, JsonSerializer.Serialize(store));
     }
 
     /// <summary>
@@ -997,6 +1044,12 @@ sealed class AgentChannel(GameHost host)
         {
             new Multiplayer.ProjectMenu(host.Player, projects).Open("/" + args[0]);
             PrintData(con, JsonSerializer.Serialize(projects));
+            return;
+        }
+
+        if (host.Player.FactionWindow.MarketTab.OpenStore("/" + args[0]))
+        {
+            PrintData(con, JsonSerializer.Serialize(host.Player.Viewer.Store));
             return;
         }
 

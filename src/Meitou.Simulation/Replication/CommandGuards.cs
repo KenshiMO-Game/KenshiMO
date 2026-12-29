@@ -91,6 +91,7 @@ internal static class CommandGuards
         Factions.ClanAcceptCommand c => OwnBounded(world, seat, c.Characters) is { } own ? c with { Characters = own } : null,
         Factions.ClanInviteCommand c => (c.InviteePlayer?.Length ?? 0) <= MaxName ? c : null,
         SeatMenuCommand c => c.Menu is { Length: <= MaxName } && c.Option is { Length: <= MaxName } ? c : null,
+        SeatStoreCommand c => c.Store is { Length: <= MaxName } && c.Action <= SeatStoreAction.TakeBack && c.Row >= 0 && c.Count >= 0 && c.Price >= 0 ? c : null,
         Progression.ProjectOrder c => c.Item is { Length: <= 128 } ? c : null,
         Trading.ExchangeCommand c => c.Site is { Length: <= MaxKey } ? c : null,
         Construction.DismantleStashCommand c => c.Record is { Length: <= MaxKey } && OwnOrNone(world, seat, c.Target) ? c : null,

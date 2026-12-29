@@ -17103,3 +17103,57 @@ msgstr "Радиус действия охраны магазина"
 
 msgid "Combat and first aid range in metres. Vendors get 1/3, other staff 2/3. Always includes the shop. Set to 0 for unlimited range."
 msgstr "Радиус боя и оказания первой помощи в метрах. У продавцов он составляет 1/3 от заданного, у прочих работников 2/3. Магазин всегда входит в зону. 0 снимает ограничение."
+
+msgid "Shops and houses"
+msgstr "Магазины и дома"
+
+msgid "You have {1,num} cats"
+msgstr "У вас {1,num} кат"
+
+msgid "You carry nothing you can sell. What you wear and stolen goods do not count."
+msgstr "У вас нет ничего на продажу. Надетое и краденое не считается."
+
+msgid "You have nothing for sale."
+msgstr "Вы ничего не продаёте."
+
+msgid "{1,num} cats"
+msgstr "{1,num} кат"
+
+msgid "Choose an item from the list"
+msgstr "Выберите предмет из списка"
+
+msgid "Worth {1,num} cats"
+msgstr "Стоит {1,num} кат"
+
+msgid "{1,num} cats each"
+msgstr "{1,num} кат за штуку"
+
+msgid "Minimum: {1,num} cats, its value in the game"
+msgstr "Минимум: {1,num} кат, цена предмета в игре"
+
+msgid "Market fee"
+msgstr "Сбор рынка"
+
+msgid "You get"
+msgstr "Вы получите"
+
+msgid "Put up for sale"
+msgstr "Выставить на продажу"
+
+msgid "You cannot have more sales open."
+msgstr "Больше продаж открыть нельзя."
+
+msgid "The price is below the minimum."
+msgstr "Цена ниже минимальной."
+
+msgid "Take back"
+msgstr "Забрать"
+
+msgid "Take it back in the town where it is."
+msgstr "Заберите в том городе, где предмет лежит."
+
+msgid "My sales"
+msgstr "Мои продажи"
+
+msgid "This market needs the Meitou UI style. Choose it in Settings."
+msgstr "Этому рынку нужен стиль интерфейса Meitou. Выберите его в настройках."

@@ -107,6 +107,11 @@ public sealed class PlayerSeat
     public IReadOnlyList<SeatMenu> Menus { get; set; } = [];
 
     /// <summary>
+    /// The store the server runs for this seat, published to its player alone (null: none). A system sets a new one to change it, serially; not saved.
+    /// </summary>
+    public SeatStore? Store { get; set; }
+
+    /// <summary>
     /// Admin cheat: allows this seat to select and issue orders to non-player characters, including hostile NPCs (runtime-only, cleared on admin
     /// logout).
     /// </summary>
@@ -159,6 +164,7 @@ public sealed class PlayerSeat
         Faction = faction;
         Projects = null;
         Menus = [];
+        Store = null;
         Starter = CharacterId.None;
         CreationMembers = null;
         OwnsFactionCreation = false;

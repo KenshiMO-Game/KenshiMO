@@ -411,6 +411,7 @@ public static class CommandTable
 
         // KenshiMO fork: from 9000, clear of the original's next numbers.
         new(9000, typeof(Player.SeatMenuCommand), CommandAccess.Seat),
+        new(9001, typeof(Player.SeatStoreCommand), CommandAccess.Seat),
     ];
 
     /// <summary>
