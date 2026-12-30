@@ -479,3 +479,18 @@ msgstr "Time runs the same for everyone: the speed cannot be changed here."
 
 msgid "A {1} acaban de soltarlo: nadie puede llevárselo todavía."
 msgstr "{1} has just been released: nobody can take them away yet."
+
+msgid "En {1} no se venden casas. Búscalas fuera de las zonas seguras."
+msgstr "Houses are not for sale in {1}. Look for them outside the safe zones."
+
+msgid "Ya tienes una casa, y no se puede tener más de una."
+msgstr "You already have a house, and nobody can have more than one."
+
+msgid "Ya tienes {1} casas, y no se pueden tener más."
+msgstr "You already have {1} houses, and nobody can have more."
+
+msgid "Una casa hay que ganársela: te faltan {1} contratos por cumplir, de {2}."
+msgstr "A house has to be earned: you still have {1} contracts to complete, out of {2}."
+
+msgid "Una casa hay que ganársela: te falta un contrato por cumplir, de {1}."
+msgstr "A house has to be earned: you still have one contract to complete, out of {1}."

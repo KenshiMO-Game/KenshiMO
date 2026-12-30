@@ -948,7 +948,8 @@ public sealed partial class World
 
     /// <summary>
     /// The inspected building's detail (<see cref="WorldSnapshot.InspectedBuilding"/>), attaching <see cref="Locks.FixtureRegistry.SalePriceForSite"/>
-    /// when inspecting an unbought town-built <see cref="Construction.BuildSite"/> (including ruins without registered door fixtures).
+    /// when inspecting an unbought town-built <see cref="Construction.BuildSite"/> (including ruins without registered door fixtures). The price is
+    /// the one the mods' rules leave (<see cref="Construction.IHouseRule"/>), as the purchase takes it.
     /// </summary>
     Locks.BuildingDetail? InspectedBuildingOf(Locks.BedSystem? beds, PlayerState viewer, PopulationData? population)
     {
@@ -962,7 +963,10 @@ public sealed partial class World
             detail = detail is null ? new Locks.BuildingDetail(key, []) { SalePrice = price } : detail with { SalePrice = price };
         }
 
-        return detail;
+        if (detail?.SalePrice is not { } asked) return detail;
+
+        long? quoted = HouseRules.CityPrice(this, key, viewer.Faction, asked);
+        return quoted == asked ? detail : detail with { SalePrice = quoted };
     }
 
     /// <summary>

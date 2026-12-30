@@ -760,6 +760,12 @@ type 1000 (VARIABLE) refuse a mod as taken by `BFrizz_Extra_Extensions` ([dialog
   holding on to it when its player asks to be dropped. A downed character of another human faction is picked up without an accepted offer where the
   rule allows the harm. `PlayerRoster.ClansFixed`, a line a mod sets at every load, refuses founding, joining, leaving and sharing clans; only a
   restart gives a player another faction. Engine API of the KenshiMO fork, not in the original (`PlayerHarmTests`).
+- **Town houses:** a registered system implementing `IHouseRule` (`Meitou.Simulation.Construction`) sets what a city asks a human faction for a
+  house (`CityPrice`, in load order, null: not for sale; the building's panel shows it and the purchase takes it) and refuses taking one with a line
+  for the player (`Refuse`, told how many other town houses the faction holds), asked wherever the [house cap](simulation.md#house-cap) is: bought
+  from the city, bought or rented on the house market, an accepted offer, a claim. The city's buyback, property upkeep and which homes a town keeps
+  free for buyers go on with the engine's price; an operator's gift does not ask. A throw drops the rule from the next tick and is hashed. Engine
+  API of the KenshiMO fork, not in the original.
 - **Engagements:** a registered system implementing `ICombatEngageFilter` (`Meitou.Simulation.Combat`) is asked `Allows(World, in EngageAsk)`
   whether a fighter may take on a target: the tick, attacker, target, `Kind`, whether the target is the player's pick (an attack order the
   player gave, or the current target such an order named) and whether the fight is a defence. `EngageKind.Start` is every fight start

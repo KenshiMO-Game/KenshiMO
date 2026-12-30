@@ -870,7 +870,8 @@ public sealed partial class FixtureRegistry
             return;
         }
 
-        if (SalePrice(order.Building, buyer.Index) is not { } price || price != order.Price) return;
+        long? asked = world.HouseRules.CityPrice(world, order.Building, buyer.Index, SalePrice(order.Building, buyer.Index));
+        if (asked is not { } price || price != order.Price) return;
         if (HouseCap.Refuses(world, order.Building, buyer.Index, order)) return;
         if (buyer.Money < price)
         {
@@ -893,7 +894,8 @@ public sealed partial class FixtureRegistry
         if (world.Buildings.Find(order.Building) is not { } site) return;
 
         var data = _usableData ?? world.SystemOf<PopulationSystem>()?.Data;
-        if (SalePriceForSite(world, data, site, buyer.Index) is not { } price || price != order.Price) return;
+        long? asked = world.HouseRules.CityPrice(world, order.Building, buyer.Index, SalePriceForSite(world, data, site, buyer.Index));
+        if (asked is not { } price || price != order.Price) return;
         if (HouseCap.Refuses(world, order.Building, buyer.Index, order)) return;
         if (buyer.Money < price)
         {
