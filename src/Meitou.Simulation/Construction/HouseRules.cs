@@ -134,34 +134,12 @@ sealed class HouseRules : IHookHolder
     /// <summary>
     /// How far round the house its owner may build after every rule, in load order; 0: no land. Any thread.
     /// </summary>
-    internal float LandRadius(World world, HouseAsk ask) => Fold(world, 0f, (rule, radius) => rule.LandRadius(world, ask, radius));
+    internal float LandRadius(World world, HouseAsk ask) => _hooks.Fold(world.Tick, 0f, (rule, radius) => rule.LandRadius(world, ask, radius));
 
     /// <summary>
     /// Whether human factions build only on their houses' land after every rule, in load order. Any thread.
     /// </summary>
-    internal bool BuildOnLandOnly(World world) => Fold(world, false, (rule, only) => rule.BuildOnLandOnly(world, only));
-
-    /// <summary>
-    /// <paramref name="value"/> as each rule in load order leaves it (<paramref name="ask"/>); a rule that throws leaves it as it was.
-    /// </summary>
-    T Fold<T>(World world, T value, Func<IHouseRule, T, T> ask)
-    {
-        for (int i = 0; i < _hooks.Count; i++)
-        {
-            if (!_hooks.Asked(i, world.Tick)) continue;
-
-            try
-            {
-                value = ask(_hooks[i], value);
-            }
-            catch (Exception e)
-            {
-                _hooks.Threw(i, world.Tick, e);
-            }
-        }
-
-        return value;
-    }
+    internal bool BuildOnLandOnly(World world) => _hooks.Fold(world.Tick, false, (rule, only) => rule.BuildOnLandOnly(world, only));
 
     /// <summary>
     /// The question about <paramref name="building"/>; null for a faction no human plays and a building that stands nowhere.

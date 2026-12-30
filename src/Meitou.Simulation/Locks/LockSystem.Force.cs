@@ -106,7 +106,8 @@ public sealed partial class LockSystem
             if (!next[s].Alive || table.Cold(s) is not { ForcingLock: { } id } c) continue;
             if (world.Fixtures.Find(id) is not { } f || f.Lock is not { EffectivelyLocked: true } || world.Offline.Frozen(f.Owner)
                     || f.Kind == FixtureKind.Door && f.DoorBroken || c.Medical is { Incapacitated: true } || !c.CarriedBy.IsNone
-                    || c.IsImprisoned && !PrisonerReaches(world, c, f, next[s].Position))
+                    || c.IsImprisoned && !PrisonerReaches(world, c, f, next[s].Position)
+                    || Refused(world, s, c, f, c.Force == LockForce.Strength ? DoorForce.Break : DoorForce.Cut))
             {
                 c.ForcingLock = null;
                 continue;

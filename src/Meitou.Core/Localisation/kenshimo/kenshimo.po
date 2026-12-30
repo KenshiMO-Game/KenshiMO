@@ -497,3 +497,78 @@ msgstr "A house has to be earned: you still have one contract to complete, out o
 
 msgid "La casa tiene {1} metros de terreno alrededor. Ahí solo puedes construir tú, pero te pueden atacar."
 msgstr "The house has {1} metres of land around it. Only you can build there, but you can still be attacked."
+
+msgid "Has muerto y pierdes puntos de facción: {1}. Te quedan {2} de {3}."
+msgstr "You died and lose faction points: {1}. You have {2} of {3} left."
+
+msgid "Has caído ante otro jugador y pierdes puntos de facción: {1}. Te quedan {2} de {3}."
+msgstr "Another player took you down and you lose faction points: {1}. You have {2} of {3} left."
+
+msgid "Mientras no estabas han intentado forzar la puerta de tu casa."
+msgstr "While you were away someone tried to force the door of your house."
+
+msgid "Mientras no estabas han intentado forzar la puerta de tu casa {1} veces."
+msgstr "While you were away they tried to force the door of your house {1} times."
+
+msgid "Tu casa está protegida: pide {1} puntos de facción y los tiene. Morir los quita."
+msgstr "Your house is protected: it needs {1} faction points and has them. Dying takes them away."
+
+msgid "Tu casa vuelve a estar protegida."
+msgstr "Your house is protected again."
+
+msgid "Tu casa se debilita: tiene {1} de los {2} puntos que pide. Cuesta mucho menos forzarla."
+msgstr "Your house is weakened: it has {1} of the {2} points it needs. It is much easier to break into."
+
+msgid "Tu casa está sin protección: tiene {1} de los {2} puntos que pide. Cualquiera puede forzarla."
+msgstr "Your house is unprotected: it has {1} of the {2} points it needs. Anyone can break into it."
+
+msgid "Su dueño no está y la casa está protegida: no se puede forzar."
+msgstr "Its owner is offline and the house is protected: it cannot be forced."
+
+msgid "La casa está protegida: la puerta no se rompe de un tirón."
+msgstr "The house is protected: the door cannot be torn open by strength."
+
+msgid "Están forzando la puerta de tu casa."
+msgstr "Someone is forcing the door of your house."
+
+msgid "Están forzando la puerta de tu casa, en {1}."
+msgstr "Someone is forcing the door of your house in {1}."
+
+msgid "Están forzando la puerta de la casa de {1}."
+msgstr "Someone is forcing the door of {1}'s house."
+
+msgid "Están forzando la puerta de la casa de {1}, en {2}."
+msgstr "Someone is forcing the door of {1}'s house in {2}."
+
+msgid "Esa casa pide {1} puntos de facción libres, y tienes {2}."
+msgstr "That house needs {1} free faction points, and you have {2}."
+
+msgid "Puntos de facción: {1} de {2}"
+msgstr "Faction points: {1} of {2}"
+
+msgid "Sirven para proteger una casa. Todavía no tienes ninguna."
+msgstr "They protect a house. You do not have one yet."
+
+msgid "Mientras seas novato no los pierdes."
+msgstr "While you are a newcomer you do not lose them."
+
+msgid "Morir quita {1}, y caer ante otro jugador, {2}. Como mucho {3} al día."
+msgstr "Dying takes {1}, and being taken down by another player, {2}. At most {3} a day."
+
+msgid "Cada hora conectado da {1}, y cada contrato, {2}."
+msgstr "Each hour online gives {1}, and each contract, {2}."
+
+msgid "Lo que te sobra protege las casas de tu grupo cuando lleváis {1} h juntos."
+msgstr "What you do not need protects your group's houses once you have been together for {1} h."
+
+msgid "Tu casa está protegida: pide {1}."
+msgstr "Your house is protected: it needs {1}."
+
+msgid "Tu casa está protegida: pide {1}, y {2} los pone tu grupo."
+msgstr "Your house is protected: it needs {1}, and your group gives {2}."
+
+msgid "Tu casa está debilitada: tiene {1} de los {2} que pide."
+msgstr "Your house is weakened: it has {1} of the {2} it needs."
+
+msgid "Tu casa está sin protección: tiene {1} de los {2} que pide."
+msgstr "Your house is unprotected: it has {1} of the {2} it needs."

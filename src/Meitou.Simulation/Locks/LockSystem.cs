@@ -276,7 +276,7 @@ public sealed partial class LockSystem(GameConstants constants, BodyOptions opti
         {
             if (!next[s].Alive || table.Cold(s) is not { PickingLock: { } id } c) continue;
             if (world.Fixtures.Find(id) is not { } f || world.Offline.Frozen(f.Owner) || f.Kind == FixtureKind.Door && f.DoorBroken
-                || c.Medical is { Incapacitated: true } || !c.CarriedBy.IsNone)
+                || c.Medical is { Incapacitated: true } || !c.CarriedBy.IsNone || Refused(world, s, c, f, DoorForce.Pick))
             {
                 c.PickingLock = null;
                 continue;
@@ -379,4 +379,16 @@ public sealed partial class LockSystem(GameConstants constants, BodyOptions opti
     /// </summary>
     static void Say(World world, CharacterCold c, string line) =>
         world.PostAbout(c, Loc.Tr("{1}: {2}", world.ShownName(c, ShownPlace.Notice), Loc.Tr(line)));
+
+    /// <summary>
+    /// Whether a mod's rule keeps the character in <paramref name="s"/> from forcing <paramref name="fixture"/> this <paramref name="way"/>
+    /// (<see cref="IDoorForceRule"/>), telling its player why: the work ends, so it is told once.
+    /// </summary>
+    static bool Refused(World world, int s, CharacterCold c, Fixture fixture, DoorForce way)
+    {
+        if (world.DoorForceRules.Refusal(world, s, fixture, way) is not { } why) return false;
+
+        world.PostAbout(c, why);
+        return true;
+    }
 }

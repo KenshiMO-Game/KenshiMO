@@ -84,6 +84,29 @@ sealed class ParallelHooks<T>(uint tag, string what) where T : class
     internal bool Asked(int i, long tick) => Volatile.Read(ref _faults[i]) >= tick;
 
     /// <summary>
+    /// <paramref name="value"/> as each hook still asked at <paramref name="tick"/>, in load order, leaves it (<paramref name="ask"/>); one that
+    /// throws leaves it as it was. Any thread.
+    /// </summary>
+    internal TValue Fold<TValue>(long tick, TValue value, Func<T, TValue, TValue> ask)
+    {
+        for (int i = 0; i < _hooks.Count; i++)
+        {
+            if (!Asked(i, tick)) continue;
+
+            try
+            {
+                value = ask(_hooks[i].Hook, value);
+            }
+            catch (Exception e)
+            {
+                Threw(i, tick, e);
+            }
+        }
+
+        return value;
+    }
+
+    /// <summary>
     /// Hook <paramref name="i"/> threw <paramref name="e"/> at <paramref name="tick"/> (<see cref="Fault"/>), and its mod is told when it was built
     /// for another version of the game.
     /// </summary>

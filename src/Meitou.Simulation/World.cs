@@ -326,7 +326,7 @@ public sealed partial class World : IDisposable
             RemovalVetoes, ItemCreatedObservers, CombatEngageFilters, BlowReactionFilters, CombatDefenceFilters, ArrangeFilters,
             TargetScoreFilters, DitchItemFilters, BedFilters, BedRestFilters, InventoryAccessFilters, JobScoreFilters, PartMaxFilters,
             GroundItemMoveObservers, ContainerSectionRules, ProductionHolds, TownBuildingObservers, SpawnCustomizers, SpawnObservers, IdleSeats,
-            CoalitionObservers, WarObservers, Furniture, Shelters, GoalSources, PlayerHarmRules, HouseRules,
+            CoalitionObservers, WarObservers, Furniture, Shelters, GoalSources, PlayerHarmRules, HouseRules, DoorForceRules,
         ];
         for (int k = 0; k < this._systems.Count; k++) RegisterHooks(this._systems[k], k);
         for (int k = 0; k < this._systems.Count; k++) RegisterTasks(this._systems[k], k);
@@ -1286,6 +1286,10 @@ public sealed partial class World : IDisposable
     /// The systems that say which town houses human factions may take and at what price (<see cref="Construction.IHouseRule"/>).
     /// </summary>
     internal Construction.HouseRules HouseRules { get; } = new();
+    /// <summary>
+    /// The systems that say how hard the doors are for human factions to force (<see cref="Locks.IDoorForceRule"/>).
+    /// </summary>
+    internal Locks.DoorForceRules DoorForceRules { get; } = new();
     /// <summary>
     /// The systems told when coalitions change (<see cref="Factions.ICoalitionObserver"/>).
     /// </summary>

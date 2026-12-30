@@ -575,7 +575,7 @@ public sealed partial class World
             EmptiedHousesRevision = Fixtures.EmptiedRevision,
             GroundItems = GroundItems.Published(),
             GroundItemsRevision = GroundItems.Revision,
-            Doors = Fixtures.PublishedDoors(),
+            Doors = Fixtures.PublishedDoors(this),
             Containers = _slowContainers.Of(this, () => Fixtures.ContainerSpots),
             TheftContainers = _theftContainers.Of(this),
             Beds = Fixtures.BedSpots,
@@ -954,7 +954,7 @@ public sealed partial class World
     Locks.BuildingDetail? InspectedBuildingOf(Locks.BedSystem? beds, PlayerState viewer, PopulationData? population)
     {
         var detail = beds?.DetailOf(this, viewer.InspectedBuilding, viewer.Faction)
-            ?? Fixtures.DetailOf(viewer.InspectedBuilding, viewer.Faction);
+            ?? Fixtures.DetailOf(this, viewer.InspectedBuilding, viewer.Faction);
         if (viewer.InspectedBuilding is not { } key) return detail;
 
         if (detail?.SalePrice is null && Buildings.Find(key) is { TownBuilt: true } site
@@ -2367,13 +2367,14 @@ public sealed partial class World
     {
         if (task == (byte)CharacterTask.GoTo) return null;
 
-        var l = c.PickingLock is { } id ? Fixtures.Find(id)?.Lock
+        var fixture = c.PickingLock is { } id ? Fixtures.Find(id) : null;
+        var l = c.PickingLock is not null ? fixture?.Lock
             : c.Shackles is { Work: Locks.ShackleWork.Pick } job && Characters.TryResolveNext(job.Wearer, out int w)
                 ? Locks.LockSystem.WornShackles(Characters.Cold(w))?.Lock
                 : null;
         if (l is not { EffectivelyLocked: true }) return null;
 
-        float chance = Locks.Lockpicking.RollChance(c, l.Level);
+        float chance = Locks.Lockpicking.RollChance(c, fixture is null ? l.Level : DoorForceRules.LevelFor(this, c, fixture));
         string text = Loc.Tr("Lockpicking (Chance {1}%)", MathF.Round(chance * 100));
         return new TaskBar(text, l.NextRoll > 0 ? Math.Clamp(l.PickTime / l.NextRoll, 0, 1) : 0);
     }

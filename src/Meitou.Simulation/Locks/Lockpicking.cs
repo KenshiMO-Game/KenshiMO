@@ -105,32 +105,36 @@ public sealed class Lockpicking(GameConstants constants, BodyOptions options)
     /// One update of picking <paramref name="target"/> by the character in <paramref name="picker"/> for <paramref name="dt"/> game seconds (the
     /// task's update time): a weapon in hand is put away first (<see cref="Sheathe"/>); then it sets the pending crime, adds the time, and once it
     /// passes the lock's next-roll time rolls <c>rand() &lt; p</c>: success unlocks; failure waits uniform 5-20 s. Every roll trains lockpicking
-    /// (1.2 x race[37] on success, 0.24 x on failure).
+    /// (1.2 x race[37] on success, 0.24 x on failure). A door's level and time are the ones the mods' rules leave (<see cref="IDoorForceRule"/>).
     /// </summary>
     public PickOutcome Step(World world, int picker, Fixture target, float dt, CrimeSystem? crimes = null)
     {
         var c = world.Characters.Cold(picker);
         if (target.Kind == FixtureKind.Door && target.DoorBroken || target.Lock is not { EffectivelyLocked: true } l) return PickOutcome.Open;
-        if (c is null || !Allowed(c, l.Level)) return PickOutcome.NotAllowed;
+        if (c is null) return PickOutcome.NotAllowed;
+
+        int level = world.DoorForceRules.LevelFor(world, c, target);
+        if (!Allowed(c, level)) return PickOutcome.NotAllowed;
         if (Sheathe(c)) return PickOutcome.Sheathing;
 
         Crime(world, picker, c, target, crimes);
-        var outcome = Roll(world, c, l, Rng.StableHash(target.Id), dt);
+        float effort = world.DoorForceRules.EffortOf(world, picker, target, DoorForce.Pick);
+        var outcome = Roll(world, c, l, level, Rng.StableHash(target.Id), dt / effort);
         if (outcome == PickOutcome.Success) world.Fixtures.Touch(target);
         return outcome;
     }
 
     /// <summary>
-    /// Adds <paramref name="dt"/> to the lock's pick time and, once it passes the next-roll time, rolls (success unlocks; failure waits uniform 5-20
-    /// s) and trains lockpicking.
+    /// Adds <paramref name="dt"/> to the lock's pick time and, once it passes the next-roll time, rolls against <paramref name="level"/> (success
+    /// unlocks; failure waits uniform 5-20 s) and trains lockpicking.
     /// </summary>
-    PickOutcome Roll(World world, CharacterCold c, LockState l, ulong key, float dt)
+    PickOutcome Roll(World world, CharacterCold c, LockState l, int level, ulong key, float dt)
     {
         l.PickTime += Worked(world, dt);
         if (l.PickTime < l.NextRoll) return PickOutcome.Picking;
         l.PickTime = 0;
         ulong counter = (ulong)++l.Rolls * 2;
-        bool success = Rng.Float(Rng.Hash(world.Seed, key, RngPurpose.Lock, counter)) < RollChance(c, l.Level);
+        bool success = Rng.Float(Rng.Hash(world.Seed, key, RngPurpose.Lock, counter)) < RollChance(c, level);
         if (success)
         {
             l.Locked = false;
@@ -163,7 +167,7 @@ public sealed class Lockpicking(GameConstants constants, BodyOptions options)
         if (Sheathe(c)) return PickOutcome.Sheathing;
 
         ShackleCrime(world, picker, wearer, crimes);
-        return Roll(world, c, l, ShackleKey(wearer, item), dt);
+        return Roll(world, c, l, l.Level, ShackleKey(wearer, item), dt);
     }
 
     /// <summary>
@@ -237,7 +241,7 @@ public sealed class Lockpicking(GameConstants constants, BodyOptions options)
         if (c is null || target.Lock is not { Broken: false } l || Sheathe(c)) return false;
 
         Crime(world, cutter, c, target, crimes);
-        l.Hardness -= CutAmount(world, c, dt);
+        l.Hardness -= CutAmount(world, c, dt / world.DoorForceRules.EffortOf(world, cutter, target, DoorForce.Cut));
         if (l.Hardness > 0) return false;
         l.Hardness = 0;
         UseUpTool(world, cutter, c, target.Id);
@@ -286,7 +290,7 @@ public sealed class Lockpicking(GameConstants constants, BodyOptions options)
         var c = world.Characters.Cold(picker);
         if (c is null || target.Lock is not { } l || l.Broken) return false;
         Crime(world, picker, c, target, crimes);
-        if (Strength(c) <= 3 * l.Hardness) return false;
+        if (Strength(c) <= 3 * l.Hardness * world.DoorForceRules.EffortOf(world, picker, target, DoorForce.Break)) return false;
         l.Hardness = 0;
         l.Broken = true;
         if (target.Kind == FixtureKind.Door) target.DoorBroken = true;

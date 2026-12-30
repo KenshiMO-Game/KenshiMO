@@ -770,6 +770,14 @@ type 1000 (VARIABLE) refuse a mod as taken by `BFrizz_Extra_Extensions` ([dialog
   outpost and does not decay. `BuildOnLandOnly` lets human factions build only there and in or on their own buildings, a campfire and a camp bed
   aside. The server refuses, the ghost shows why, and build mode circles the player's own land. A throw drops the rule from the next tick and is
   hashed. Engine API of the KenshiMO fork, not in the original.
+  `HouseHoldings` lists the town houses human factions hold (building, owner, place, the engine's own price) and prices any one.
+- **Forcing doors:** a registered system implementing `IDoorForceRule` (`Meitou.Simulation.Locks`) sets how hard doors of another faction are for
+  the characters of human factions to force; everyone else forces them as in the game ([locks](game/locks.md)). `LockLevel` is the level picks roll
+  against and every panel shows (any thread, pure). `Refuse` stops one way in (`DoorForce`: pick, cut, break by strength, bash) with a line for the
+  player, asked when the way in is planned and on every update, the walk included; `DoorForceAsk.Inside` tells the way out. `Effort` multiplies the
+  work: the time of a pick or cut, the strength of a break, the blows of a bash; asked once an update, try or blow at the door, so it also tells who
+  is at it. Rules run in load order, each handed the answer before it. A throw drops the rule from the next tick and is hashed. Engine API of the
+  KenshiMO fork, not in the original.
 - **Engagements:** a registered system implementing `ICombatEngageFilter` (`Meitou.Simulation.Combat`) is asked `Allows(World, in EngageAsk)`
   whether a fighter may take on a target: the tick, attacker, target, `Kind`, whether the target is the player's pick (an attack order the
   player gave, or the current target such an order named) and whether the fight is a defence. `EngageKind.Start` is every fight start

@@ -141,7 +141,7 @@ public sealed partial class LockSystem
         if (door is null || world.Offline.StructureProtected(door.Owner, c) || door.DoorBroken
             || door.Motion is DoorMotion.Open or DoorMotion.Opening || PlanDropped(world, door, c)
                 || c.Medical is { Incapacitated: true } || (!c.BashOrdered && !c.BashErrand && next[s].Task != (byte)CharacterTask.Attack)
-                        || world.Fixtures.DoorSpotOf(door) is not { } spot)
+                        || world.Fixtures.DoorSpotOf(door) is not { } spot || Refused(world, s, c, door, DoorForce.Bash))
         {
             StopBashing(table, s, c);
             return;
@@ -199,7 +199,7 @@ public sealed partial class LockSystem
         if (!BashBlowLands(c, world.Tick, world.TickSeconds)) return;
 
         // A break's only sound is the door's Break (Task_BashDoor posts no unlock sound), played by the host's door sounds.
-        if (Hit(world, door, c))
+        if (Hit(world, door, s, c))
         {
             world.Fixtures.Touch(door);
             StopBashing(table, s, c);
@@ -325,10 +325,14 @@ public sealed partial class LockSystem
     }
 
     /// <summary>
-    /// One swing at a door (<c>FUN_14029d690</c>): true when it broke the door.
+    /// One swing at a door (<c>FUN_14029d690</c>) by the character in <paramref name="s"/>, less where a mod's rule makes it take more blows
+    /// (<see cref="IDoorForceRule.Effort"/>): true when it broke the door.
     /// </summary>
-    bool Hit(World world, Fixture door, CharacterCold c)
-            => Damage(world, door, Packet(world, c) is var (cut, blunt, animal) ? BlowDamage(cut, blunt, animal) : 20);
+    bool Hit(World world, Fixture door, int s, CharacterCold c)
+    {
+        float damage = Packet(world, c) is var (cut, blunt, animal) ? BlowDamage(cut, blunt, animal) : 20;
+        return Damage(world, door, damage / world.DoorForceRules.EffortOf(world, s, door, DoorForce.Bash));
+    }
 
     /// <summary>
     /// The cut and blunt damage of a basher's blow (its weapon's or fists' packet) and whether it is an animal's; null without the combat constants
@@ -367,7 +371,7 @@ public sealed partial class LockSystem
         if (door.Kind != FixtureKind.Door || door.DoorBroken || world.Offline.Frozen(door.Owner)) return false;
 
         // the damage number at the door (FUN_14029d2b0); queued only while the host shows floaters
-        world.Floaters?.Enqueue(Floater.BuildingHit(door.Position, (int)damage));
+        world.Floaters?.Enqueue(Floater.BuildingHit(door.Position, Math.Max(1, (int)damage)));
         door.DoorProgress -= damage * ProgressPerDamage / door.DoorTarget;
         if (door.DoorProgress > 0) return false;
         if (door.Lock is { } l) l.Locked = false;
@@ -542,9 +546,9 @@ public sealed partial class LockSystem
         if (!order && SquadAutonomy.KeepsPlayerLocks(c) && world.Fixtures.OwnedByHuman(world, building))
             return DoorWayKind.None;
 
-        if (world.Sight.BuildingOf(s) == building) return WayOut(world, c, building, at);
+        if (world.Sight.BuildingOf(s) == building) return WayOut(world, s, c, building, at);
 
-        return WayIn(world, c, building, at, door ?? MainDoor(world, building), order);
+        return WayIn(world, s, c, building, at, door ?? MainDoor(world, building), order);
     }
 
     /// <summary>
@@ -555,13 +559,13 @@ public sealed partial class LockSystem
     /// no inside: 78 serves it from either side. A house frozen for its owner's absence lets anyone inside unlock it (engine choice): its door can
     /// be neither bashed nor picked.
     /// </summary>
-    DoorWayKind WayOut(World world, CharacterCold c, string building, Vector3 at)
+    DoorWayKind WayOut(World world, int s, CharacterCold c, string building, Vector3 at)
     {
         if (world.Offline.Frozen(world.Fixtures.DoorOwner(building))) return DoorWayKind.Unlock;
         if (IsMine(world, c, building))
             return world.Players.Includes(c) && MainDoor(world, building) is not { IsGate: true } ? DoorWayKind.None : DoorWayKind.Unlock;
 
-        return Bashes(world, c, building, at) ? DoorWayKind.Bash : DoorWayKind.None;
+        return Bashes(world, c, building, at) && !Barred(world, s, MainDoor(world, building), DoorForce.Bash) ? DoorWayKind.Bash : DoorWayKind.None;
     }
 
     /// <summary>
@@ -569,19 +573,29 @@ public sealed partial class LockSystem
     /// its own (list B <c>isObjectMine</c>, which 81's list B excludes); else 81 Bashing door when it may (<see cref="Bashes"/>; desire 1 or 1.1);
     /// else, where the restricted rows are offered (<see cref="Restricted"/>), 285 Cutting lock (desire 1.0) with a tool (122 <c>hasTools</c>) and
     /// a working arm, else 76 Lockpicking (desire 0.1) when its skill condition holds (166, <see cref="Lockpicking.Allowed"/>); else none. None
-    /// either into a building of a human faction mutual war keeps the walker's from (<see cref="Factions.ClanShield"/>, <b>Engine</b>).
+    /// either into a building of a human faction mutual war keeps the walker's from (<see cref="Factions.ClanShield"/>, <b>Engine</b>), nor a way a
+    /// mod's rule bars (<see cref="Barred"/>).
     /// </summary>
-    DoorWayKind WayIn(World world, CharacterCold c, string building, Vector3 at, Fixture? door, bool order)
+    DoorWayKind WayIn(World world, int s, CharacterCold c, string building, Vector3 at, Fixture? door, bool order)
     {
         if (IsMine(world, c, building)) return DoorWayKind.Unlock;
         if (!c.IsPlayer && world.Offline.BreakInBlocked(world.Fixtures.OwnerOf(building))) return DoorWayKind.None;
         if (Factions.ClanShield.ShieldsProperty(world, c, world.Fixtures.OwnerOf(building), at)) return DoorWayKind.None;
-        if (Bashes(world, c, building, at)) return DoorWayKind.Bash;
-        if (!Restricted(c, order) || door is not { IsGate: false, Lock: { } l }) return DoorWayKind.None;
+        if (Bashes(world, c, building, at) && !Barred(world, s, door, DoorForce.Bash)) return DoorWayKind.Bash;
+        if (!Restricted(c, order) || door is not { IsGate: false, Lock: not null }) return DoorWayKind.None;
 
-        if (Lockpicking.BestTool(c) is not null && Lockpicking.CanWork(c)) return DoorWayKind.Cut;
-        return Picking.Allowed(c, l.Level) ? DoorWayKind.Pick : DoorWayKind.None;
+        if (Lockpicking.BestTool(c) is not null && Lockpicking.CanWork(c) && !Barred(world, s, door, DoorForce.Cut)) return DoorWayKind.Cut;
+        if (!Picking.Allowed(c, world.DoorForceRules.LevelFor(world, c, door)) || Barred(world, s, door, DoorForce.Pick)) return DoorWayKind.None;
+
+        return DoorWayKind.Pick;
     }
+
+    /// <summary>
+    /// Whether a mod's rule keeps the walker in <paramref name="s"/> from forcing <paramref name="door"/> this <paramref name="way"/>
+    /// (<see cref="IDoorForceRule"/>), saying nothing: the walk's plan looks for another way.
+    /// </summary>
+    static bool Barred(World world, int s, Fixture? door, DoorForce way) =>
+        door is not null && world.DoorForceRules.Refusal(world, s, door, way) is not null;
 
     /// <summary>
     /// The restricted rows (76, 140, 185, 285, 202, 122, 270) are offered to the plan (<c>FUN_14051bae0</c>, <b>Verified</b>): always to a character
@@ -945,7 +959,7 @@ public sealed partial class LockSystem
 
         if (Crimes is not null && door.Owner >= 0 && door.Owner != c.Faction)
             Crimes.SetPending(world, s, Crime.CrimeCode.Burglary, door.Owner, CharacterId.None, Crime.CrimeSystem.MinTimer);
-        if (!BashBlowLands(c, world.Tick, world.TickSeconds) || !Hit(world, door, c)) return;
+        if (!BashBlowLands(c, world.Tick, world.TickSeconds) || !Hit(world, door, s, c)) return;
 
         world.Fixtures.Touch(door);
         WalkOn(table, s, c);

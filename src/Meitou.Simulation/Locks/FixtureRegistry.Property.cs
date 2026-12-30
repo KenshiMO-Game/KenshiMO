@@ -833,6 +833,23 @@ public sealed partial class FixtureRegistry
     }
 
     /// <summary>
+    /// What the city of town house <paramref name="building"/> asks for one like it that is no ruin, whoever holds it now; null for no town house.
+    /// </summary>
+    internal long? WholePrice(World world, PopulationData? data, string building)
+    {
+        if (_properties.TryGetValue(building, out var p))
+        {
+            int owner = p.Data.LevelOwnerOf(p.Building, p.Data.FactionOfSite(p.Site));
+            return p.Data.Db.Find(p.Building.BuildingId) is { } record ? HousePrice(p.Data, record, p.Data.FactionId(owner), destroyed: false) : null;
+        }
+
+        if (data is null || world.Buildings.Find(building) is not { TownBuilt: true, TownSiteIndex: >= 0 } site) return null;
+
+        string? city = data.FactionId(data.FactionOfSite(site.TownSiteIndex));
+        return data.Db.Find(site.Record) is { } house ? HousePrice(data, house, city, destroyed: false) : null;
+    }
+
+    /// <summary>
     /// Whether a town building is a ruin, or was one and is not rebuilt yet: a house has the ruin's price then (<see cref="HousePrice"/>).
     /// </summary>
     internal bool RuinOrUnfinished(TownBuilding b) => PropertySite(b.Key) is { } rebuild ? RuinOrUnfinished(rebuild) : IsDestroyed(b);

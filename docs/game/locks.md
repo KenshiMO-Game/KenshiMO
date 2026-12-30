@@ -69,6 +69,9 @@ Save sample (one of the owner's games, 51 zone files): `lock lvl` values span 0.
 
 ## Lockpicking (Task_PickLock 76, Task_PickLock_Shackles 201)
 
+A code mod can change the level, the work and the ways for the characters of human factions ([Forcing doors](../modding.md), `IDoorForceRule`); the
+rules below are the game's, and what runs without one.
+
 - **Chance** (`FUN_140297dc0`, **Verified** by disassembly): with `L` = lock level and `s` = effective lockpicking skill,
   `p = 0.9` if `s >= L`, else `p = 0.9 / 2^((L - s) / 10)`. A character imprisoned in a cage (`Character+0x2f8 == 2`) uses
   `s - 10` for the roll and the shown chance; the skill condition does not subtract it (**Verified**).

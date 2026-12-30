@@ -853,9 +853,10 @@ public sealed partial class FixtureRegistry
 
     /// <summary>
     /// The doors of the player's buildings and every other door that is not plainly closed, unlocked and whole (open, moving, locked, set to lock,
-    /// broken or damaged), for the snapshot; a new dictionary only when one of them changed.
+    /// broken or damaged), for the snapshot, each lock's level as the mods' rules leave it (<see cref="IDoorForceRule"/>); a new dictionary only when
+    /// one of them changed.
     /// </summary>
-    internal IReadOnlyDictionary<(string Building, int Door), DoorView> PublishedDoors()
+    internal IReadOnlyDictionary<(string Building, int Door), DoorView> PublishedDoors(World world)
     {
         _doorList ??= [.. _all.Where(f => f.Kind == FixtureKind.Door)];
         ulong key = 0x446F6F72 ^ (ulong)_doorList.Count;
@@ -865,7 +866,7 @@ public sealed partial class FixtureRegistry
             if (f.Kind != FixtureKind.Door || !Shown(f)) continue;
             key = Rng.Mix(key ^ (ulong)i) ^ BitConverter.SingleToUInt32Bits(f.OpenAmount) ^ ((ulong)f.Motion << 32)
                     ^ (f.Lock is { EffectivelyLocked: true } ? 1UL << 40 : 0) ^ (f.WantsLock ? 1UL << 41 : 0) ^ (f.DoorBroken ? 1UL << 42 : 0)
-                    ^ (Damaged(f) ? 1UL << 43 : 0);
+                    ^ (Damaged(f) ? 1UL << 43 : 0) ^ ((ulong)world.DoorForceRules.LevelOf(world, f) << 44);
         }
 
         if (key == _publishedDoorsKey) return _publishedDoors;
@@ -875,7 +876,7 @@ public sealed partial class FixtureRegistry
             if (Shown(f))
             {
                 doorViews[(f.Building, f.DoorIndex)] = new DoorView(f.OpenAmount, f.Motion, f.Lock is { EffectivelyLocked: true }, f.WantsLock,
-                        f.DoorBroken, DoorSpotOf(f)?.Centre ?? f.Position, f.RecordId, f.Lock?.Level ?? 0, Damaged(f));
+                        f.DoorBroken, DoorSpotOf(f)?.Centre ?? f.Position, f.RecordId, world.DoorForceRules.LevelOf(world, f), Damaged(f));
             }
         }
 
@@ -892,7 +893,7 @@ public sealed partial class FixtureRegistry
     /// <summary>
     /// The panel's view of a building's doors, or of a selected container fixture's emptiness (null for no building, or one without fixtures).
     /// </summary>
-    internal BuildingDetail? DetailOf(string? instance, int faction)
+    internal BuildingDetail? DetailOf(World world, string? instance, int faction)
     {
         if (instance is null) return null;
 
@@ -926,8 +927,8 @@ public sealed partial class FixtureRegistry
 
         var doorList = list.Where(f => f.Kind == FixtureKind.Door).OrderBy(f => f.DoorIndex)
             .Select(f
-                    => new DoorDetail(f.Motion is DoorMotion.Open or DoorMotion.Opening, f.Lock is { EffectivelyLocked: true }, f.Lock?.Level ?? 0,
-                            f.DoorBroken, f.RecordId, f.WantsLock, f.DoorProgress)).ToArray();
+                    => new DoorDetail(f.Motion is DoorMotion.Open or DoorMotion.Opening, f.Lock is { EffectivelyLocked: true },
+                            world.DoorForceRules.LevelOf(world, f), f.DoorBroken, f.RecordId, f.WantsLock, f.DoorProgress)).ToArray();
         return new BuildingDetail(instance, doorList, OwnsBuilding(instance, faction), PublicOf(instance))
         {
             SalePrice = SalePrice(instance, faction),
