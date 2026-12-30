@@ -245,6 +245,29 @@ sealed unsafe class SteamSession : IDisposable
     }
 
     /// <summary>
+    /// The connection to the Steam client a join of the home server needs, made now if there is none: this game takes Kenshi's App ID, which Steam asks
+    /// for, and an earlier try that failed is made again, for a player who has opened Steam since. What the player has to do when Steam is not
+    /// ready; null when it is.
+    /// </summary>
+    public static string? StartForHome(GameInstall install, GameOptions game)
+    {
+        if (Current?.Online is null && !game.NoSteamOnline)
+        {
+            Meitou.Steam.SteamAppId.TryClaimKenshi(Environment.CurrentDirectory, out _);
+            if (Current is null) TryStart(install, library: false, online: true);
+            else Current.StartOnline();
+        }
+
+        if (Current?.Online is not { } online) return Loc.Tr("KenshiMO reaches its server through Steam. Open Steam, sign in and try again.");
+        if (!online.Account.SignedIn)
+            return Loc.Tr("Steam has no connection. Check it and try again. If you closed Steam, start KenshiMO again.");
+
+        return online.Account.Owns(KenshiAppId)
+            ? null
+            : Loc.Tr("This Steam account does not have Kenshi. Steam only lets in those who have it in their library.");
+    }
+
+    /// <summary>
     /// Connects to the Steam client and listens for the friends list's join requests; logs why when it cannot, and the game uses its other transports.
     /// </summary>
     void StartOnline()

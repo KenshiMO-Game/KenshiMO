@@ -79,11 +79,12 @@ static class Relaunch
 
     /// <summary>
     /// The options that join as <paramref name="game"/> did: its <c>+connect</c> target again (a Steam lobby is looked up again, so its host is joined
-    /// over the Steam transport), else <c>--connect</c> with its <c>--transport</c>.
+    /// over the Steam transport; so is the home server's page), else <c>--connect</c> with its <c>--transport</c>.
     /// </summary>
     public static string[] JoinOptions(GameOptions game)
     {
         if (game.Join is { } join) return [JoinParser.ConnectSwitch, join.ConnectValue];
+        if (game.HomeDoor is { } page) return ["--connect", page];
         if (game.Transport is { } transport) return ["--connect", game.Connect!, "--transport", transport];
 
         return ["--connect", game.Connect!];

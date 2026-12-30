@@ -70,6 +70,11 @@ sealed class HomeServer(PlayerInterface player, HomeFile file)
     /// </summary>
     static readonly TimeSpan AskEvery = TimeSpan.FromSeconds(5), AnswerWait = TimeSpan.FromSeconds(1.5);
 
+    /// <summary>
+    /// How often the title asks a server's page (<see cref="HomeDoor"/>), which the server renews once a minute.
+    /// </summary>
+    static readonly TimeSpan AskPageEvery = TimeSpan.FromSeconds(20);
+
     /// <inheritdoc cref="AskEvery"/>
     const int Questions = 2;
 
@@ -159,7 +164,7 @@ sealed class HomeServer(PlayerInterface player, HomeFile file)
 
         Info = question.Answer.Result;
         State = StateOf(Info);
-        if (Stopwatch.GetElapsedTime(question.At) >= AskEvery) _question = null;
+        if (Stopwatch.GetElapsedTime(question.At) >= (HomeDoor.Is(file.Server) ? AskPageEvery : AskEvery)) _question = null;
     }
 
     /// <summary>
@@ -178,6 +183,7 @@ sealed class HomeServer(PlayerInterface player, HomeFile file)
     /// </summary>
     async Task<ServerInfo?> Ask()
     {
+        if (HomeDoor.Is(file.Server)) return InfoOf(await HomeDoor.AskAsync(file.Server!).ConfigureAwait(false));
         if (!JoinInput.TryParse(file.Server, out var request)) return null;
         if (!TransportAddress.TryParse(request.Display, TransportKind.Udp, out var address)) return null;
 
@@ -195,6 +201,12 @@ sealed class HomeServer(PlayerInterface player, HomeFile file)
             return null;
         }
     }
+
+    /// <summary>
+    /// What the server's page says, as the server itself would; null while it is closed.
+    /// </summary>
+    static ServerInfo? InfoOf(HomeDoorAnswer? answer) =>
+        answer is { Steam: not null } ? new("KenshiMO", "", answer.Protocolo, "", answer.Jugando, answer.Plazas, "", 0) : null;
 
     /// <summary>
     /// Shows a password prompt or the reason a join failed, over the title.
@@ -230,7 +242,7 @@ sealed class HomeServer(PlayerInterface player, HomeFile file)
             return;
         }
 
-        if (!JoinInput.TryParse(file.Server, out var request))
+        if (!TryRequest(out var request))
         {
             player.PlainMessageBox("KenshiMO", Loc.Tr("That is not an address. Use host:port, an invite link or a +connect text."));
             return;
@@ -244,7 +256,18 @@ sealed class HomeServer(PlayerInterface player, HomeFile file)
     /// Whether <paramref name="request"/> leads to the home server.
     /// </summary>
     internal bool Is(JoinRequest request) =>
-        JoinInput.TryParse(file.Server, out var home) && string.Equals(home.Display, request.Display, StringComparison.OrdinalIgnoreCase);
+        TryRequest(out var home) && string.Equals(home.Display, request.Display, StringComparison.OrdinalIgnoreCase);
+
+    /// <summary>
+    /// The join that leads to the home server: by its page, or straight to its address.
+    /// </summary>
+    bool TryRequest(out JoinRequest request)
+    {
+        if (!HomeDoor.Is(file.Server)) return JoinInput.TryParse(file.Server, out request);
+
+        request = new(["--connect", file.Server!], "KenshiMO");
+        return true;
+    }
 
     #endregion
 

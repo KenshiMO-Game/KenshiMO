@@ -17584,6 +17584,30 @@ msgstr "Círculos: zona segura"
 msgid "Back"
 msgstr "Voltar"
 
+msgid "KenshiMO reaches its server through Steam. Open Steam, sign in and try again."
+msgstr "O KenshiMO chega ao servidor pelo Steam. Abra o Steam, entre na sua conta e tente de novo."
+
+msgid "Steam has no connection. Check it and try again. If you closed Steam, start KenshiMO again."
+msgstr "O Steam está sem conexão. Verifique e tente de novo. Se você fechou o Steam, abra o KenshiMO outra vez."
+
+msgid "This Steam account does not have Kenshi. Steam only lets in those who have it in their library."
+msgstr "Esta conta do Steam não tem o Kenshi. O Steam só deixa passar quem o tem na biblioteca."
+
+msgid "Could not find out where the server is. Check your connection and try again."
+msgstr "Não foi possível saber onde está o servidor. Verifique sua conexão e tente de novo."
+
+msgid "The server is closed now. Try again later."
+msgstr "O servidor está fechado agora. Tente mais tarde."
+
+msgid "Steam could not reach the server. Try again in a minute."
+msgstr "O Steam não conseguiu chegar ao servidor. Tente de novo em um minuto."
+
+msgid "the server does not answer"
+msgstr "o servidor não responde"
+
+msgid "the server closed it"
+msgstr "o servidor a encerrou"
+
 msgid "Looking for the server…"
 msgstr "Procurando o servidor…"
 

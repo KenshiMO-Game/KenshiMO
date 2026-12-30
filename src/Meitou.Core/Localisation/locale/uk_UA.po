@@ -17173,6 +17173,30 @@ msgstr "Кола: безпечна зона"
 msgid "Back"
 msgstr "Назад"
 
+msgid "KenshiMO reaches its server through Steam. Open Steam, sign in and try again."
+msgstr "KenshiMO підключається до сервера через Steam. Відкрийте Steam, увійдіть в акаунт і спробуйте ще раз."
+
+msgid "Steam has no connection. Check it and try again. If you closed Steam, start KenshiMO again."
+msgstr "Steam не має з’єднання. Перевірте його і спробуйте ще раз. Якщо ви закривали Steam, перезапустіть KenshiMO."
+
+msgid "This Steam account does not have Kenshi. Steam only lets in those who have it in their library."
+msgstr "На цьому акаунті Steam немає Kenshi. Steam пропускає лише тих, у кого гра є в бібліотеці."
+
+msgid "Could not find out where the server is. Check your connection and try again."
+msgstr "Не вдалося дізнатися, де сервер. Перевірте з’єднання і спробуйте ще раз."
+
+msgid "The server is closed now. Try again later."
+msgstr "Сервер зараз закритий. Спробуйте пізніше."
+
+msgid "Steam could not reach the server. Try again in a minute."
+msgstr "Steam не зміг зв’язатися із сервером. Спробуйте за хвилину."
+
+msgid "the server does not answer"
+msgstr "сервер не відповідає"
+
+msgid "the server closed it"
+msgstr "сервер закрив з’єднання"
+
 msgid "Looking for the server…"
 msgstr "Пошук сервера…"
 

@@ -380,6 +380,12 @@ sealed class ServerSessions(GameHost host) : IServerJoin
             return false;
         }
 
+        if (request.IsHomeDoor && SteamSession.StartForHome(host.Install, host.GameOptions) is { } problem)
+        {
+            _failure = problem;
+            return false;
+        }
+
         Launch(new(request, playerId, hostToken, serverPassword));
         return true;
     }
@@ -635,7 +641,7 @@ sealed class ServerSessions(GameHost host) : IServerJoin
         if (TryReconnect(connection)) return true;
 
         Console.WriteLine($"replica   {connection.EndReason}");
-        Leave(Loc.Tr("The connection to the server ended: {1}", connection.EndReason));
+        Leave(Loc.Tr("The connection to the server ended: {1}", ReasonOf(connection)));
         return true;
     }
 
@@ -706,10 +712,22 @@ sealed class ServerSessions(GameHost host) : IServerJoin
         _played ??= StartedJoin();
         if (_played is null) return false;
 
-        _reconnect = (0, Due(RetryWaits[0]), host.Session.Camera.Current.Target, connection.EndReason);
+        _reconnect = (0, Due(RetryWaits[0]), host.Session.Camera.Current.Target, ReasonOf(connection));
         Console.WriteLine($"multiplayer  the link was lost ({connection.EndReason}): joining again");
         ShowReconnect();
         return true;
+    }
+
+    /// <summary>
+    /// Why the link ended, for the player: Steam's own words for a closed one are for the log, so of the home server reached over Steam it says only who
+    /// ended it.
+    /// </summary>
+    string ReasonOf(ReplicaConnection connection)
+    {
+        bool plain = connection.State == LinkState.Closed && (_played ?? StartedJoin()) is { Request.IsHomeDoor: true };
+        if (!plain) return connection.EndReason;
+
+        return connection.Lost ? Loc.Tr("the server does not answer") : Loc.Tr("the server closed it");
     }
 
     /// <summary>

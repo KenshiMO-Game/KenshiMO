@@ -94,7 +94,7 @@ sealed class HomeFile
     };
 
     /// <summary>
-    /// The server's address, <c>host:port</c>.
+    /// The server's address, <c>host:port</c>, or the page of its site that says where it is on the Steam network (<see cref="HomeDoor"/>).
     /// </summary>
     public string? Server { get; init; }
 

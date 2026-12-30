@@ -7692,7 +7692,7 @@ msgid "Connection"
 msgstr "Conexión"
 
 msgid "Could not join the game: {1}"
-msgstr "No se pudo unirse a la partida: {1}"
+msgstr "No se pudo entrar: {1}"
 
 msgid "Connecting to {1}..."
 msgstr "Conectando con {1}..."
@@ -17206,6 +17206,30 @@ msgstr "Círculos: zona segura"
 
 msgid "Back"
 msgstr "Atrás"
+
+msgid "KenshiMO reaches its server through Steam. Open Steam, sign in and try again."
+msgstr "KenshiMO entra a su servidor a través de Steam. Abre Steam, entra con tu cuenta y vuelve a probar."
+
+msgid "Steam has no connection. Check it and try again. If you closed Steam, start KenshiMO again."
+msgstr "Steam no tiene conexión. Revísala y vuelve a probar. Si has cerrado Steam, vuelve a abrir KenshiMO."
+
+msgid "This Steam account does not have Kenshi. Steam only lets in those who have it in their library."
+msgstr "Esta cuenta de Steam no tiene Kenshi. Steam solo deja pasar a quien lo tiene en su biblioteca."
+
+msgid "Could not find out where the server is. Check your connection and try again."
+msgstr "No se ha podido saber dónde está el servidor. Revisa tu conexión y vuelve a probar."
+
+msgid "The server is closed now. Try again later."
+msgstr "El servidor está cerrado ahora. Prueba más tarde."
+
+msgid "Steam could not reach the server. Try again in a minute."
+msgstr "Steam no ha podido llegar al servidor. Vuelve a probar en un minuto."
+
+msgid "the server does not answer"
+msgstr "el servidor no responde"
+
+msgid "the server closed it"
+msgstr "el servidor la ha cerrado"
 
 msgid "Looking for the server…"
 msgstr "Buscando el servidor…"

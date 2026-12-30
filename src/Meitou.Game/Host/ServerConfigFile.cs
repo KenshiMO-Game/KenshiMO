@@ -35,7 +35,7 @@ static class ServerConfigFile
     /// </summary>
     static readonly (string Option, bool TakesValue)[] Options =
     [
-        (WorldSettingOption, true), ("--listen", true), ("--listen-bind", true), ("--transport", true), ("--player-mode", true), ("--max-players", true),
+        (WorldSettingOption, true), ("--listen", true), ("--listen-bind", true), ("--listen-steam", true), ("--transport", true), ("--player-mode", true), ("--max-players", true),
         ("--join-rate", true), ("--max-queue", true),
         ("--ticket-webhook", true), ("--moderation-webhook", true),
         ("--public", false), ("--server-name", true), ("--public-port", true), ("--public-host", true),

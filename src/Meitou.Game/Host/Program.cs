@@ -117,7 +117,7 @@ static class Program
         if (!game.Server) GameLanguage.Fallback = GameLanguage.OfSystem();
         Loc.Use(install);   // the language of settings.cfg: texts from locale/<code>/LC_MESSAGES/main.mo (docs/formats/localisation.md)
         MachineTranslationSetup.Apply(config);   // the player's own translation service and chat translation choices (Interface settings)
-        if (CheckSteamTransport(game, world) is { } steamExit) return steamExit;
+        if (CheckSteamTransport(install, game, world) is { } steamExit) return steamExit;
 
         PlaceDefaultView(game, world);
         Data.World.HeightmapRepair.Configure(install, config.FixGround);
@@ -139,7 +139,7 @@ static class Program
         if (world.Screenshot is not null || game.ListStarts) return null;
 
         bool library = !world.Headless;
-        bool online = !game.NoSteamOnline && (library || game.WantsSteamNetwork);
+        bool online = !game.NoSteamOnline && game.ListenSteam is null && (library || game.WantsSteamNetwork);
         return library || online ? SteamSession.TryStart(install, library, online) : null;
     }
 
@@ -171,9 +171,10 @@ static class Program
     /// transport needs the connection to the Steam client. The exit code when it is not there or the lobby cannot be joined (3, or as
     /// <see cref="Multiplayer.GameRelaunch.ReturnToTitle"/> does), else null.
     /// </summary>
-    static int? CheckSteamTransport(GameOptions game, WorldOptions world)
+    static int? CheckSteamTransport(GameInstall install, GameOptions game, WorldOptions world)
     {
-        if (Replica.ReplicaStart.ResolveLobby(game) is { } lobbyProblem)
+        string? home = Kenshimo.HomeDoor.Is(game.Connect) ? SteamSession.StartForHome(install, game) : null;
+        if ((home ?? Replica.ReplicaStart.ResolveLobby(game)) is { } lobbyProblem)
         {
             Console.Error.WriteLine(lobbyProblem);
             return Multiplayer.GameRelaunch.ReturnToTitle(game, world, 3, lobbyProblem);

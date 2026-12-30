@@ -17967,6 +17967,30 @@ msgstr "圆圈：安全区"
 msgid "Back"
 msgstr "返回"
 
+msgid "KenshiMO reaches its server through Steam. Open Steam, sign in and try again."
+msgstr "KenshiMO 通过 Steam 连接服务器。请打开 Steam 并登录，然后重试。"
+
+msgid "Steam has no connection. Check it and try again. If you closed Steam, start KenshiMO again."
+msgstr "Steam 没有连接。请检查后重试。如果你关闭过 Steam，请重新启动 KenshiMO。"
+
+msgid "This Steam account does not have Kenshi. Steam only lets in those who have it in their library."
+msgstr "此 Steam 账号没有 Kenshi。Steam 只允许库中拥有该游戏的人进入。"
+
+msgid "Could not find out where the server is. Check your connection and try again."
+msgstr "无法得知服务器的位置。请检查网络连接后重试。"
+
+msgid "The server is closed now. Try again later."
+msgstr "服务器目前已关闭。请稍后再试。"
+
+msgid "Steam could not reach the server. Try again in a minute."
+msgstr "Steam 无法连接到服务器。请一分钟后重试。"
+
+msgid "the server does not answer"
+msgstr "服务器没有响应"
+
+msgid "the server closed it"
+msgstr "服务器关闭了连接"
+
 msgid "Looking for the server…"
 msgstr "正在查找服务器…"
 

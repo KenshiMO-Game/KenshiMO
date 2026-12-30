@@ -17169,6 +17169,30 @@ msgstr "원: 안전 구역"
 msgid "Back"
 msgstr "뒤로"
 
+msgid "KenshiMO reaches its server through Steam. Open Steam, sign in and try again."
+msgstr "KenshiMO는 Steam을 통해 서버에 접속합니다. Steam을 켜고 로그인한 뒤 다시 시도하세요."
+
+msgid "Steam has no connection. Check it and try again. If you closed Steam, start KenshiMO again."
+msgstr "Steam이 연결되어 있지 않습니다. 확인한 뒤 다시 시도하세요. Steam을 껐다면 KenshiMO를 다시 시작하세요."
+
+msgid "This Steam account does not have Kenshi. Steam only lets in those who have it in their library."
+msgstr "이 Steam 계정에는 Kenshi가 없습니다. Steam은 라이브러리에 Kenshi가 있는 사람만 들여보냅니다."
+
+msgid "Could not find out where the server is. Check your connection and try again."
+msgstr "서버 위치를 알아내지 못했습니다. 연결을 확인하고 다시 시도하세요."
+
+msgid "The server is closed now. Try again later."
+msgstr "지금은 서버가 닫혀 있습니다. 나중에 다시 시도하세요."
+
+msgid "Steam could not reach the server. Try again in a minute."
+msgstr "Steam이 서버에 닿지 못했습니다. 1분 뒤에 다시 시도하세요."
+
+msgid "the server does not answer"
+msgstr "서버가 응답하지 않습니다"
+
+msgid "the server closed it"
+msgstr "서버가 연결을 닫았습니다"
+
 msgid "Looking for the server…"
 msgstr "서버를 찾는 중…"
 

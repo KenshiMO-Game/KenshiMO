@@ -190,7 +190,7 @@ sealed class ServerHubHost : IDisposable
         Console.WriteLine($"{ListeningLine} {_hub.Endpoint}{SecretsNote(settings)}");
         if (SteamTransports.Wanted(options)) _hosting = SteamHosting.Start(port, options.MaxPlayers);
 
-        if (listener is UdpServerListener udp) udp.Query = () => _identity.Info;
+        foreach (var udp in Sockets(listener).OfType<UdpServerListener>()) udp.Query = () => _identity.Info;
         if (!options.StopWithHost)
         {
             _positions = new PlayerPositionHistory();
@@ -227,7 +227,8 @@ sealed class ServerHubHost : IDisposable
         if (!SteamTransports.Wanted(options))
         {
             var udp = new UdpOptions { MaxConnections = options.UdpLimit };
-            return Transports.Listen(options.EffectiveTransport, port, ListenBind(options), udp);
+            var socket = Transports.Listen(options.EffectiveTransport, port, ListenBind(options), udp);
+            return options.ListenSteam is { } door ? WithSteamDoor(socket, door, options.MaxPlayers) : socket;
         }
 
         var steam = SteamTransports.Listen(port, out string? problem)
@@ -245,6 +246,22 @@ sealed class ServerHubHost : IDisposable
             throw;
         }
     }
+
+    /// <summary>
+    /// <paramref name="socket"/> with the Steam network's door beside it (<c>--listen-steam</c>).
+    /// </summary>
+    static CompositeListener WithSteamDoor(IListener socket, int port, int maxPlayers)
+    {
+        if (SteamServerDoor.TryOpen(port, maxPlayers, out string? problem) is { } door) return new(socket, door);
+
+        socket.Dispose();
+        throw new ListenFailedException("hub", $"--listen-steam: {problem}");
+    }
+
+    /// <summary>
+    /// The listeners <paramref name="listener"/> is made of: itself, or a composite's parts.
+    /// </summary>
+    static IReadOnlyList<IListener> Sockets(IListener listener) => listener is CompositeListener { Parts: var parts } ? parts : [listener];
 
     /// <summary>
     /// The address <c>--listen-bind</c> names (checked when the options were read); null without it: every address.

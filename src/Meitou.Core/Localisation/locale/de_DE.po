@@ -17178,6 +17178,30 @@ msgstr "Kreise: Schutzzone"
 msgid "Back"
 msgstr "Zurück"
 
+msgid "KenshiMO reaches its server through Steam. Open Steam, sign in and try again."
+msgstr "KenshiMO erreicht seinen Server über Steam. Öffne Steam, melde dich an und versuche es noch einmal."
+
+msgid "Steam has no connection. Check it and try again. If you closed Steam, start KenshiMO again."
+msgstr "Steam hat keine Verbindung. Prüfe sie und versuche es noch einmal. Wenn du Steam geschlossen hast, starte KenshiMO neu."
+
+msgid "This Steam account does not have Kenshi. Steam only lets in those who have it in their library."
+msgstr "Dieses Steam-Konto hat Kenshi nicht. Steam lässt nur Spieler durch, die es in ihrer Bibliothek haben."
+
+msgid "Could not find out where the server is. Check your connection and try again."
+msgstr "Der Server konnte nicht gefunden werden. Prüfe deine Verbindung und versuche es noch einmal."
+
+msgid "The server is closed now. Try again later."
+msgstr "Der Server ist gerade geschlossen. Versuche es später noch einmal."
+
+msgid "Steam could not reach the server. Try again in a minute."
+msgstr "Steam konnte den Server nicht erreichen. Versuche es in einer Minute noch einmal."
+
+msgid "the server does not answer"
+msgstr "der Server antwortet nicht"
+
+msgid "the server closed it"
+msgstr "der Server hat sie beendet"
+
 msgid "Looking for the server…"
 msgstr "Server wird gesucht…"
 

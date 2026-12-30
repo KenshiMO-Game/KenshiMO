@@ -19,6 +19,14 @@ sealed unsafe class SteamRuntime : IDisposable
     static readonly string[] ClientVersions = ["SteamClient023", "SteamClient022", "SteamClient021"];
 
     /// <summary>
+    /// The version <see cref="Release"/> asks for <c>BShutdownIfAllPipesClosed</c> and its slot there, one lower from 022 on.
+    /// </summary>
+    const string ShutdownVersion = "SteamClient021";
+
+    /// <inheritdoc cref="ShutdownVersion"/>
+    const int ShutdownSlot = 23;
+
+    /// <summary>
     /// The matchmaking interface's version.
     /// </summary>
     const string MatchmakingVersion = "SteamMatchMaking009";
@@ -32,6 +40,16 @@ sealed unsafe class SteamRuntime : IDisposable
     /// The utils interface's version.
     /// </summary>
     const string UtilsVersion = "SteamUtils011";
+
+    /// <summary>
+    /// The user interface's version.
+    /// </summary>
+    const string UserVersion = "SteamUser023";
+
+    /// <summary>
+    /// The apps interface's version.
+    /// </summary>
+    const string AppsVersion = "STEAMAPPS_INTERFACE_VERSION008";
 
     /// <summary>
     /// How many times <see cref="DrainClosing"/> looks.
@@ -59,6 +77,11 @@ sealed unsafe class SteamRuntime : IDisposable
     readonly SteamInterface _client;
 
     /// <summary>
+    /// The client's library.
+    /// </summary>
+    readonly nint _library;
+
+    /// <summary>
     /// The pipe to the client (<c>CreateSteamPipe</c>).
     /// </summary>
     readonly int _pipe;
@@ -83,7 +106,7 @@ sealed unsafe class SteamRuntime : IDisposable
     /// </summary>
     SteamRuntime(SteamInterface client, int user, int pipe, nint library, SteamInterface sockets)
     {
-        _client = client;
+        (_client, _library) = (client, library);
         (_pipe, _user) = (pipe, user);
         nint next = NativeLibrary.GetExport(library, "Steam_BGetCallback");
         nint free = NativeLibrary.GetExport(library, "Steam_FreeLastCallback");
@@ -94,6 +117,7 @@ sealed unsafe class SteamRuntime : IDisposable
         Network = new SteamNetwork(Sockets, Callbacks);
         Presence = new SteamPresence(Generic(client, user, pipe, FriendsVersion), Callbacks);
         Lobbies = new SteamLobbies(Generic(client, user, pipe, MatchmakingVersion), Utils);
+        Account = new SteamAccount(Generic(client, user, pipe, UserVersion), Generic(client, user, pipe, AppsVersion));
         _thread = new Thread(Pump) { IsBackground = true, Name = "Meitou.Steam", Priority = ThreadPriority.AboveNormal };
         _thread.Start();
     }
@@ -153,26 +177,45 @@ sealed unsafe class SteamRuntime : IDisposable
     /// <summary>
     /// The client's <c>ISteamClient</c> of the newest version it has.
     /// </summary>
-    static SteamInterface CreateClient(nint library)
+    internal static SteamInterface CreateClient(nint library)
     {
-        var create = (delegate* unmanaged[Cdecl]<byte*, int*, nint>)NativeLibrary.GetExport(library, "CreateInterface");
         foreach (string version in ClientVersions)
         {
-            int code = 0;
-            fixed (byte* name = SteamInterface.Utf8(version))
-            {
-                nint pointer = create(name, &code);
-                if (pointer != 0) return new SteamInterface(pointer);
-            }
+            var client = ClientOf(library, version);
+            if (!client.IsNull) return client;
         }
 
         return default;
     }
 
     /// <summary>
+    /// The client's <c>ISteamClient</c> of <paramref name="version"/> (the library's <c>CreateInterface</c>); null for one it lacks.
+    /// </summary>
+    static SteamInterface ClientOf(nint library, string version)
+    {
+        var create = (delegate* unmanaged[Cdecl]<byte*, int*, nint>)NativeLibrary.GetExport(library, "CreateInterface");
+        int code = 0;
+        fixed (byte* name = SteamInterface.Utf8(version))
+            return new SteamInterface(create(name, &code));
+    }
+
+    /// <summary>
+    /// Releases <paramref name="user"/> and its pipe (<c>ReleaseUser</c>, <c>BReleaseSteamPipe</c>) and, when no other pipe is open, ends the library's
+    /// threads (<c>BShutdownIfAllPipesClosed</c>): one still running while the process ends crashes it.
+    /// </summary>
+    internal static void Release(nint library, SteamInterface client, int user, int pipe)
+    {
+        ((delegate* unmanaged[Cdecl]<nint, int, int, void>)client.Method(4))(client.Pointer, pipe, user);
+        ((delegate* unmanaged[Cdecl]<nint, int, byte>)client.Method(1))(client.Pointer, pipe);
+
+        var last = ClientOf(library, ShutdownVersion);
+        if (!last.IsNull) ((delegate* unmanaged[Cdecl]<nint, byte>)last.Method(ShutdownSlot))(last.Pointer);
+    }
+
+    /// <summary>
     /// The interface of <paramref name="version"/> (<c>GetISteamGenericInterface</c>, slot 12 of <c>ISteamClient</c>); null for one the client lacks.
     /// </summary>
-    static SteamInterface Generic(SteamInterface client, int user, int pipe, string version)
+    internal static SteamInterface Generic(SteamInterface client, int user, int pipe, string version)
     {
         fixed (byte* name = SteamInterface.Utf8(version))
             return new SteamInterface(((delegate* unmanaged[Cdecl]<nint, int, int, byte*, nint>)client.Method(12))(client.Pointer, user, pipe, name));
@@ -213,6 +256,11 @@ sealed unsafe class SteamRuntime : IDisposable
     public SteamLobbies Lobbies { get; }
 
     /// <summary>
+    /// What Steam says of the signed-in user.
+    /// </summary>
+    public SteamAccount Account { get; }
+
+    /// <summary>
     /// The signed-in user's Steam id.
     /// </summary>
     public ulong LocalSteamId { get; }
@@ -247,8 +295,7 @@ sealed unsafe class SteamRuntime : IDisposable
         Presence.Dispose();
         Network.Dispose();
         DrainClosing();
-        ((delegate* unmanaged[Cdecl]<nint, int, int, void>)_client.Method(4))(_client.Pointer, _pipe, _user);
-        ((delegate* unmanaged[Cdecl]<nint, int, byte>)_client.Method(1))(_client.Pointer, _pipe);
+        Release(_library, _client, _user, _pipe);
     }
 
     /// <summary>

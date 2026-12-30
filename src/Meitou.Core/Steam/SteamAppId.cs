@@ -35,6 +35,17 @@ public static class SteamAppId
     }
 
     /// <summary>
+    /// <see cref="TryUseKenshi"/> for a process nobody set up as another app: with no ID configured, it takes Kenshi's.
+    /// </summary>
+    public static bool TryClaimKenshi(string workingDirectory, out string? problem)
+    {
+        string? configured = Environment.GetEnvironmentVariable(Variables[0]) ?? ReadFile(workingDirectory);
+        if (configured is null) Environment.SetEnvironmentVariable(Variables[0], Kenshi);
+
+        return TryUseKenshi(workingDirectory, out problem);
+    }
+
+    /// <summary>
     /// The ID <c>steam_appid.txt</c> in <paramref name="directory"/> holds; null without the file or when it cannot be read.
     /// </summary>
     static string? ReadFile(string directory)

@@ -1324,10 +1324,12 @@ messages every millisecond; handlers subscribe by callback id (`SteamCallbackPum
 `SteamSession.Frame` runs on the game's thread each frame in the windowed, Metal and `--no-gpu` loops and only hands the join requests the Steam thread took to the game
 (`SteamSession.JoinHandler`, else `JoinRelaunch`). The callbacks' structs are packed to 4 bytes on Linux and macOS and to 8 on Windows (`SteamPacking`): the connection callback is read only for its handle, the rest from
 `GetConnectionInfo`; the lobby results are read at the offsets of the platform (`LobbyCreated_t` 12 or 16 bytes, `LobbyEnter_t` 20 or 24). Shutdown calls `ReleaseUser` before
-`BReleaseSteamPipe`: **Observed** (Linux) without it the client asserts at process exit ("still have sockets open") and uploads a mini dump; with it, none.
+`BReleaseSteamPipe`: **Observed** (Linux) without it the client asserts at process exit ("still have sockets open") and uploads a mini dump; with it, none. Then
+`BShutdownIfAllPipesClosed` (slot 23 of `SteamClient021`, 22 from 022 on) ends the library's threads. **Verified** (Linux): without it the process ends with a segmentation fault in one of
+them; with it, 9 threads become 1 and the exit code is 0.
 
 **`--transport steam`** (`SteamTransports`, `SteamNetwork`, `SteamP2PConnection`, `SteamP2PListener`; `--no-gpu`, `--headless` and windowed runs; the default is `tcp`). The links are
-`ISteamNetworkingSockets` connections between Steam ids, over Steam Datagram Relay or a direct path: a hub listens with `--listen <virtual port>` (`CreateListenSocketP2P`), a client uses
+`ISteamNetworkingSockets` connections between Steam ids, over Steam Datagram Relay only (`P2P_Transport_ICE_Enable`, 104, set to 0: neither end learns the other's address): a hub listens with `--listen <virtual port>` (`CreateListenSocketP2P`), a client uses
 `--connect <steamid64>[:<port>]` (`ConnectP2P`, port 0 when left out; it waits 30 s for the host). `IConnection` is kept: reliable ordered whole messages up to 8 MiB, sending never
 blocks (`TrySend` is refused when the bytes sent and unacknowledged, from `GetConnectionRealTimeStatus` every 25 ms, pass 1 MiB, or the library queues no more). The library's messages are at
 most 512 KiB, so a message is cut into chunks of 480 KiB, each led by a byte that says whether more follow (`SteamMessageFraming`); a refusal in the middle of a message closes the link.
@@ -1336,6 +1338,17 @@ All connections are read through one poll group; each message is given back thro
 no relay and no account state): messages of 0, 1, 100, 479 KiB, 480 KiB, 480 KiB + 1, 3 MiB and 8 MiB arrive byte for byte in both directions, 2000 small messages arrive in order, the peer
 sees the close with its reason, the status callback (id 1221) delivers the incoming connection and `AcceptConnection` accepts it. The library's default send rate is 256 KiB/s: a 490 KB message
 took 1.93 s before the rate was set and 0.24 s after (3 MiB 1.5 s, 8 MiB 4.1 s at 2 MiB/s).
+
+**Server door** (`--listen-steam <virtual port>`, `SteamServerDoor`, `ServerDoor`). A dedicated server listens over Steam beside its socket (`CompositeListener`), with no Steam open and no
+account: `CreateLocalUser` with account type 3, `GetISteamGameServer`, `InitGameServer` for app 233860 with query port 0xFFFF, `LogOnAnonymous`, then `CreateListenSocketP2P` on
+`SteamServersConnected_t` (101). It needs the client library only (`SteamClientFile`). Without Steam the server runs on and the library keeps trying. **Verified** (Linux): Steam gives another id at
+each start, so `ServerDoor.Open` has the current address for a mod to publish; a client that allows a direct path still gets the relay, and no address of the server.
+
+**Home page join** (`Kenshimo/HomeDoor`). `--connect https://…`, or such a `server` in `kenshimo.json`, is a page asked before every join, a reconnection included, for
+`{ steam, protocolo, plazas, jugando }`; `steam` is the door's address, taken only if it is a game server's id, and null while the server is closed. `SteamSession.StartForHome` takes Kenshi's App ID,
+tries the Steam client again after a failed try, and says what the player has to do when it is not there, is offline or does not own Kenshi. **Verified** (Linux, one machine, through the
+internet): after a server is killed and started again, the client joins it by its new id on its own; a player with a character made over UDP keeps seat, character and money when joining over
+Steam, and back.
 
 **Lobbies and Rich Presence** (`SteamHosting`, `SteamLobbies`, `SteamPresence`, `SteamSession.Share`). A hub that listens over Steam makes a friends-only lobby (`CreateLobby`) with the
 data `meitou_version` (`SteamLobbyData.Version`: the build's tag, else its commit), `meitou_mods_hash` (`SteamLobbyData.ModsHash`, empty until the mod parity manifest fills it in),

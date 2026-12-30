@@ -26,6 +26,11 @@ public sealed class CompositeListener : IListener
     public string Endpoint { get; }
 
     /// <summary>
+    /// The underlying listeners, in the order they are polled.
+    /// </summary>
+    public IReadOnlyList<IListener> Parts => _listeners;
+
+    /// <summary>
     /// Takes the next waiting connection from any underlying listener.
     /// </summary>
     public bool TryAccept(out IConnection connection)

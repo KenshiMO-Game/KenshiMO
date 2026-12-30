@@ -35,6 +35,12 @@ sealed unsafe class SteamNetwork : IDisposable
     const int SendRateMaxOption = 11;
 
     /// <summary>
+    /// <c>k_ESteamNetworkingConfig_P2P_Transport_ICE_Enable</c>. 0: no direct path is looked for and no address is given to the other end, so every
+    /// connection stays on Valve's relays. Unset, the library follows the Steam user's own setting, which may show their address.
+    /// </summary>
+    const int DirectPathOption = 104;
+
+    /// <summary>
     /// The send buffer: a message of <see cref="Simulation.Replication.Transport.IConnection.MaxMessageBytes"/> and the bound on what is queued before it.
     /// </summary>
     const int SendBufferBytes = 16 * 1024 * 1024;
@@ -48,7 +54,7 @@ sealed unsafe class SteamNetwork : IDisposable
     /// <summary>
     /// The number of <c>SteamNetworkingConfigValue_t</c> <see cref="WriteOptions"/> writes.
     /// </summary>
-    public const int OptionCount = 3;
+    public const int OptionCount = 4;
 
     /// <summary>
     /// The messages taken from the library at once.
@@ -126,6 +132,7 @@ sealed unsafe class SteamNetwork : IDisposable
         WriteInt32Option(options, SendBufferOption, SendBufferBytes);
         WriteInt32Option(options + SteamSockets.ConfigValueBytes, SendRateMinOption, SendRateBytes);
         WriteInt32Option(options + 2 * SteamSockets.ConfigValueBytes, SendRateMaxOption, SendRateBytes);
+        WriteInt32Option(options + 3 * SteamSockets.ConfigValueBytes, DirectPathOption, 0);
     }
 
     /// <summary>

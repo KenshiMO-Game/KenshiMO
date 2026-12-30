@@ -669,6 +669,11 @@ sealed class GameOptions
     /// </summary>
     public string? ListenBind;
     /// <summary>
+    /// <c>--listen-steam</c>: with <c>--listen</c>, the virtual port players also reach this dedicated server on over the Steam network, where it signs in
+    /// without an account (<see cref="Steamworks.SteamServerDoor"/>); null: none.
+    /// </summary>
+    public int? ListenSteam;
+    /// <summary>
     /// The kind of socket link a hub listens on and a client connects over (docs/launch-options.md <c>--transport</c>): TCP for <c>tcp</c>, else UDP (the
     /// default; <c>steam</c> has links of its own). A <c>--connect</c> address with a scheme names its own.
     /// </summary>
@@ -870,6 +875,10 @@ sealed class GameOptions
     /// <c>--connect</c>: the address of a replication hub to connect to: <c>host:port</c> (over <see cref="EffectiveTransport"/>), <c>udp://host:port</c> or <c>tcp://host:port</c>.
     /// </summary>
     public string? Connect;
+    /// <summary>
+    /// The page <see cref="Connect"/> was asked of (<see cref="Kenshimo.HomeDoor"/>), which another join asks again; null for any other join.
+    /// </summary>
+    internal string? HomeDoor;
     /// <summary>
     /// <c>--transport</c>: the links the hub and the replica use, <c>udp</c> (null: the default), <c>tcp</c> or <c>steam</c> (peer-to-peer over Steam Datagram Relay,
     /// docs/replication.md "## Steam"); the value is kept as written and checked by <see cref="CheckTransport"/>.
@@ -1188,6 +1197,7 @@ sealed class GameOptions
           --utf8-names               file and mod names as UTF-8 on Windows too, as on Linux and macOS (multiplayer sessions across systems)
           --server                   the world scales as a dedicated server's for many players (with --no-gpu; docs/simulation.md "Server scaling")
           --listen <port>            with --server --no-gpu: accept replica clients on this port, over UDP unless --transport says otherwise (docs/replication.md "Transport and fan-out")
+          --listen-steam <port>      with --listen: also take players over the Steam network on this virtual port, signed in without an account and only through Valve's relays
           --slowshift <on|off|always> dedicated server: use 15 ticks per game second under load (on, default), never (off) or always
           --send-rate <n>            with --listen: target sends to clients per second (default 15)
           --adaptive-send-rate <on|off>  dedicated server: send twice per three ticks under pressure on the 15 TPS budget (default on)
@@ -1546,6 +1556,7 @@ sealed class GameOptions
     static void CheckListeners(GameOptions g)
     {
         CheckListenBind(g);
+        CheckListenSteam(g);
         CheckListener(g, "rcon", g.RconPort, g.RconBind);
         CheckListener(g, "admin", g.AdminPort, g.AdminBind);
 
@@ -1566,6 +1577,19 @@ sealed class GameOptions
         var bind = Transports.SpecificBind(BindAddress("--listen-bind", text));
         if (bind is { AddressFamily: System.Net.Sockets.AddressFamily.InterNetworkV6 } && g.EffectiveTransport == TransportKind.Udp)
             throw new ArgumentException($"--listen-bind over udp takes an IPv4 address: {text}");
+    }
+
+    /// <summary>
+    /// <c>--listen-steam</c> needs a dedicated server's <c>--listen</c> over a socket beside it, and a virtual port.
+    /// </summary>
+    static void CheckListenSteam(GameOptions g)
+    {
+        if (g.ListenSteam is not { } port) return;
+
+        if (g.Listen is null) throw new ArgumentException("--listen-steam needs --listen <port>");
+        if (g.StopWithHost) throw new ArgumentException("--listen-steam is for a dedicated server: drop --stop-with-host");
+        if (Steamworks.SteamTransports.Wanted(g)) throw new ArgumentException("--listen-steam opens its own Steam listener: drop --transport steam");
+        if (port is < 0 or > 65535) throw new ArgumentException("--listen-steam must be 0 to 65535");
     }
 
     /// <summary>
@@ -2002,6 +2026,9 @@ sealed class GameOptions
                 break;
             case "--listen-bind":
                 g.ListenBind = Next();
+                break;
+            case "--listen-steam":
+                g.ListenSteam = int.Parse(Next(), CultureInfo.InvariantCulture);
                 break;
             case "--adaptive-send-rate":
                 g.AdaptiveSendRate = ParseOnOff(Next(), "--adaptive-send-rate");

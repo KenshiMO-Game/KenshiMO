@@ -108,10 +108,12 @@ static class ReplicaStart
 
     /// <summary>
     /// A Steam lobby join (<c>+connect lobby:&lt;id&gt;</c>, docs/replication.md "Steam"): the lobby's host becomes <c>--connect</c> over the Steam
-    /// transport. Why not when Steam lets nobody in; null for that and for any other join. Blocks while Steam answers (up to 20 s).
+    /// transport. So does the home server's page (<see cref="Kenshimo.HomeDoor"/>). Why not when Steam lets nobody in or the page has no server; null
+    /// for that and for any other join. Blocks while Steam answers (up to 20 s).
     /// </summary>
     internal static string? ResolveLobby(GameOptions game)
     {
+        if (Kenshimo.HomeDoor.Is(game.Connect)) return Kenshimo.HomeDoor.Resolve(game);
         if (game.Join is not { IsLobby: true } lobby) return null;
 
         game.Connect = SteamLobbyJoin.Resolve(lobby.LobbyId, out string? problem);
@@ -156,7 +158,7 @@ static class ReplicaStart
         connection.Dispose();
         var refusal = serverMods is null
             ? null
-            : ModParityRefusal.TryCreate(serverMods, mods, game.Connect!, Relaunch.JoinOptions(game), playerId, install) is { } differs
+            : ModParityRefusal.TryCreate(serverMods, mods, game.HomeDoor ?? game.Connect!, Relaunch.JoinOptions(game), playerId, install) is { } differs
             ? differs with { Password = game.JoinPassword }
             : null;
         refusal?.Log();
@@ -193,11 +195,18 @@ static class ReplicaStart
     static (ReplicaConnection?, string?) ConnectSteam(GameOptions game, string playerId, IWireRecords records, string? hostToken)
     {
         if (SteamTransports.Connect(game.Connect!, out string? problem) is not { } link)
-            return (null, $"cannot connect over Steam to {game.Connect}: {problem}");
+        {
+            string failure = $"cannot connect over Steam to {game.Connect}: {problem}";
+            if (game.HomeDoor is null) return (null, failure);
+
+            Console.Error.WriteLine(failure);
+            return (null, Loc.Tr("Steam could not reach the server. Try again in a minute."));
+        }
 
         var connection = Impaired(link, game);
         string? joinPassword = ResolveJoinPassword(game);
-        return (new ReplicaConnection(connection, $"steam:{game.Connect}", playerId, records, null, hostToken, Multiplayer.PlayerKeyFile.Key, joinPassword),
+        string remote = game.HomeDoor is null ? $"steam:{game.Connect}" : "KenshiMO";
+        return (new ReplicaConnection(connection, remote, playerId, records, null, hostToken, Multiplayer.PlayerKeyFile.Key, joinPassword),
             null);
     }
 

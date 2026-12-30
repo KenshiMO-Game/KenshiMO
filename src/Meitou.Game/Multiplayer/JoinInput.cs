@@ -16,6 +16,11 @@ public sealed record JoinRequest(string[] Arguments, string Display)
     /// "Steam").
     /// </summary>
     public bool IsLobby => Arguments is [JoinParser.ConnectSwitch, ..];
+
+    /// <summary>
+    /// Whether the request joins the home server by its page (<see cref="Kenshimo.HomeDoor"/>), over the Steam network.
+    /// </summary>
+    internal bool IsHomeDoor => Arguments is ["--connect", var server, ..] && Kenshimo.HomeDoor.Is(server);
 }
 
 /// <summary>
