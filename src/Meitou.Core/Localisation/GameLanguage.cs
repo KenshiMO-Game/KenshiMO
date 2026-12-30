@@ -242,6 +242,20 @@ public sealed record GameLanguage(string Code, bool IsDefault, string? OverlayFo
     public static string? Chosen { get; set; }
 
     /// <summary>
+    /// The language when neither <see cref="Chosen"/> nor the install says one; null: English, as in the original.
+    /// </summary>
+    public static string? Fallback { get; set; }
+
+    /// <summary>
+    /// The computer's language as a locale code with a translation; null when there is none for it.
+    /// </summary>
+    public static string? OfSystem()
+    {
+        string prefix = System.Globalization.CultureInfo.CurrentUICulture.TwoLetterISOLanguageName + "_";
+        return SteamLanguages.Select(s => s.Code).Append("uk_UA").FirstOrDefault(code => code.StartsWith(prefix, StringComparison.Ordinal));
+    }
+
+    /// <summary>
     /// The language of the install's settings.cfg and the Steam client (<see cref="Choose(string, string, string?, string)"/>).
     /// </summary>
     static (string Code, string SteamLanguage) Choose(GameInstall install)
@@ -262,7 +276,7 @@ public sealed record GameLanguage(string Code, bool IsDefault, string? OverlayFo
     /// <item>When <paramref name="language"/> is empty and the Steam name is not, or the Steam language changed, the table entry of the Steam name
     /// wins.</item>
     /// <item>Else, or when no entry has that name, a non-empty <paramref name="language"/> that names a language (<see cref="IsKnownCode"/>).</item>
-    /// <item>Else English.</item>
+    /// <item>Else <see cref="Fallback"/> for an empty <paramref name="language"/> (Meitou only), and English.</item>
     /// </list>
     /// The Steam name stored is the (replaced) one, or when that is empty the chosen code's table name (empty for a folder's code).
     /// </summary>
@@ -275,7 +289,7 @@ public sealed record GameLanguage(string Code, bool IsDefault, string? OverlayFo
         bool bySteam = steamChanged || (language.Length == 0 && steamLanguage.Length > 0);
         if (bySteam) code = SteamLanguages.FirstOrDefault(s => s.Steam == steamLanguage).Code;
         if (code is null && language.Length > 0 && IsKnownCode(language, localeRoot)) code = language;
-        code ??= DefaultCode;
+        code ??= language.Length == 0 && Fallback is { } fallback ? fallback : DefaultCode;
 
         if (steamLanguage.Length == 0) steamLanguage = SteamLanguages.FirstOrDefault(s => s.Code == code).Steam ?? "";
         return (code, steamLanguage);

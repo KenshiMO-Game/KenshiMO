@@ -93,7 +93,7 @@ sealed unsafe partial class SplashWindow : IDisposable
         }
         var instance = GetModuleHandleW(null);
         fixed (char* className = "MeitouSplash")
-        fixed (char* title = "Meitou")
+        fixed (char* title = "KenshiMO")
         {
             var wc = new Wndclassexw
             {

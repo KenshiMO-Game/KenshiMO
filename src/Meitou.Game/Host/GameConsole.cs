@@ -156,7 +156,7 @@ static partial class GameConsole
     {
         if (!OperatingSystem.IsWindows()) return;
 
-        MessageBoxW(0, text, "Meitou", MessageBoxIconError | MessageBoxTopmost | MessageBoxSetForeground);
+        MessageBoxW(0, text, "KenshiMO", MessageBoxIconError | MessageBoxTopmost | MessageBoxSetForeground);
     }
 
     /// <summary>

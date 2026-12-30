@@ -9,7 +9,7 @@
     <!-- Windowed: no console window opens with the game; a terminal that starts it still gets its output (GameConsole). -->
     <OutputType>WinExe</OutputType>
     <AssemblyName>MeitouClient</AssemblyName>
-    <ApplicationIcon>../../assets/branding/meitou.ico</ApplicationIcon>
+    <ApplicationIcon>../../assets/kenshimo/icon.ico</ApplicationIcon>
     <RootNamespace>Meitou.Game</RootNamespace>
     <!-- Tiered PGO re-JITs hot render code for minutes; each install suspends the runtime and stalled frames 10-20 ms (DECISIONS 11). -->
     <TieredPGO>false</TieredPGO>
@@ -80,13 +80,12 @@
     <RuntimeHostConfigurationOption Include="System.GC.NoAffinitize" Value="true" />
     <!-- Gen0 budget at most 16 MB: the default let ~1 GB pile up between collections, and each gen0/gen1 paused every thread 20-190 ms (docs/engine.md "GC"). -->
     <RuntimeHostConfigurationOption Include="System.GC.Gen0MaxBudget" Value="16777216" />
-    <!-- The window icon: the two moons, 256 x 256 raw RGBA (assets/branding). -->
-    <EmbeddedResource Include="../../assets/branding/meitou-256.rgba" LogicalName="meitou-256.rgba" Link="Assets/meitou-256.rgba" />
+    <!-- The window icon: KenshiMO's, 256 x 256 raw RGBA (assets/kenshimo/icon.svg). -->
+    <EmbeddedResource Include="../../assets/kenshimo/icon-256.rgba" LogicalName="meitou-256.rgba" Link="Assets/icon-256.rgba" />
     <EmbeddedResource Include="../../assets/badges/*.svg" LogicalName="Badges.%(Filename)%(Extension)" />
     <EmbeddedResource Include="../../assets/christmas/MenuLights.png" LogicalName="Christmas.MenuLights.png" />
-    <EmbeddedResource Include="../../assets/branding/meitou-128.png" LogicalName="meitou-128.png" Link="Assets/meitou-128.png" />
-    <!-- The Meitou title's wordmark (TitleLogo). -->
-    <EmbeddedResource Include="../../assets/branding/kenshi-logo.png" LogicalName="kenshi-logo.png" Link="Assets/kenshi-logo.png" />
+    <EmbeddedResource Include="../../assets/kenshimo/icon-128.png" LogicalName="meitou-128.png" Link="Assets/icon-128.png" />
+    <!-- The Kenshi logo (TitleLogo) is Lo-Fi Games' trademark: not embedded, so no KenshiMO package carries it. -->
     <!-- KenshiMO's own wordmark (MapTitleArt) and the home server's file, beside the executable (HomeFile). -->
     <EmbeddedResource Include="../../assets/kenshimo/wordmark.png" LogicalName="kenshimo-wordmark.png" Link="Assets/kenshimo-wordmark.png" />
     <Content Include="../../assets/kenshimo/kenshimo.json" Link="kenshimo.json" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />

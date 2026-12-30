@@ -154,7 +154,7 @@ sealed class MapTitle(PlayerInterface player)
     /// <summary>
     /// The plate's size and its place when nothing on the map says another.
     /// </summary>
-    const float PlateWidth = 372, PlateHeight = 96, PlateLeft = 1130;
+    const float PlateWidth = 372, PlateHeight = 96, PlateLeft = 1172;
 
     /// <summary>
     /// The size of the column's text and the distance between its lines, its left and its bottom.

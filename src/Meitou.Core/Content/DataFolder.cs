@@ -2,8 +2,8 @@ namespace Meitou.Content;
 
 /// <summary>
 /// Meitou's own data folder (docs/launcher.md "Data folder"): its settings (<c>meitou.user.json</c>, look presets and tutorial state), saves,
-/// photo presets, camera shots and every derived-data cache. By default <c>%LocalAppData%/Meitou</c> (<c>~/.local/share/Meitou</c>,
-/// <c>~/Library/Application Support/Meitou</c>); <c>MEITOU_DATA_DIR</c> moves it, which the launcher sets to its install folder when the player
+/// photo presets, camera shots and every derived-data cache. By default <c>%LocalAppData%/KenshiMO</c> (<c>~/.local/share/KenshiMO</c>,
+/// <c>~/Library/Application Support/KenshiMO</c>), apart from a Meitou install's; <c>MEITOU_DATA_DIR</c> moves it, which the launcher sets to its install folder when the player
 /// chose one.
 /// </summary>
 public static class DataFolder
@@ -23,7 +23,7 @@ public static class DataFolder
     /// the lookup is empty then).
     /// </summary>
     public static string Default { get; } = Path.Combine(
-        Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData, Environment.SpecialFolderOption.Create), "Meitou");
+        Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData, Environment.SpecialFolderOption.Create), "KenshiMO");
 
     /// <summary>
     /// The data folder: the one <see cref="Use"/> chose, else <see cref="EnvironmentVariable"/>'s, else <see cref="Default"/>.

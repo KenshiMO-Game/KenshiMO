@@ -13,7 +13,12 @@ static class WaylandDesktop
     /// <summary>
     /// The Wayland app ID and the basename of its desktop entry.
     /// </summary>
-    const string AppId = "wiki.kenshi.meitou";
+    const string AppId = "kenshimo";
+
+    /// <summary>
+    /// The executable's name in a package (ops/empaqueta.py): that one shows in the applications menu, a development build only gets its icon.
+    /// </summary>
+    const string PackagedName = "KenshiMO";
 
     /// <summary>
     /// GLFW_WAYLAND_APP_ID, introduced in GLFW 3.4 and absent from Silk.NET's window hint enum.
@@ -59,6 +64,10 @@ static class WaylandDesktop
         string? applications = XdgDesktopEntry.ApplicationsDirectory();
         if (applications is null) return;
 
+        string entry = Path.Combine(applications, AppId + ".desktop");
+        bool packaged = Path.GetFileName(executable) == PackagedName;
+        if (!packaged && File.Exists(entry)) return;
+
         try
         {
             // The icon sits in a stable location shared by installed game versions.
@@ -71,8 +80,8 @@ static class WaylandDesktop
                 command += " " + XdgDesktopEntry.QuoteArgument(typeof(WaylandDesktop).Assembly.Location);
 
             string iconValue = XdgDesktopEntry.EscapeValue(icon);
-            string desktop = $"[Desktop Entry]\nType=Application\nName=Meitou\nNoDisplay=true\nExec={command}\nIcon={iconValue}\n";
-            XdgDesktopEntry.WriteEntry(Path.Combine(applications, AppId + ".desktop"), desktop);
+            string shown = packaged ? "Categories=Game;\n" : "NoDisplay=true\n";
+            XdgDesktopEntry.WriteEntry(entry, $"[Desktop Entry]\nType=Application\nName=KenshiMO\n{shown}Exec={command}\nIcon={iconValue}\n");
         }
         catch (Exception e) when (e is IOException or UnauthorizedAccessException)
         {

@@ -47,14 +47,10 @@ public static class Loc
     internal static IEnumerable<KeyValuePair<string, string>> Messages() => s_catalog.Messages.Concat(s_meitou.Messages);
 
     /// <summary>
-    /// Selects the language of <paramref name="install"/> (stored in its settings.cfg as the original does, <see cref="GameLanguage.StoreChoice"/>)
-    /// and loads its message catalog.
+    /// Selects the language of <paramref name="install"/> and loads its message catalog. Unlike the original it does not store the choice in the
+    /// install's settings.cfg (<see cref="GameLanguage.StoreChoice"/>): KenshiMO writes nothing in the player's Kenshi.
     /// </summary>
-    public static void Use(GameInstall install)
-    {
-        GameLanguage.StoreChoice(install);
-        Use(GameLanguage.Detect(install));
-    }
+    public static void Use(GameInstall install) => Use(GameLanguage.Detect(install));
 
     /// <summary>
     /// Makes <paramref name="selected"/> the active language and loads its message catalog.
