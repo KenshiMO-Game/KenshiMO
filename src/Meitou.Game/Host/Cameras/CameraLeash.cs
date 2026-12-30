@@ -30,7 +30,7 @@ public sealed class CameraLeash
     /// Whether <paramref name="point"/> lies within the camera leash's reach (always true when the leash is off or has no anchors).
     /// </summary>
     public bool InRange(Vector3 point) =>
-        !(Enabled || Restricted) || Anchors?.Invoke() is not { Count: > 0 } anchors || Pulled(point, anchors) is null;
+        !(Enabled || Restricted) || Anchors?.Invoke() is not { Count: > 0 } anchors || KenshiCamera.Leashed(point, anchors, KenshiCamera.LeashRadius) is null;
 
     /// <summary>
     /// Pulls the active camera of <paramref name="rig"/> back within the radius of the nearest anchor over a tick of <paramref name="dt"/> seconds.
@@ -40,31 +40,11 @@ public sealed class CameraLeash
         if (!Enabled || Anchors?.Invoke() is not { Count: > 0 } anchors) return;
 
         var point = rig.IsFree ? rig.Free.Position : rig.Strategy.Pivot;
-        if (Pulled(point, anchors) is not { } pulled) return;
+        if (KenshiCamera.Leashed(point, anchors, KenshiCamera.LeashRadius) is not { } pulled) return;
 
         if (rig.IsFree)
             rig.Free.Leash(pulled);
         else
             rig.Strategy.Leash(new Vector2(pulled.X, pulled.Z), dt);
-    }
-
-    /// <summary>
-    /// <paramref name="point"/> put on the leash sphere round the nearest of <paramref name="anchors"/>, or null when it is within the radius.
-    /// </summary>
-    static Vector3? Pulled(Vector3 point, IReadOnlyList<Vector3> anchors)
-    {
-        var nearest = anchors[0];
-        float best = Vector3.DistanceSquared(point, nearest);
-        for (int i = 1; i < anchors.Count; i++)
-        {
-            float d = Vector3.DistanceSquared(point, anchors[i]);
-            if (d >= best) continue;
-
-            (nearest, best) = (anchors[i], d);
-        }
-
-        if (best <= KenshiCamera.LeashRadius * KenshiCamera.LeashRadius) return null;
-
-        return nearest + Vector3.Normalize(point - nearest) * KenshiCamera.LeashRadius;
     }
 }

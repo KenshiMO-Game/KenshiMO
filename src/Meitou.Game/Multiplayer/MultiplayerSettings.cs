@@ -182,6 +182,11 @@ public sealed class MultiplayerSettings
     public bool ClansGuideSeen { get; set; }
 
     /// <summary>
+    /// Whether the player has closed the home server's guide once (<see cref="Kenshimo.HomeGuide"/>).
+    /// </summary>
+    public bool HomeGuideSeen { get; set; }
+
+    /// <summary>
     /// The servers joined, the newest first (at most <see cref="MaxRecent"/>).
     /// </summary>
     public List<RecentServer> Recent { get; set; } = [];

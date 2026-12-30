@@ -437,11 +437,12 @@ sealed class DebugMenu(GameHost host)
     internal bool ClosePopup() => OnTitle && _titleScenes.CloseDropdown();
 
     /// <summary>
-    /// The debug menu key (F10, rebindable to a key or a mouse button): opens the menu when enabled in Advanced settings, or closes it.
+    /// The debug menu key (F10, rebindable to a key or a mouse button): opens the menu when enabled in Advanced settings and offered here
+    /// (<see cref="PlayerInterface.DevToolsOffered"/>), or closes it.
     /// </summary>
     internal void ToggleMenu()
     {
-        if (!host.Config.DebugMenuEnabled)
+        if (!host.Config.DebugMenuEnabled || !host.Player.DevToolsOffered)
         {
             DebugMenuOpen = false;
             return;

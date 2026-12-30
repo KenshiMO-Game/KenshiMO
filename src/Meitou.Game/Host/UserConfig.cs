@@ -625,9 +625,9 @@ sealed class UserConfig
     public bool FeedbackCheckActivity { get; set; } = true;
 
     /// <summary>
-    /// Share the current activity with the local Discord desktop client.
+    /// Share the current activity with the local Discord desktop client (off by default).
     /// </summary>
-    public bool DiscordPresence { get; set; } = true;
+    public bool DiscordPresence { get; set; }
 
     /// <summary>
     /// The low video memory warning at the top left during play (Interface settings, default on); off, the memory guard still acts, unannounced.
@@ -753,9 +753,9 @@ sealed class UserConfig
     public float CharacterFlightSeconds { get; set; } = DefaultFlightSeconds;
     /// <summary>
     /// Keeps a rolling instant-replay buffer in RAM during single-player and multiplayer play so Photo Mode can scrub back and clips can be saved
-    /// on demand (Advanced settings; on by default).
+    /// on demand (Advanced settings; off by default).
     /// </summary>
-    public bool InstantReplay { get; set; } = true;
+    public bool InstantReplay { get; set; }
     /// <summary>
     /// Length of the rolling instant-replay buffer in game seconds (30 .. 300, default 120).
     /// </summary>

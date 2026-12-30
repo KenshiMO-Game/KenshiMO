@@ -11,9 +11,10 @@ static class ChatHelp
     public static string Tip => Loc.Tr("Chat: @name pings a player, @location shares where your camera is, /help lists every command.");
 
     /// <summary>
-    /// What <c>/help</c> tells, a line each: every <c>@</c> word and command, an admin's own (<paramref name="admin"/>) last.
+    /// What <c>/help</c> tells, a line each: every <c>@</c> word and command, an admin's own (<paramref name="admin"/>) last. On the home server
+    /// (<paramref name="home"/>) the guide is its own and nobody saves.
     /// </summary>
-    public static IEnumerable<string> Lines(bool admin)
+    public static IEnumerable<string> Lines(bool admin, bool home)
     {
         yield return Loc.Tr("Chat commands:");
         yield return Loc.Tr("@name pings that player (Tab completes the name).");
@@ -22,7 +23,7 @@ static class ChatHelp
         yield return Loc.Tr("/g (/a), /l, /f, /c switch to Global, Local, Faction, or Coalition chat (add text to send directly).");
         yield return Loc.Tr("/w player message whispers a player privately; /r message replies to the last whisper.");
         yield return Loc.Tr("/players opens the list of players.");
-        yield return Loc.Tr("/motd shows the server's message of the day and Clans guide.");
+        yield return home ? Loc.Tr("/guia shows how KenshiMO works.") : Loc.Tr("/motd shows the server's message of the day and Clans guide.");
         yield return Loc.Tr("/rules shows the server's rules.");
         yield return Loc.Tr("/unstuck frees your selected characters when they are stuck.");
         yield return Loc.Tr("/ignore name hides a player's messages, /unignore name shows them again, /ignored lists whom you ignore.");
@@ -32,7 +33,7 @@ static class ChatHelp
         yield return Loc.Tr("/invite name player and /kick name player manage channel members.");
         yield return Loc.Tr("/password name [password] sets or clears a channel password.");
         yield return Loc.Tr("/channel invite name on|off switches invite-only mode.");
-        yield return Loc.Tr("/quicksave saves the players' quicksave, /quickload loads it, when the server allows it.");
+        if (!home) yield return Loc.Tr("/quicksave saves the players' quicksave, /quickload loads it, when the server allows it.");
         yield return Loc.Tr("/help shows this list.");
         if (admin)
         {

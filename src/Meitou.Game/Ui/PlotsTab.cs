@@ -105,8 +105,24 @@ sealed class PlotsTab(PlayerInterface player)
     /// </summary>
     internal void Bind(UiBindings b)
     {
-        _ = b;
         AddTab();
+        KeepSelection(player);
+        if (!Available(player)) b.Hidden.Add(TabName);
+    }
+
+    /// <summary>
+    /// Whether the overview shows the tab: not on the home server, where nobody founds outposts or rents out, and a house is managed at the house.
+    /// </summary>
+    internal static bool Available(PlayerInterface player) => !player.OnHomeServer;
+
+    /// <summary>
+    /// Selects the Faction tab when the Plots tab is selected but not available.
+    /// </summary>
+    internal static void KeepSelection(PlayerInterface player)
+    {
+        if (player.FaithfulScreens.GetTab("overview", "TabsMain") != Index || Available(player)) return;
+
+        player.FaithfulScreens.SetTab("overview", "TabsMain", FactionWindow.FactionTab);
     }
 
     /// <summary>

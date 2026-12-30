@@ -336,6 +336,26 @@ static class MultiplayerLayouts
         Button("CloseButton", 0.79, 0.86, 0.18, 0.06))));
 
     /// <summary>
+    /// The home server's guide (<see cref="Kenshimo.HomeGuide"/>): the greeting over <paramref name="entries"/> texts in two columns, Continue at the
+    /// bottom.
+    /// </summary>
+    public static MyGuiLayout HomeGuide(int entries)
+    {
+        double step = 0.66 / Math.Max(1, (entries + 1) / 2);
+        var cards = Enumerable.Range(0, entries).Select(i =>
+        {
+            double x = i % 2 == 0 ? 0.04 : 0.52, y = 0.18 + i / 2 * step;
+            return Label("GuideTitle" + i, x, y, 0.44, 0.05) + Label("GuideText" + i, x, y + 0.05, 0.44, step - 0.07, "Left Top");
+        });
+
+        return MyGuiReader.ParseLayout(Window(0.7, 0.72, string.Concat(
+            Label("MotdText", 0.04, 0.09, 0.92, 0.08),
+            string.Concat(cards),
+            Label("GuideHint", 0.04, 0.875, 0.66, 0.07),
+            Button("CloseButton", 0.74, 0.88, 0.22, 0.07))));
+    }
+
+    /// <summary>
     /// The chat panel (<see cref="FaithfulChatPanel"/>): a floating panel in the top-left corner of the screen with channel filter buttons along the
     /// top, a collapse toggle button, the lines over the message being typed, a bottom-right resize grip, and under it the <c>@</c> name drop-down.
     /// </summary>

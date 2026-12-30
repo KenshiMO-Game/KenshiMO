@@ -146,6 +146,7 @@ internal sealed class MeitouOverviewWindow
 
         ClanTab.KeepSelection(player);
         MarketTab.KeepSelection(player);
+        PlotsTab.KeepSelection(player);
         ContractsTab.KeepSelection(player);
         int activeTab = Math.Clamp(player.FaithfulScreens.GetTab("overview", "TabsMain"), 0, ContractsTab.Index);
         if (activeTab == ClanTab.Index)
@@ -337,13 +338,17 @@ internal sealed class MeitouOverviewWindow
     }
 
     /// <summary>
-    /// The tabs the strip shows: all of <see cref="Tabs"/>, omitting Market and Contracts while they are unavailable.
+    /// The tabs the strip shows: all of <see cref="Tabs"/>, omitting Market, Plots and Contracts while they are unavailable.
     /// </summary>
     static List<(int Index, string Label)> ShownTabs(PlayerInterface player)
     {
         var snapshot = player.Session.CurrentSnapshot;
-        bool market = MarketTab.Available(snapshot), contracts = ContractsTab.Available(player);
-        return [.. Tabs.Where(t => (market || t.Index != MarketTab.Index) && (contracts || t.Index != ContractsTab.Index))];
+        bool market = MarketTab.Available(snapshot), plots = PlotsTab.Available(player), contracts = ContractsTab.Available(player);
+        return
+        [
+            .. Tabs.Where(t => (market || t.Index != MarketTab.Index) && (plots || t.Index != PlotsTab.Index)
+                && (contracts || t.Index != ContractsTab.Index)),
+        ];
     }
 
     /// <summary>

@@ -15,6 +15,11 @@ namespace Meitou.Game.DevTools;
 /// </summary>
 sealed class DebugOverlays(GameHost host)
 {
+    /// <summary>
+    /// Whether the views are the player's to open (<see cref="PlayerInterface.DevToolsOffered"/>): on our server they would show who is behind a wall.
+    /// </summary>
+    bool Offered => host.Player?.DevToolsOffered != false;
+
     #region Character boxes
 
     /// <summary>
@@ -22,7 +27,7 @@ sealed class DebugOverlays(GameHost host)
     /// switch) that outline, over everything, each character its "drawn" count counts (CharacterRenderer.CountedBoxes: in the colour view's frustum
     /// and not hidden by fog, whether or not anything covers it).
     /// </summary>
-    internal bool CharacterBoxes;
+    internal bool CharacterBoxes { get => field && Offered; set; }
 
     /// <summary>
     /// Where the checkboxes were drawn last (x0, y0, x1, y1), null while the statistics are hidden.
@@ -45,10 +50,17 @@ sealed class DebugOverlays(GameHost host)
     static readonly Vector4 CharacterBoxColour = new(1f, 0.85f, 0.2f, 0.9f);
 
     /// <summary>
-    /// Ticks the statistics' checkboxes as their switches stand (the lines are built once a second).
+    /// Ticks the statistics' checkboxes as their switches stand (the lines are built once a second), or takes them out where they are not offered.
     /// </summary>
     internal void TickStatsToggles(List<string> stats)
     {
+        if (!Offered)
+        {
+            foreach (string box in new[] { WorldStats.CharacterBoxesOff, WorldStats.CharacterBoxesOn, WorldStats.PathsOff, WorldStats.PathsOn })
+                TickStatsToggle(stats, on: true, box, "");
+            return;
+        }
+
         TickStatsToggle(stats, CharacterBoxes, WorldStats.CharacterBoxesOff, WorldStats.CharacterBoxesOn);
         TickStatsToggle(stats, WalkPaths, WorldStats.PathsOff, WorldStats.PathsOn);
     }
@@ -214,10 +226,11 @@ sealed class DebugOverlays(GameHost host)
 
     /// <summary>
     /// Steps the navmesh view (off, Meitou's + roads, the original's, both + roads, roads alone) and says which on screen and on the console;
-    /// nothing without a navmesh.
+    /// nothing without a navmesh or where it is not offered.
     /// </summary>
     internal void ToggleNavOverlay()
     {
+        if (!Offered) return;
         if (host.Nav is null || NavOverlayRenderer is not { } overlay)
         {
             Console.WriteLine("navmesh   no navmesh in this scene");
@@ -462,7 +475,7 @@ sealed class DebugOverlays(GameHost host)
     /// next waypoint, then the navmesh part, then the provisional long-range part (CharacterSnapshot.PathExact), the next waypoint and the end
     /// marked.
     /// </summary>
-    internal bool WalkPaths;
+    internal bool WalkPaths { get => field && Offered; set; }
 
     /// <summary>
     /// How far above the waypoints the path is drawn, so the ground does not swallow it (the navmesh view's lift).

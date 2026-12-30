@@ -375,9 +375,10 @@ sealed class LoadingScreen : IDisposable
 
     /// <summary>
     /// Shows the Clans <c>/motd</c> onboarding slides in place of the bottom-right tip in Meitou UI mode when <paramref name="snapshot"/> is a
-    /// Clans multiplayer server.
+    /// Clans multiplayer server. Not in KenshiMO: they tell of other rules than the home server's, which has a guide of its own
+    /// (<see cref="HomeGuide"/>).
     /// </summary>
-    public void SetMultiplayerSlides(WorldSnapshot? snapshot) => _slides.Set(snapshot, _random, _clock.Elapsed.TotalSeconds);
+    public void SetMultiplayerSlides(WorldSnapshot? snapshot) => _slides.Set(null, _random, _clock.Elapsed.TotalSeconds);
 
     /// <summary>
     /// Steps the active multiplayer loading slide by <paramref name="delta"/> when slides are showing.

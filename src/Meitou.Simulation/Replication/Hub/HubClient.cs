@@ -180,6 +180,11 @@ sealed class HubClient(IConnection connection)
     public System.Numerics.Vector3? FallbackView { get; set; }
 
     /// <summary>
+    /// The last view the camera leash let the client have (<see cref="SeatLeash"/>); null: none yet.
+    /// </summary>
+    public System.Numerics.Vector3? HeldView { get; set; }
+
+    /// <summary>
     /// <see cref="WantedStreams"/> as an int for the atomic read.
     /// </summary>
     int _wanted;

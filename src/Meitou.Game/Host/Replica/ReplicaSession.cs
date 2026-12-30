@@ -1282,10 +1282,12 @@ public sealed class ReplicaSession : ClientSession
     }
 
     /// <summary>
-    /// The pause and speed keys ask the server for the speed.
+    /// The pause and speed keys ask the server for the speed, unless they are off (<see cref="ClientSession.ClockKeysOff"/>).
     /// </summary>
     protected override void TakeClockActions(ActionState actions)
     {
+        if (ClockKeysOff?.Invoke() == true) return;
+
         if (actions.Pressed(InputAction.Pause) && (!MayCheat || CurrentSnapshot.Rules.AdminPauseKey)) RequestTogglePause();
         if (actions.Pressed(InputAction.Speed1)) RequestSpeed(1);
         if (actions.Pressed(InputAction.Speed2)) RequestSpeed(Simulation.Speeds[1]);

@@ -989,6 +989,8 @@ sealed class GamePages(SettingsMenu menu)
     /// </summary>
     void AddVoiceRows(List<SettingsMenu.Entry> result)
     {
+        if (menu.Player.OnHomeServer && !menu.Player.Session.CurrentSnapshot.Rules.VoiceChat) return;
+
         result.Add(new("Proximity voice chat", "Talk to nearby players in multiplayer with 3D positional audio.",
             Toggle: new("Proximity voice chat", () => menu.Config.VoiceChatEnabled, v => menu.Config.VoiceChatEnabled = v, OnOff: true)));
         if (!menu.Config.VoiceChatEnabled) return;
@@ -1527,10 +1529,13 @@ sealed class GamePages(SettingsMenu menu)
     /// </summary>
     internal void ExtrasRows(List<SettingsMenu.Entry> result)
     {
-        result.Add(new("Disable Christmas", "Hide Christmas effects from December 23 through December 31.",
-            Toggle: new("Disable Christmas", () => menu.Config.DisableChristmas, value => menu.Config.DisableChristmas = value)));
-
-        ChristmasRows(result);
+        // The home server has no Christmas.
+        if (!menu.Player.OnHomeServer)
+        {
+            result.Add(new("Disable Christmas", "Hide Christmas effects from December 23 through December 31.",
+                Toggle: new("Disable Christmas", () => menu.Config.DisableChristmas, value => menu.Config.DisableChristmas = value)));
+            ChristmasRows(result);
+        }
 
         result.Add(new("Big head mode",
             "classic arcade big-head mode: enlarges every character's head (humans, custom races and animals), along with jaws, hair, beards, "

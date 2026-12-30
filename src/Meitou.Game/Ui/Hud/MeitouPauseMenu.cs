@@ -199,11 +199,12 @@ internal sealed class MeitouPauseMenu
 
         canvas.Plate(winR, canvas.Tokens.RadiusWindow, tileOffset: new Vector2(-90f, -45f));
 
-        // Top recessed western-stamp PAUSED banner inside the unified plate.
+        // Top recessed western-stamp PAUSED banner inside the unified plate. On our server the menu pauses nothing: the game's name.
         float innerW = w - pad * 2f;
         var stampR = new UiRect(winR.X + pad, winR.Y + pad, innerW, bannerH);
         MeitouPanelHelpers.DrawWarmWell(canvas, stampR, 4f);
-        canvas.Renderer.DrawBannerText(Loc.Tr("PAUSED"), stampR, 58f * s, canvas.Tokens.PaperLight, letterSpacing: 3f * s);
+        string stamp = player.OnHomeServer ? "KENSHIMO" : Loc.Tr("PAUSED");
+        canvas.Renderer.DrawBannerText(stamp, stampR, 58f * s, canvas.Tokens.PaperLight, letterSpacing: 3f * s);
 
         float y = stampR.Y + stampR.Height + 10f * s;
 

@@ -315,7 +315,8 @@ sealed class GameBoot(GameHost host, NewGameStart? start) : IDisposable
 
         float? rendererlessRange = host.Gpu is null ? GameplaySettings.NpcRange(host.Install) : null;
         host.Session.NearReach = () => NearReach(rendererlessRange);
-        host.Session.ChristmasMask = () => host.Config.ChristmasMask;
+        host.Session.ChristmasMask = () => host.Player?.OnHomeServer == true ? 0 : host.Config.ChristmasMask;
+        host.Session.ClockKeysOff = () => host.Player?.HomeGuest == true;
         host.SyncGearDyeMode();
     }
 

@@ -1126,6 +1126,7 @@ sealed class FrontendScreens(PlayerInterface player)
 
             // A multiplayer game's world is the server's: no new game from it.
             if (!local) b.Hidden.Add("NewGameButton");
+            if (player.OnHomeServer) b.Hidden.UnionWith(["SaveGameButton", "LoadGameButton"]);
 
             foreach (var (widget, caption) in TitleMenu.MenuCaptions) b.Text[widget] = UpperCaption(caption);
 

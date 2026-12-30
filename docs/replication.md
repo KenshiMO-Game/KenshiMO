@@ -1728,6 +1728,7 @@ Whatever the rules, the characters of players who are not there leave the world 
 - In Clans, the camera leash is forced by default: a client that is not an admin (the host is one) keeps the leash with its own faction's
   characters as anchors, overriding the local switch; an admin follows its own setting. In Co-op, free camera is on by default (no leash).
   `noCameraLeash` (`--no-camera-leash`) frees every client's camera; `forceCameraLeash` (`--force-camera-leash`) forces the leash on.
+  The server holds the leash too ([views](#views)).
 - A dedicated server limits building moves: every client's build gizmo moves a building at most half its size, as the *Limit building move
   distance* setting does, which the client shows on and greyed (`WorldRules.LimitBuildingMoves`, protocol 43; the client clamps its drags,
   the server checks [town limits](game/buildings-production.md#placement) in Clans but leaves move distance to the client).
@@ -1882,6 +1883,13 @@ default). The keys older builds kept directly under `multiplayer` (`freezeOfflin
 - **Not on the page**: the port, transport, mode, admin password and the character caps (the Host page has them), `pauseWhenEmpty`,
   `freeBuildingMoves` and `forceCameraLeash` (a hosted server stops with its host, never limits building moves and forces the leash unless
   Free camera is on), and the network and prebake options.
+
+## Views
+
+What a client is sent goes by where it says it looks (`PlayerSeat.ViewPosition`, `HighlightCentre`), so a server that forces the camera leash does not
+take the client's word (`SeatLeash`, **Engine**). Each loop frame before the send, a view farther than `KenshiCamera.LeashRadius` + 750 from every
+character of the client's faction is put back on that sphere round the nearest (`KenshiCamera.Leashed`, the client's own rule), and a highlight centre
+beyond it is dropped. Admins are not held. While the faction has no character, the last view it was allowed stays.
 
 ## Chat
 

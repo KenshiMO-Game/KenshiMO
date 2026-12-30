@@ -64,6 +64,26 @@ sealed class HomeFile
     ];
 
     /// <summary>
+    /// The shipped guide, for the build as <see cref="Notes"/>.
+    /// </summary>
+    internal static readonly string[] GuideTexts =
+    [
+        Loc.Mark("Safe zones"),
+        Loc.Mark("Inside a town's circle no player can attack or rob you. Outside of it, they can, once your first 8 hours of play are over."),
+        Loc.Mark("If you die"),
+        Loc.Mark("You come back in your town with your skills and your money. What you carried stays where you fell for 24 hours, marked on your map: "
+            + "you can go for it, and so can anyone."),
+        Loc.Mark("Two trades"), Loc.Mark("Type /oficios and choose two. You will learn the others much more slowly."),
+        Loc.Mark("Contracts"),
+        Loc.Mark("The Hub, Squin and Stack pay for hunting bandits, catching their chiefs and carrying goods. Type /contratos to see the board."),
+        Loc.Mark("Your own house"),
+        Loc.Mark("It costs 40,000 cats or more and asks for 30 contracts done. There are none for sale in safe zones. With it, you can build on the "
+            + "20 metres around it."),
+        Loc.Mark("Faction points"),
+        Loc.Mark("They protect your house: while you are away nobody can force its door. You lose some when you die. Type /puntos to see yours."),
+    ];
+
+    /// <summary>
     /// The files hold comments.
     /// </summary>
     static readonly JsonSerializerOptions Json = new()
@@ -94,6 +114,17 @@ sealed class HomeFile
     public HomeTip[]? Tips { get; init; }
 
     /// <summary>
+    /// The guide a new player reads on entering, and <c>/guia</c> shows again (<see cref="HomeGuide"/>).
+    /// </summary>
+    public HomeTip[]? Guide { get; init; }
+
+    /// <summary>
+    /// Whether the debug menu and the console open on the server for a player who is not its admin yet, to log in there; off as shipped. The server
+    /// asks for its password all the same.
+    /// </summary>
+    public bool? AdminLogin { get; init; }
+
+    /// <summary>
     /// The loading pictures' pace.
     /// </summary>
     public HomeLoading? Loading { get; init; }
@@ -111,6 +142,8 @@ sealed class HomeFile
             Towns = own?.Towns ?? shipped?.Towns ?? [],
             Roads = own?.Roads ?? shipped?.Roads ?? [],
             Tips = own?.Tips ?? shipped?.Tips ?? [],
+            Guide = own?.Guide ?? shipped?.Guide ?? [],
+            AdminLogin = own?.AdminLogin ?? shipped?.AdminLogin,
             Loading = own?.Loading ?? shipped?.Loading,
         };
     }

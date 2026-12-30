@@ -297,6 +297,11 @@ public abstract class ClientSession : ISessionView, IDisposable
     internal Func<int>? ChristmasMask { get; set; }
 
     /// <summary>
+    /// Whether the pause and speed keys do nothing, as where the time is nobody's to change (<see cref="PlayerInterface.HomeGuest"/>); null: they work.
+    /// </summary>
+    internal Func<bool>? ClockKeysOff { get; set; }
+
+    /// <summary>
     /// Intersect the local Christmas preferences with the active world rules.
     /// </summary>
     internal int ChristmasParts => CurrentSnapshot.Rules.Christmas.Parts & (ChristmasMask?.Invoke() ?? -1);

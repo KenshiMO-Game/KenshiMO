@@ -37,6 +37,11 @@ sealed class HubInbound(HubSettings settings, HubStats stats, CommandWire wire, 
     readonly HubQueries _queries = new(replies, host);
 
     /// <summary>
+    /// Keeps the players' views near their own characters.
+    /// </summary>
+    readonly SeatLeash _leash = new();
+
+    /// <summary>
     /// The clients of the pump in progress (for the host's requests and queries).
     /// </summary>
     IReadOnlyList<HubClient> _clients = [];
@@ -130,6 +135,7 @@ sealed class HubInbound(HubSettings settings, HubStats stats, CommandWire wire, 
             client.Seat = null;
             client.FactionIndex = -1;
             client.FallbackView = null;
+            client.HeldView = null;
             client.MemberId = null;
             client.PlayersAskedAt = null;
             client.RecoverySince = null;
@@ -142,9 +148,9 @@ sealed class HubInbound(HubSettings settings, HubStats stats, CommandWire wire, 
 
     /// <summary>
     /// The seated clients' faction (it can change: a client whose seat moved to another is sent everything again) and, for one that has said nothing
-    /// of its view, a view at its first character.
+    /// of its view, a view at its first character. Then the views are held near the players' own characters (<see cref="SeatLeash"/>).
     /// </summary>
-    public void Refresh(World world, IEnumerable<HubClient> clients)
+    public void Refresh(World world, IReadOnlyList<HubClient> clients)
     {
         foreach (var client in clients)
         {
@@ -155,6 +161,8 @@ sealed class HubInbound(HubSettings settings, HubStats stats, CommandWire wire, 
             client.FactionIndex = seat.Faction.Index;
             if (seat.ViewPosition is null && client.FallbackView is null) client.FallbackView = FirstCharacter(world, seat);
         }
+
+        _leash.Hold(world, clients);
     }
 
     /// <summary>

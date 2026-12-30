@@ -32,5 +32,19 @@
     { "title": "Every town, its market", "text": "What is sold in Squin is picked up in Squin. Carrying goods from one town to another pays." },
     { "title": "Self-defence", "text": "If someone attacks you, you can strike back for two minutes, even inside a town." },
     { "title": "Prison ends", "text": "Nobody spends more than two hours in a cell, whatever the price on their head." }
-  ]
+  ],
+
+  // The guide shown on entering for the first time, and with /guia: English texts of the client's catalogues, with the rules of the server's files
+  // (mundo.json, muerte.json, oficios.json, contratos.json, casas.json, puntos.json). Change them here when they change there.
+  "guide": [
+    { "title": "Safe zones", "text": "Inside a town's circle no player can attack or rob you. Outside of it, they can, once your first 8 hours of play are over." },
+    { "title": "If you die", "text": "You come back in your town with your skills and your money. What you carried stays where you fell for 24 hours, marked on your map: you can go for it, and so can anyone." },
+    { "title": "Two trades", "text": "Type /oficios and choose two. You will learn the others much more slowly." },
+    { "title": "Contracts", "text": "The Hub, Squin and Stack pay for hunting bandits, catching their chiefs and carrying goods. Type /contratos to see the board." },
+    { "title": "Your own house", "text": "It costs 40,000 cats or more and asks for 30 contracts done. There are none for sale in safe zones. With it, you can build on the 20 metres around it." },
+    { "title": "Faction points", "text": "They protect your house: while you are away nobody can force its door. You lose some when you die. Type /puntos to see yours." }
+  ],
+
+  // true: F10 and the console open on the server for whoever is not its admin, to log in there with the server's password.
+  "adminLogin": false
 }

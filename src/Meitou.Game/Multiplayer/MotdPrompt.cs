@@ -11,7 +11,8 @@ namespace Meitou.Game.Multiplayer;
 /// The server's greeting (<c>--motd</c>, docs/replication.md "Server rules") and, on a Clans server, the Clans mode onboarding guide shown beside it
 /// in a larger two-column window (<see cref="MeitouMotdWindow"/> in the Meitou UI, <see cref="MultiplayerLayouts.Motd"/> in the Faithful UI).
 /// On a Clans server it opens automatically on the first join (even without a server MOTD) and on every subsequent join that carries an MOTD; on a
-/// Co-op server an MOTD still opens in a plain message box. Reopenable at any time on a server with <c>/motd</c>.
+/// Co-op server an MOTD still opens in a plain message box. Reopenable at any time on a server with <c>/motd</c>. The home server has a guide of its
+/// own in the same window (<see cref="Kenshimo.HomeGuide"/>).
 /// </summary>
 sealed class MotdPrompt(PlayerInterface player)
 {
@@ -73,7 +74,7 @@ sealed class MotdPrompt(PlayerInterface player)
         var snapshot = connection.Latest!.Current;
         bool clans = snapshot.Viewer.Mode == PlayerMode.FreeClans;
         string text = connection.Motd ?? "";
-        bool firstClans = clans && !player.MultiplayerDialog.Settings.ClansGuideSeen;
+        bool firstClans = clans && !GuideSeen;
 
         if (!firstClans && text.Length == 0) return;
         if ((connection.Remote, text, clans) == _shown) return;
@@ -138,11 +139,22 @@ sealed class MotdPrompt(PlayerInterface player)
         if (!IsOpen) return;
 
         player.FaithfulScreens.Close(MultiplayerLayouts.MotdScreen);
-        var settings = player.MultiplayerDialog.Settings;
-        if (!settings.ClansGuideSeen)
+        if (GuideSeen) return;
+
+        GuideSeen = true;
+        player.MultiplayerDialog.SaveSettings?.Invoke();
+    }
+
+    /// <summary>
+    /// Whether the player closed the guide this server shows once: the home server's or the Clans one.
+    /// </summary>
+    bool GuideSeen
+    {
+        get => player.OnHomeServer ? player.MultiplayerDialog.Settings.HomeGuideSeen : player.MultiplayerDialog.Settings.ClansGuideSeen;
+        set
         {
-            settings.ClansGuideSeen = true;
-            player.MultiplayerDialog.SaveSettings?.Invoke();
+            if (player.OnHomeServer) player.MultiplayerDialog.Settings.HomeGuideSeen = value;
+            else player.MultiplayerDialog.Settings.ClansGuideSeen = value;
         }
     }
 
@@ -153,7 +165,18 @@ sealed class MotdPrompt(PlayerInterface player)
     {
         _motdText = motdText;
         _slideIndex = 0;
-        ClansGuideSlides.EnsureImages(player.UiTextures);
+        if (player.OnHomeServer)
+        {
+            // The server asks for the trades as soon as the character is made: they come after the guide.
+            player.Chat.Menus.PutAway();
+            int entries = player.Home!.File.Guide?.Length ?? 0;
+            player.FaithfulScreens.Replace(MultiplayerLayouts.MotdScreen, MultiplayerLayouts.HomeGuide(entries));
+        }
+        else
+        {
+            ClansGuideSlides.EnsureImages(player.UiTextures);
+        }
+
         player.FaithfulScreens.Open(MultiplayerLayouts.MotdScreen);
     }
 
@@ -176,6 +199,13 @@ sealed class MotdPrompt(PlayerInterface player)
     /// </summary>
     internal void Bind(UiBindings b)
     {
+        if (player.OnHomeServer)
+        {
+            Kenshimo.HomeGuide.Bind(b, player.Home!.File, _motdText);
+            BindButton(b, "CloseButton", Loc.Tr("Continue"), enabled: true);
+            return;
+        }
+
         ClansGuideSlides.EnsureImages(player.UiTextures);
         var slides = Slides;
         int index = Math.Clamp(_slideIndex, 0, Math.Max(0, slides.Count - 1));

@@ -17369,3 +17369,39 @@ msgstr "建築できるのは、所有する家の周囲の土地だけです。
 
 msgid "This land belongs to someone else's house."
 msgstr "この土地は他人の家のものです。"
+
+msgid "Inside a town's circle no player can attack or rob you. Outside of it, they can, once your first 8 hours of play are over."
+msgstr "町の円の中では、他のプレイヤーに襲われることも盗まれることもありません。円の外では、最初の8時間のプレイが過ぎるとあり得ます。"
+
+msgid "If you die"
+msgstr "死んだら"
+
+msgid "You come back in your town with your skills and your money. What you carried stays where you fell for 24 hours, marked on your map: you can go for it, and so can anyone."
+msgstr "スキルとお金はそのままで自分の町に戻ります。持ち物は倒れた場所に24時間残り、地図に印が付きます。取りに行けますが、誰でも持ち去れます。"
+
+msgid "The Hub, Squin and Stack pay for hunting bandits, catching their chiefs and carrying goods. Type /contratos to see the board."
+msgstr "The Hub、Squin、Stackでは、盗賊退治、頭目の捕獲、荷運びに報酬が出ます。/contratos と入力すると掲示板が見られます。"
+
+msgid "Your own house"
+msgstr "自分の家"
+
+msgid "It costs 40,000 cats or more and asks for 30 contracts done. There are none for sale in safe zones. With it, you can build on the 20 metres around it."
+msgstr "40,000キャット以上で、契約を30件果たす必要があります。安全地帯では売られていません。家があれば、その周囲20メートルに建築できます。"
+
+msgid "Faction points"
+msgstr "勢力ポイント"
+
+msgid "They protect your house: while you are away nobody can force its door. You lose some when you die. Type /puntos to see yours."
+msgstr "家を守るポイントです。留守の間、誰も扉をこじ開けられません。死ぬと一部を失います。/puntos と入力すると確認できます。"
+
+msgid "How KenshiMO works"
+msgstr "KenshiMOの遊び方"
+
+msgid "Type /guia in the chat to read this again."
+msgstr "チャットに /guia と入力すると、もう一度読めます。"
+
+msgid "Welcome to KenshiMO. The world is Kenshi's; these are the rules that change."
+msgstr "KenshiMOへようこそ。世界はKenshiのまま、変わるルールは次のとおりです。"
+
+msgid "/guia shows how KenshiMO works."
+msgstr "/guia でKenshiMOの遊び方を表示します。"

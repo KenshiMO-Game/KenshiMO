@@ -18167,3 +18167,39 @@ msgstr "只能在自己拥有的房屋周围的土地上建造。"
 
 msgid "This land belongs to someone else's house."
 msgstr "这块土地属于别人的房屋。"
+
+msgid "Inside a town's circle no player can attack or rob you. Outside of it, they can, once your first 8 hours of play are over."
+msgstr "在城镇的圆圈内，其他玩家不能攻击或偷窃你。圈外则可以，但要等你最初的8小时游戏时间过后。"
+
+msgid "If you die"
+msgstr "如果你死了"
+
+msgid "You come back in your town with your skills and your money. What you carried stays where you fell for 24 hours, marked on your map: you can go for it, and so can anyone."
+msgstr "你会带着技能和金钱回到自己的城镇。随身物品会在倒下的地方保留24小时，并标在地图上：你可以去取，别人也可以。"
+
+msgid "The Hub, Squin and Stack pay for hunting bandits, catching their chiefs and carrying goods. Type /contratos to see the board."
+msgstr "The Hub、Squin和Stack会为猎杀土匪、活捉头目和运送货物付钱。输入 /contratos 查看告示板。"
+
+msgid "Your own house"
+msgstr "自己的房子"
+
+msgid "It costs 40,000 cats or more and asks for 30 contracts done. There are none for sale in safe zones. With it, you can build on the 20 metres around it."
+msgstr "至少要40,000开币，并完成30份合同。安全区内没有房子出售。有了它，你可以在周围20米内建造。"
+
+msgid "Faction points"
+msgstr "派系点数"
+
+msgid "They protect your house: while you are away nobody can force its door. You lose some when you die. Type /puntos to see yours."
+msgstr "它们保护你的房子：你不在时，没有人能撬开房门。死亡会失去一部分。输入 /puntos 查看自己的点数。"
+
+msgid "How KenshiMO works"
+msgstr "KenshiMO 的玩法"
+
+msgid "Type /guia in the chat to read this again."
+msgstr "在聊天中输入 /guia 可以再看一遍。"
+
+msgid "Welcome to KenshiMO. The world is Kenshi's; these are the rules that change."
+msgstr "欢迎来到 KenshiMO。世界还是 Kenshi 的世界，下面是有变化的规则。"
+
+msgid "/guia shows how KenshiMO works."
+msgstr "/guia 介绍 KenshiMO 的玩法。"

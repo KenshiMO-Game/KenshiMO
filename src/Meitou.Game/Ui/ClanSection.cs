@@ -379,7 +379,7 @@ sealed class ClanSection(PlayerInterface player)
     /// </summary>
     int AddInvitable(List<PlayerInterface.HudLine> lines, WorldSnapshot snapshot)
     {
-        if (!OwnsFaction(snapshot)) return -1;
+        if (!MayInvite(snapshot)) return -1;
 
         var others = snapshot.Players.Where(p => Invitable(snapshot.Viewer, p)).ToList();
         if (others.Count == 0) return -1;
@@ -447,7 +447,7 @@ sealed class ClanSection(PlayerInterface player)
         var viewer = snapshot.Viewer;
         if (viewer.Mode != PlayerMode.FreeClans || !target.IsPlayer || target.Body is { Dead: true }) return [];
 
-        var seats = OwnsFaction(snapshot)
+        var seats = MayInvite(snapshot)
             ? snapshot.Players.Where(p => p.Faction == target.Faction && Invitable(viewer, p)).ToList()
             : [];
         var verbs = seats.Select(seat => InviteVerb(snapshot, seat, seats.Count == 1)).ToList();
@@ -469,6 +469,12 @@ sealed class ClanSection(PlayerInterface player)
         return ContextMenuWindow.Faction(
             player.ContextMenuWindow.Available(caption, () => Press(action, ""), InviteExpiry(snapshot, seat.Seat) <= snapshot.Tick));
     }
+
+    /// <summary>
+    /// Whether the viewer can invite players to its faction: as its owner, and not on the home server, where every player keeps a faction of its own
+    /// (<see cref="PlayerRoster.ClansFixed"/>).
+    /// </summary>
+    bool MayInvite(WorldSnapshot snapshot) => OwnsFaction(snapshot) && !player.OnHomeServer;
 
     /// <summary>
     /// Whether the viewer can invite <paramref name="seat"/>: it plays another faction and is not the host's seat (which keeps its faction).

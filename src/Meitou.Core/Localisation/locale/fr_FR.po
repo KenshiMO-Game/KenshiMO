@@ -17377,3 +17377,39 @@ msgstr "Vous ne pouvez construire que sur le terrain d'une maison qui vous appar
 
 msgid "This land belongs to someone else's house."
 msgstr "Ce terrain appartient à la maison de quelqu'un d'autre."
+
+msgid "Inside a town's circle no player can attack or rob you. Outside of it, they can, once your first 8 hours of play are over."
+msgstr "Dans le cercle d'une ville, aucun joueur ne peut vous attaquer ni vous voler. Au-dehors, si, une fois vos 8 premières heures de jeu passées."
+
+msgid "If you die"
+msgstr "Si vous mourez"
+
+msgid "You come back in your town with your skills and your money. What you carried stays where you fell for 24 hours, marked on your map: you can go for it, and so can anyone."
+msgstr "Vous revenez dans votre ville avec vos compétences et votre argent. Ce que vous portiez reste 24 heures là où vous êtes tombé, marqué sur votre carte : vous pouvez aller le chercher, et n'importe qui aussi."
+
+msgid "The Hub, Squin and Stack pay for hunting bandits, catching their chiefs and carrying goods. Type /contratos to see the board."
+msgstr "The Hub, Squin et Stack paient pour chasser des bandits, capturer leurs chefs et livrer des marchandises. Tapez /contratos pour voir le tableau."
+
+msgid "Your own house"
+msgstr "Votre propre maison"
+
+msgid "It costs 40,000 cats or more and asks for 30 contracts done. There are none for sale in safe zones. With it, you can build on the 20 metres around it."
+msgstr "Elle coûte 40 000 cats ou plus et demande 30 contrats remplis. Aucune n'est à vendre dans les zones sûres. Avec elle, vous pouvez construire dans les 20 mètres alentour."
+
+msgid "Faction points"
+msgstr "Points de faction"
+
+msgid "They protect your house: while you are away nobody can force its door. You lose some when you die. Type /puntos to see yours."
+msgstr "Ils protègent votre maison : en votre absence, personne ne peut forcer sa porte. Vous en perdez en mourant. Tapez /puntos pour voir les vôtres."
+
+msgid "How KenshiMO works"
+msgstr "Comment fonctionne KenshiMO"
+
+msgid "Type /guia in the chat to read this again."
+msgstr "Tapez /guia dans le chat pour relire ceci."
+
+msgid "Welcome to KenshiMO. The world is Kenshi's; these are the rules that change."
+msgstr "Bienvenue sur KenshiMO. Le monde est celui de Kenshi ; voici les règles qui changent."
+
+msgid "/guia shows how KenshiMO works."
+msgstr "/guia explique comment fonctionne KenshiMO."

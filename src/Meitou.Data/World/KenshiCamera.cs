@@ -215,4 +215,25 @@ public static class KenshiCamera
         float pitch = MathF.Asin(Math.Clamp(-forward.Y, -1, 1));
         return (yaw, pitch, MathF.Abs(zoom));
     }
+
+    /// <summary>
+    /// <paramref name="point"/> put on the leash sphere of <paramref name="radius"/> round the nearest of <paramref name="anchors"/> (one at least), or
+    /// null when it is within the radius: the client's cameras and the views a server takes from its players (docs/replication.md "Views").
+    /// </summary>
+    public static System.Numerics.Vector3? Leashed(System.Numerics.Vector3 point, IReadOnlyList<System.Numerics.Vector3> anchors, float radius)
+    {
+        var nearest = anchors[0];
+        float best = System.Numerics.Vector3.DistanceSquared(point, nearest);
+        for (int i = 1; i < anchors.Count; i++)
+        {
+            float d = System.Numerics.Vector3.DistanceSquared(point, anchors[i]);
+            if (d >= best) continue;
+
+            (nearest, best) = (anchors[i], d);
+        }
+
+        if (best <= radius * radius) return null;
+
+        return nearest + System.Numerics.Vector3.Normalize(point - nearest) * radius;
+    }
 }

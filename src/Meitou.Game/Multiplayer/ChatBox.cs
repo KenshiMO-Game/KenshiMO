@@ -1268,6 +1268,7 @@ sealed class ChatBox(PlayerInterface player)
                 player.Players.Open();
                 return true;
             case "/motd":
+            case "/guia" when player.OnHomeServer:
                 if (!player.Motd.OpenFromChat()) Log.Notice(Loc.Tr("This server has no message of the day."));
                 return true;
             case "/rules":
@@ -1283,7 +1284,7 @@ sealed class ChatBox(PlayerInterface player)
                 foreach (var offered in new[] { player.Viewer.Store, player.Viewer.Board }.OfType<SeatStore>())
                     Log.Guide("/" + offered.Command + "  ·  " + ServerTexts.Of(offered.Title));
                 foreach (var menu in player.Viewer.Menus) Log.Guide("/" + menu.Command + "  ·  " + menu.Title);
-                foreach (string line in ChatHelp.Lines(Connection?.IsAdmin == true)) Log.Guide(line);
+                foreach (string line in ChatHelp.Lines(Connection?.IsAdmin == true, player.OnHomeServer)) Log.Guide(line);
                 return true;
             case "/ignore" when rest.Length > 0:
                 Log.Ignore(rest);

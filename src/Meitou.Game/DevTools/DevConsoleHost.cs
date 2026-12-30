@@ -102,10 +102,13 @@ sealed class DevConsoleHost(GameHost host)
         host.Session.Bindings.Matches(Host.Input.InputAction.ToggleConsole, binding, held);
 
     /// <summary>
-    /// Opens or closes the console (registering its commands on first use); opening it closes the debug menu.
+    /// Opens or closes the console (registering its commands on first use); opening it closes the debug menu. It stays closed where it is not
+    /// offered (<see cref="PlayerInterface.DevToolsOffered"/>).
     /// </summary>
     internal void ToggleConsole()
     {
+        if (!DevConsole.Open && !host.Player.DevToolsOffered) return;
+
         if (!ConsoleRegistered) RegisterConsoleCommands();
         DevConsole.Open = !DevConsole.Open;
         if (DevConsole.Open) host.DebugMenu.DebugMenuOpen = false;

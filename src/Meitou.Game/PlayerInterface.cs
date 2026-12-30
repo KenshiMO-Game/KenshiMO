@@ -749,6 +749,22 @@ sealed partial class PlayerInterface(ClientSession session, Func<float, float, f
     internal bool PlaysOnServer => HostMenu.Connection is not null;
 
     /// <summary>
+    /// Whether the game plays on the home server (<see cref="Home"/>): what that server never has is left out of the interface.
+    /// </summary>
+    internal bool OnHomeServer => Home is not null && PlaysOnServer;
+
+    /// <summary>
+    /// Whether the player is on the home server and not its admin: what only an admin can use there is left out too.
+    /// </summary>
+    internal bool HomeGuest => OnHomeServer && !Session.MayCheat;
+
+    /// <summary>
+    /// Whether the debug menu and the console open: always but for a guest of the home server, whose own <c>kenshimo.json</c> has to ask for the
+    /// admin login they show (<see cref="Kenshimo.HomeFile.AdminLogin"/>).
+    /// </summary>
+    internal bool DevToolsOffered => !HomeGuest || Home!.File.AdminLogin == true;
+
+    /// <summary>
     /// The world settings of the server the game plays on; null in a run without servers.
     /// </summary>
     internal Multiplayer.ServerWorldSettings? ServerSettings { get; set; }

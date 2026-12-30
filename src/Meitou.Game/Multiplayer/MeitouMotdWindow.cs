@@ -67,11 +67,12 @@ internal sealed class MeitouMotdWindow
         _openProgress = canvas.Motion.Advance(_openProgress, isOpen ? OpenDuration : -CloseDuration);
         if (_openProgress <= 0.001f) return false;
 
-        if (isOpen) ClansGuideSlides.EnsureImages(player.UiTextures);
+        if (isOpen && !player.OnHomeServer) ClansGuideSlides.EnsureImages(player.UiTextures);
 
         float prevScale = canvas.Scale;
         bool prevBlocked = canvas.Input.BlockedByWindow;
-        float s = MeitouDialogWidgets.ComputeScale(viewportW, viewportH, LogicalWidth, LogicalHeight);
+        var (width, height) = LogicalSize(player);
+        float s = MeitouDialogWidgets.ComputeScale(viewportW, viewportH, width, height);
         canvas.Scale = s;
         canvas.Input.BlockedByWindow = !isOpen || player.FaithfulScreens.IsOpen("message");
 
@@ -115,25 +116,40 @@ internal sealed class MeitouMotdWindow
         float ease = 1f - MathF.Pow(1f - _openProgress, 3f);
         MeitouDialogWidgets.DrawBackdrop(canvas, viewportW, viewportH, 0.55f * ease);
 
-        float winW = MathF.Round(LogicalWidth * s);
-        float winH = MathF.Round(LogicalHeight * s);
+        var (width, height) = LogicalSize(player);
+        float winW = MathF.Round(width * s);
+        float winH = MathF.Round(height * s);
         float winY = MathF.Round((viewportH - winH) * 0.5f + (1f - ease) * OpenSlidePx * s);
         var winR = new UiRect(MathF.Round((viewportW - winW) * 0.5f), winY, winW, winH);
         if (isOpen) canvas.Input.RegisterOverlayHitArea(winR);
 
         canvas.Renderer.PushOpacity(ease);
         canvas.Plate(winR, canvas.Tokens.RadiusCard, dropShadow: true);
-        if (MeitouDialogWidgets.DrawDialogHeader(canvas, IdClose, Loc.Tr("Message of the day"), winR, HeaderHeight, Pad, s))
-            player.Motd.Close();
+        string caption = player.OnHomeServer ? Kenshimo.HomeGuide.Caption : Loc.Tr("Message of the day");
+        if (MeitouDialogWidgets.DrawDialogHeader(canvas, IdClose, caption, winR, HeaderHeight, Pad, s)) player.Motd.Close();
 
-        var bodyR = BodyRect(winR, s);
+        if (player.OnHomeServer) Kenshimo.HomeGuide.Draw(canvas, player.Home!.File, player.Motd.MotdText, BodyRect(winR, s), s);
+        else DrawColumns(canvas, player, BodyRect(winR, s), s);
+
+        DrawFooter(canvas, player, winR, s);
+        canvas.Renderer.PopOpacity();
+    }
+
+    /// <summary>
+    /// The window's logical size: the home server's guide is one page, without pictures.
+    /// </summary>
+    static (float Width, float Height) LogicalSize(PlayerInterface player) =>
+        player.OnHomeServer ? (Kenshimo.HomeGuide.Width, Kenshimo.HomeGuide.Height) : (LogicalWidth, LogicalHeight);
+
+    /// <summary>
+    /// Draws the server's message and rules beside the Clans guide.
+    /// </summary>
+    static void DrawColumns(KitCanvas canvas, PlayerInterface player, UiRect bodyR, float s)
+    {
         float leftW = MathF.Round(LeftWidth * s);
         float gap = MathF.Round(ColumnGap * s);
         DrawMotdColumn(canvas, player, new UiRect(bodyR.X, bodyR.Y, leftW, bodyR.Height), s);
         DrawGuideColumn(canvas, player, new UiRect(bodyR.X + leftW + gap, bodyR.Y, bodyR.Width - leftW - gap, bodyR.Height), s);
-
-        DrawFooter(canvas, player, winR, s);
-        canvas.Renderer.PopOpacity();
     }
 
     /// <summary>
@@ -160,7 +176,8 @@ internal sealed class MeitouMotdWindow
         var btnR = new UiRect(winR.X + winR.Width - Pad * s - btnW, footY + (footH - btnH) * 0.5f, btnW, btnH);
         if (DrawContinueButton(canvas, btnR, s)) player.Motd.Close();
 
-        string hint = Loc.Tr("Use Left / Right arrow keys to browse slides. Type /motd in chat to reopen.");
+        string hint = player.OnHomeServer ? Kenshimo.HomeGuide.Hint
+            : Loc.Tr("Use Left / Right arrow keys to browse slides. Type /motd in chat to reopen.");
         float hintPx = 11.5f * s;
         float hintY = footY + (footH - canvas.Renderer.LineHeight(hintPx)) * 0.5f;
         float maxHintW = btnR.X - winR.X - Pad * 2f * s;

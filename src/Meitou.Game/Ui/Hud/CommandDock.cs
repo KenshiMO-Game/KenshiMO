@@ -163,7 +163,8 @@ internal sealed class CommandDock
             | (player.FaithfulScreens.IsOpen("overview") ? 4 : 0)
             | (player.FaithfulScreens.IsOpen("prospect") ? 8 : 0)
             | (player.Build.Active ? 16 : 0)
-            | (sim.IsPaused ? 32 : 0);
+            | (sim.IsPaused ? 32 : 0)
+            | (ShowsSpeed(player) ? 64 : 0);
         var (minFloor, maxFloor) = player.Floor?.Bounds() ?? (0, 0);
         int h1 = HashCode.Combine(
             System.Runtime.CompilerServices.RuntimeHelpers.GetHashCode(player.Session.CurrentSnapshot),
@@ -182,7 +183,8 @@ internal sealed class CommandDock
     #region Utility Strip (38px)
 
     /// <summary>
-    /// Draws the 38px top utility strip: Floor stepper, 4-button Speed plate, Cats &amp; Clock parchment card, and Build button.
+    /// Draws the 38px top utility strip: Floor stepper, 4-button Speed plate (<see cref="ShowsSpeed"/>), Cats &amp; Clock parchment card, and Build
+    /// button.
     /// </summary>
     static void DrawUtilityStrip(KitCanvas canvas, PlayerInterface player, SpeedButtonTag speedTag, UiRect r, float s,
         Action<UiRect>? drawModPills)
@@ -195,8 +197,10 @@ internal sealed class CommandDock
 
         // 2. Speed plate (136px)
         var speedR = SpeedPlateRect(r, s);
-        DrawSpeedPlate(canvas, player, speedTag, speedR, s);
-        float x = speedR.X + speedR.Width + gap;
+        bool speed = ShowsSpeed(player);
+        if (speed) DrawSpeedPlate(canvas, player, speedTag, speedR, s);
+
+        float x = speed ? speedR.X + speedR.Width + gap : speedR.X;
 
         // 4. Build button (50px, right-aligned)
         float buildW = 50f * s;
@@ -405,6 +409,8 @@ internal sealed class CommandDock
     /// </summary>
     void DrawSpeedTag(KitCanvas canvas, PlayerInterface player, UiRect bounds, float s)
     {
+        if (!ShowsSpeed(player)) return;
+
         int button = _speedTag.Shown(canvas.Motion.Time, canvas.Motion.Instant, out float opacity);
         if (button <= 0) return;
 
@@ -417,6 +423,11 @@ internal sealed class CommandDock
     /// The 38px utility strip at the top of the dock in <paramref name="bounds"/>.
     /// </summary>
     static UiRect StripRect(UiRect bounds, float s) => new(bounds.X, bounds.Y, bounds.Width, 38f * s);
+
+    /// <summary>
+    /// Whether the strip has the Speed plate: not for a player who cannot change the time (<see cref="PlayerInterface.HomeGuest"/>).
+    /// </summary>
+    static bool ShowsSpeed(PlayerInterface player) => !player.HomeGuest;
 
     /// <summary>
     /// The Speed plate in the utility strip <paramref name="stripR"/>, right of the Floor stepper.

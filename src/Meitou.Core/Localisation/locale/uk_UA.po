@@ -17373,3 +17373,39 @@ msgstr "Будувати можна лише на землі довкола вл
 
 msgid "This land belongs to someone else's house."
 msgstr "Ця земля належить до чужого будинку."
+
+msgid "Inside a town's circle no player can attack or rob you. Outside of it, they can, once your first 8 hours of play are over."
+msgstr "У колі міста гравці не можуть напасти на вас чи обікрасти. Поза ним можуть, коли минуть ваші перші 8 годин гри."
+
+msgid "If you die"
+msgstr "Якщо ви загинете"
+
+msgid "You come back in your town with your skills and your money. What you carried stays where you fell for 24 hours, marked on your map: you can go for it, and so can anyone."
+msgstr "Ви повернетеся у своє місто з навичками та грошима. Те, що ви несли, 24 години лежить там, де ви впали, і позначене на мапі: забрати це можете і ви, і будь-хто."
+
+msgid "The Hub, Squin and Stack pay for hunting bandits, catching their chiefs and carrying goods. Type /contratos to see the board."
+msgstr "The Hub, Squin і Stack платять за полювання на бандитів, піймання їхніх ватажків і доставку товарів. Введіть /contratos, щоб побачити дошку."
+
+msgid "Your own house"
+msgstr "Власний будинок"
+
+msgid "It costs 40,000 cats or more and asks for 30 contracts done. There are none for sale in safe zones. With it, you can build on the 20 metres around it."
+msgstr "Він коштує від 40 000 кат і вимагає 30 виконаних контрактів. У безпечних зонах будинки не продаються. З ним можна будувати в межах 20 метрів довкола."
+
+msgid "Faction points"
+msgstr "Очки фракції"
+
+msgid "They protect your house: while you are away nobody can force its door. You lose some when you die. Type /puntos to see yours."
+msgstr "Вони захищають ваш будинок: поки вас немає, ніхто не зламає двері. Після смерті частина втрачається. Введіть /puntos, щоб побачити свої."
+
+msgid "How KenshiMO works"
+msgstr "Як влаштовано KenshiMO"
+
+msgid "Type /guia in the chat to read this again."
+msgstr "Введіть /guia в чаті, щоб прочитати це знову."
+
+msgid "Welcome to KenshiMO. The world is Kenshi's; these are the rules that change."
+msgstr "Ласкаво просимо до KenshiMO. Світ тут із Kenshi, а ось правила, які відрізняються."
+
+msgid "/guia shows how KenshiMO works."
+msgstr "/guia розповідає, як влаштовано KenshiMO."

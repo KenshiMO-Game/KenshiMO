@@ -1100,13 +1100,15 @@ sealed partial class PlayerInterface
     }
 
     /// <summary>
-    /// The bounty panel's caption and the actions of the HUD's speed, shortcut and order buttons.
+    /// The bounty panel's caption and the actions of the HUD's speed, shortcut and order buttons; no speed buttons for a player who cannot change the
+    /// time (<see cref="HomeGuest"/>).
     /// </summary>
-    static void BindShortcutButtons(UiBindings b)
+    void BindShortcutButtons(UiBindings b)
     {
         // The bounty panel draws its own Bounty: line over the widget (HudPanels).
         b.Properties["BountyText"] = new Dictionary<string, string> { ["SkipCaption"] = "true" };
         for (int i = 0; i < SpeedButtons; i++) b.Actions[$"TimeSpeedButton{i + 1}"] = $"meitou:speed.{i}";
+        if (HomeGuest) b.Hidden.Add("SpeedButtonsPanel");
         b.Actions["ShortcutInventoryButton"] = "meitou:inventory";
         b.Actions["ShortcutStatsButton"] = "meitou:stats";
         b.Actions["ShortcutHelpButton"] = "meitou:help";
@@ -2923,7 +2925,7 @@ sealed partial class PlayerInterface
     void AddSpeedVoteCounts(List<UiControl> controls)
     {
         var clock = Session.CurrentSnapshot.Clock;
-        if (clock.Votes.Count == 0) return;
+        if (clock.Votes.Count == 0 || HomeGuest) return;
 
         int forced = Ui.Hud.ClockVotes.ForcedButton(clock);
         for (int i = 0; i < SpeedButtons; i++)

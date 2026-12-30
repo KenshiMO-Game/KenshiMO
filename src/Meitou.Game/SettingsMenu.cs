@@ -1381,6 +1381,7 @@ sealed class SettingsMenu(PlayerInterface player, SettingsPanel values, InputBin
                 break;
         }
 
+        Kenshimo.HomeRows.Trim(result, Player);
         return result;
     }
 
