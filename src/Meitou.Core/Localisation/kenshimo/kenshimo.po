@@ -461,3 +461,15 @@ msgstr "Your order for {1} in {2} has expired: {3,num} cats come back."
 
 msgid "Contrato: {1}"
 msgstr "Contract: {1}"
+
+msgid "Tu foto de Steam en los carteles de la web"
+msgstr "Your Steam picture on the website's wanted posters"
+
+msgid "Dame un código para ponerla o quitarla"
+msgstr "Give me a code to add or remove it"
+
+msgid "Todavía no sales en la web. Prueba otra vez dentro de un minuto."
+msgstr "You are not on the website yet. Try again in a minute."
+
+msgid "Entra en {1}/steam y escribe {2}. Vale durante {3} minutos. No se lo digas a nadie."
+msgstr "Go to {1}/steam and type {2}. It works for {3} minutes. Do not tell anyone."
