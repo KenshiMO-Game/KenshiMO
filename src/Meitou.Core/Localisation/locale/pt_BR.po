@@ -17640,3 +17640,108 @@ msgstr "Software livre sob a licença {1}"
 
 msgid "Not affiliated with Lo-Fi Games, the makers of Kenshi"
 msgstr "Sem ligação com a Lo-Fi Games, criadora de Kenshi"
+
+msgid "Returning to"
+msgstr "Você volta a"
+
+msgid "Starting in"
+msgstr "Você começa em"
+
+msgid "Your game goes on in"
+msgstr "Seu jogo continua em"
+
+msgid "Tip"
+msgstr "Dica"
+
+msgid "Ready"
+msgstr "Pronto"
+
+msgid "{1}%, preparing: {2}"
+msgstr "{1}%, preparando: {2}"
+
+msgid "Safe zones"
+msgstr "Zonas seguras"
+
+msgid "Inside a town's circle no player can attack or rob you. Outside of it, they can."
+msgstr "Dentro do círculo de uma cidade nenhum jogador pode atacar ou roubar você. Fora dele, sim."
+
+msgid "Two trades"
+msgstr "Dois ofícios"
+
+msgid "Type /oficios and choose two. You will learn the others much more slowly."
+msgstr "Digite /oficios e escolha dois. Os outros você aprenderá bem mais devagar."
+
+msgid "Every town, its market"
+msgstr "Cada cidade, seu mercado"
+
+msgid "What is sold in Squin is picked up in Squin. Carrying goods from one town to another pays."
+msgstr "O que se vende em Squin se retira em Squin. Levar mercadoria de uma cidade a outra compensa."
+
+msgid "Self-defence"
+msgstr "Legítima defesa"
+
+msgid "If someone attacks you, you can strike back for two minutes, even inside a town."
+msgstr "Se alguém atacar você, é possível revidar por dois minutos, mesmo dentro de uma cidade."
+
+msgid "Prison ends"
+msgstr "A prisão acaba"
+
+msgid "Nobody spends more than two hours in a cell, whatever the price on their head."
+msgstr "Ninguém passa mais de duas horas numa cela, seja qual for o preço pela sua cabeça."
+
+msgid "the world"
+msgstr "o mundo"
+
+msgid "terrain"
+msgstr "o terreno"
+
+msgid "terrain colour map (first start only)"
+msgstr "as cores do terreno (só na primeira vez)"
+
+msgid "terrain textures"
+msgstr "as texturas do terreno"
+
+msgid "sky"
+msgstr "o céu"
+
+msgid "weather"
+msgstr "o clima"
+
+msgid "weather effects"
+msgstr "os efeitos do clima"
+
+msgid "water"
+msgstr "a água"
+
+msgid "buildings"
+msgstr "as construções"
+
+msgid "foliage"
+msgstr "a vegetação"
+
+msgid "lighting"
+msgstr "a iluminação"
+
+msgid "people"
+msgstr "as pessoas"
+
+msgid "the interface"
+msgstr "a interface"
+
+msgid "paths"
+msgstr "os caminhos"
+
+msgid "characters"
+msgstr "os personagens"
+
+msgid "finishing"
+msgstr "os últimos detalhes"
+
+msgid "shaders"
+msgstr "os shaders"
+
+msgid "the view"
+msgstr "a vista"
+
+msgid "the save"
+msgstr "o jogo salvo"

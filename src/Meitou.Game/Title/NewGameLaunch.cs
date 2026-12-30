@@ -82,6 +82,7 @@ sealed class NewGameLaunch(GameHost host)
             return null;
         }), SceneTransitions.Stage("finishing", then));
         host.Transitions.ActiveSceneLoad!.ToMainMenu = true;
+        host.Loader.Screen?.Goal = Kenshimo.LoadingGoal.Title;
     }
 
     /// <summary>
@@ -200,6 +201,7 @@ sealed class NewGameLaunch(GameHost host)
                 host.CharacterEditor.PendingCreation = [.. SquadManagement.PlayerSquads(host.LocalSession.World).SelectMany(s => s.Members)];
                 return null;
             }));
+        host.Loader.Screen?.Goal = new(Loc.Tr("New game"), () => ShownText.Record(chosen.Id, chosen.Name));
         host.Transitions.SkyArrival?.ClimbAtOnce();
     }
 

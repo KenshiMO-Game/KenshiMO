@@ -17263,3 +17263,108 @@ msgstr "Software libre con licencia {1}"
 
 msgid "Not affiliated with Lo-Fi Games, the makers of Kenshi"
 msgstr "Sin relación con Lo-Fi Games, los creadores de Kenshi"
+
+msgid "Returning to"
+msgstr "Vuelves a"
+
+msgid "Starting in"
+msgstr "Empiezas en"
+
+msgid "Your game goes on in"
+msgstr "Tu partida sigue en"
+
+msgid "Tip"
+msgstr "Consejo"
+
+msgid "Ready"
+msgstr "Listo"
+
+msgid "{1}%, preparing: {2}"
+msgstr "{1} %, preparando: {2}"
+
+msgid "Safe zones"
+msgstr "Zonas seguras"
+
+msgid "Inside a town's circle no player can attack or rob you. Outside of it, they can."
+msgstr "Dentro del círculo de una ciudad ningún jugador puede atacarte ni robarte. Fuera, sí."
+
+msgid "Two trades"
+msgstr "Dos oficios"
+
+msgid "Type /oficios and choose two. You will learn the others much more slowly."
+msgstr "Escribe /oficios y elige dos. Los demás los aprenderás mucho más despacio."
+
+msgid "Every town, its market"
+msgstr "Cada ciudad, su mercado"
+
+msgid "What is sold in Squin is picked up in Squin. Carrying goods from one town to another pays."
+msgstr "Lo que se vende en Squin se recoge en Squin. Llevar mercancía de una ciudad a otra tiene premio."
+
+msgid "Self-defence"
+msgstr "Defensa propia"
+
+msgid "If someone attacks you, you can strike back for two minutes, even inside a town."
+msgstr "Si alguien te ataca, puedes devolverle el golpe durante dos minutos, incluso dentro de una ciudad."
+
+msgid "Prison ends"
+msgstr "La prisión acaba"
+
+msgid "Nobody spends more than two hours in a cell, whatever the price on their head."
+msgstr "Nadie pasa más de dos horas en una celda, por mucho que se pida por su cabeza."
+
+msgid "the world"
+msgstr "el mundo"
+
+msgid "terrain"
+msgstr "el terreno"
+
+msgid "terrain colour map (first start only)"
+msgstr "los colores del terreno (solo la primera vez)"
+
+msgid "terrain textures"
+msgstr "las texturas del terreno"
+
+msgid "sky"
+msgstr "el cielo"
+
+msgid "weather"
+msgstr "el tiempo"
+
+msgid "weather effects"
+msgstr "los efectos del tiempo"
+
+msgid "water"
+msgstr "el agua"
+
+msgid "buildings"
+msgstr "los edificios"
+
+msgid "foliage"
+msgstr "la vegetación"
+
+msgid "lighting"
+msgstr "la iluminación"
+
+msgid "people"
+msgstr "la gente"
+
+msgid "the interface"
+msgstr "la interfaz"
+
+msgid "paths"
+msgstr "los caminos"
+
+msgid "characters"
+msgstr "los personajes"
+
+msgid "finishing"
+msgstr "los últimos detalles"
+
+msgid "shaders"
+msgstr "los sombreadores"
+
+msgid "the view"
+msgstr "la vista"
+
+msgid "the save"
+msgstr "la partida guardada"

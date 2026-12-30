@@ -655,7 +655,14 @@ sealed class GameSaves(GameHost host)
                 SaveInUse = folder;
                 return null;
             }));
+        ShowReadPlace();
     }
+
+    /// <summary>
+    /// Has the loading screen name the place the save being read was looked at, once the reading worker has it.
+    /// </summary>
+    void ShowReadPlace() => host.Loader.Screen?.Goal = new(Loc.Tr("Your game goes on in"),
+        () => Volatile.Read(ref host.Transitions.ReadView) is { } view ? host.Player.Home?.PlaceName(view.Value) : null);
 
     /// <summary>
     /// A load's "Reset squad positions" (docs/formats/save.md "Reset squad positions"): the player's squads of <paramref name="save"/> moved to the
@@ -756,6 +763,7 @@ sealed class GameSaves(GameHost host)
                 PauseAfterLoad();
                 return null;
             }));
+        ShowReadPlace();
     }
 
     /// <summary>

@@ -161,13 +161,15 @@ the seated others; `CharacterFeed.EditorDraws`), skips the sky arrival and opens
 
 Meitou UI mode presents title controls over a live view of the real world; Faithful retains
 the original title image and loading screen. Advanced settings persist two independent scene-transition
-toggles in `meitou.user.json`, both on by default: `mainMenuTransitions` covers entering a new game/save
-from the main menu and returning to it; `inGameTransitions` covers save loads/new games during play.
+toggles in `meitou.user.json`, both off by default in KenshiMO: `mainMenuSkyFlight` covers entering a new game/save
+from the main menu and returning to it; `inGameSkyFlight` covers save loads/new games during play.
 Each has a persisted speed slider (`mainMenuTransitionSpeed` / `inGameTransitionSpeed`, 0.25–4x, default 1.5x).
 The reading worker hands over the save's CAMERA `pos` too; until the load ends the streaming loads round it as a flight's landing and a kept point
 (`SceneTransitions.LoadAhead`, `WorldGpu.Ahead` and `Kept`), so the destination's terrain, objects and grass load during the climb. **Observed** (a town at night,
 from the title): the warm-up after the swap went from 6.7 to 5 s.
-Disabling either uses the regular loading screen and warm-up. Enabled scene loads in Meitou use `SkyArrival`, the load starting at once:
+Disabling either uses the loading screen and warm-up: in Meitou, KenshiMO's sheet (`Kenshimo/LoadingSheet`), on which one of the install's
+`loading_screen*.dds` draws itself stroke by stroke as far as the load is. `SketchMaker` works the strokes out on a worker and `SketchShelf` keeps
+them in the data folder's `loading`; the way to the title shows the bare paper. Enabled scene loads in Meitou use `SkyArrival`, the load starting at once:
 the hour runs forward to the destination's (title: its morning; save: CAMERA `time hour`/`minute`, handed over by
 the reading worker as soon as `quick.save` is parsed), 0.8 s + 1 s per 6 h, accelerating over its first half and braking over the second;
 a 0.5 s wall-clock hold; a 3.4 s ascent about

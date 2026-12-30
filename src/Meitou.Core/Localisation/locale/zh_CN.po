@@ -18023,3 +18023,108 @@ msgstr "以 {1} 许可证发布的自由软件"
 
 msgid "Not affiliated with Lo-Fi Games, the makers of Kenshi"
 msgstr "与 Kenshi 的开发商 Lo-Fi Games 无关"
+
+msgid "Returning to"
+msgstr "返回"
+
+msgid "Starting in"
+msgstr "起始地点"
+
+msgid "Your game goes on in"
+msgstr "继续游戏"
+
+msgid "Tip"
+msgstr "提示"
+
+msgid "Ready"
+msgstr "准备就绪"
+
+msgid "{1}%, preparing: {2}"
+msgstr "{1}%，正在准备：{2}"
+
+msgid "Safe zones"
+msgstr "安全区"
+
+msgid "Inside a town's circle no player can attack or rob you. Outside of it, they can."
+msgstr "在城镇的圆圈内，其他玩家不能攻击或偷窃你。圈外则可以。"
+
+msgid "Two trades"
+msgstr "两门手艺"
+
+msgid "Type /oficios and choose two. You will learn the others much more slowly."
+msgstr "输入 /oficios 并选择两门。其他手艺会学得慢得多。"
+
+msgid "Every town, its market"
+msgstr "各城各市"
+
+msgid "What is sold in Squin is picked up in Squin. Carrying goods from one town to another pays."
+msgstr "在Squin出售的货物要在Squin领取。在城镇之间运货有利可图。"
+
+msgid "Self-defence"
+msgstr "自卫"
+
+msgid "If someone attacks you, you can strike back for two minutes, even inside a town."
+msgstr "如果有人攻击你，你可以在两分钟内还手，在城镇里也可以。"
+
+msgid "Prison ends"
+msgstr "牢狱有期"
+
+msgid "Nobody spends more than two hours in a cell, whatever the price on their head."
+msgstr "无论赏金多高，没有人会在牢房里待超过两小时。"
+
+msgid "the world"
+msgstr "世界"
+
+msgid "terrain"
+msgstr "地形"
+
+msgid "terrain colour map (first start only)"
+msgstr "地形颜色（仅首次启动）"
+
+msgid "terrain textures"
+msgstr "地形纹理"
+
+msgid "sky"
+msgstr "天空"
+
+msgid "weather"
+msgstr "天气"
+
+msgid "weather effects"
+msgstr "天气效果"
+
+msgid "water"
+msgstr "水面"
+
+msgid "buildings"
+msgstr "建筑"
+
+msgid "foliage"
+msgstr "植被"
+
+msgid "lighting"
+msgstr "光照"
+
+msgid "people"
+msgstr "人群"
+
+msgid "the interface"
+msgstr "界面"
+
+msgid "paths"
+msgstr "路径"
+
+msgid "characters"
+msgstr "角色"
+
+msgid "finishing"
+msgstr "收尾"
+
+msgid "shaders"
+msgstr "着色器"
+
+msgid "the view"
+msgstr "视野"
+
+msgid "the save"
+msgstr "存档"

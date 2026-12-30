@@ -251,6 +251,24 @@ sealed class HomeServer(PlayerInterface player, HomeFile file)
     #region Last place
 
     /// <summary>
+    /// What the loading screen says on the way in: the place <paramref name="at"/> the player's character is, or for a player who has still to make one
+    /// (<paramref name="newcomer"/>: the server already has the body, waiting for its look) the town chosen on the map.
+    /// </summary>
+    internal LoadingGoal Goal(Vector3? at, bool newcomer)
+    {
+        string? Place() => at is { } place ? PlaceName(place) : null;
+
+        return newcomer
+            ? new(Loc.Tr("Starting in"), () => StartTown?.Name ?? Place(), Home: true)
+            : new(Loc.Tr("Returning to"), Place, Home: true);
+    }
+
+    /// <summary>
+    /// The town <paramref name="at"/> is in, known to the player or not, else its region; "" for neither.
+    /// </summary>
+    internal string PlaceName(Vector3 at) => TownName(at, _ => true) ?? RegionName(at);
+
+    /// <summary>
     /// Keeps where the player's character is on the server now; false when there is none to keep.
     /// </summary>
     internal bool Remember()
@@ -261,7 +279,8 @@ sealed class HomeServer(PlayerInterface player, HomeFile file)
         if (Title.TitleSpots.LastPlace(player) is not { } at || alive.Count == 0) return false;
 
         var lead = alive.MinBy(c => Vector3.DistanceSquared(c.Position, at))!;
-        string? town = TownName(at);
+        var known = player.Session.CurrentSnapshot.Towns;
+        string? town = TownName(at, i => i < known.Count && (known[i] & TownKnowledge.Discovered) != 0);
         Keep(new(file.Server ?? "", player.MultiplayerDialog.PlayerId, lead.Name, alive.Count, at.X, at.Z, town ?? RegionName(at), town is null));
         return true;
     }
@@ -287,13 +306,13 @@ sealed class HomeServer(PlayerInterface player, HomeFile file)
     }
 
     /// <summary>
-    /// The town <paramref name="at"/> is in, by its name on the title's map when it is there; null outside of every town the player knows.
+    /// The town <paramref name="at"/> is in, by its name on the title's map when it is there; null outside of every town <paramref name="counts"/>
+    /// takes by its number.
     /// </summary>
-    string? TownName(Vector3 at)
+    string? TownName(Vector3 at, Func<int, bool> counts)
     {
-        var known = player.Session.CurrentSnapshot.Towns;
         var site = (player.WorldMap.MapTowns?.Invoke() ?? [])
-            .Where((t, i) => i < known.Count && (known[i] & TownKnowledge.Discovered) != 0 && IsTown(t.Town.Type))
+            .Where((t, i) => counts(i) && IsTown(t.Town.Type))
             .Where(t => Distance(t.Position, at) <= t.Town.Radius)
             .MinBy(t => Distance(t.Position, at));
         if (site is null) return null;

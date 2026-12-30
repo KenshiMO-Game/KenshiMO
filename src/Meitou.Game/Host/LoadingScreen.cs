@@ -5,6 +5,7 @@ using Meitou.Data;
 using Meitou.Data.Ogre;
 using Meitou.Data.Textures;
 using Meitou.Data.Ui;
+using Meitou.Game.Kenshimo;
 using Meitou.Game.Rendering.Overlays;
 using Meitou.Game.Rendering.Ui;
 using Meitou.Game.Settings;
@@ -21,7 +22,8 @@ namespace Meitou.Game.Host;
 /// own panel with "Loading" and its dots and a tip, hidden at once when done). Meitou: one of the pictures (<see cref="LoadingPictures"/>), a
 /// parchment tip card at the bottom right, and Meitou's panel at the bottom left: LOADING... and an approximate progress bar under it with the
 /// running step on the left and percentage on the right (engine choice); both slide out when done. The bar eases towards the end of the running step
-/// by the time the step usually takes, so it moves while a step runs; it never goes back.
+/// by the time the step usually takes, so it moves while a step runs; it never goes back. KenshiMO shows its own <see cref="LoadingSheet"/> in place of
+/// Meitou's picture and panels, which are left to the sky arrival.
 /// </summary>
 sealed class LoadingScreen : IDisposable
 {
@@ -67,6 +69,10 @@ sealed class LoadingScreen : IDisposable
     /// Bottom-right Clans <c>/motd</c> onboarding slide card shown instead of the tip while connecting to a Clans multiplayer server.
     /// </summary>
     readonly LoadingSlideCard _slides = new();
+    /// <summary>
+    /// KenshiMO's screen in Meitou mode; null when MyGUI resources did not load.
+    /// </summary>
+    LoadingSheet? _sheet;
     /// <summary>
     /// The original's MyGUI resources (<c>kenshi_init.xml</c>); null when they did not load.
     /// </summary>
@@ -173,6 +179,14 @@ sealed class LoadingScreen : IDisposable
     public bool Faithful { get; set; }
 
     /// <summary>
+    /// Where the load leads, for KenshiMO's screen; null says nothing of it.
+    /// </summary>
+    internal LoadingGoal? Goal
+    {
+        set => _sheet?.Goal = value;
+    }
+
+    /// <summary>
     /// A screen with its resources and what it picks from, the first showing's tip and picture picked.
     /// </summary>
     LoadingScreen(DebugOverlay overlay, UiPainter? painter, MyGuiResources? resources, MyGuiLayout? layout, string[] tips, string[] mergedTips,
@@ -241,6 +255,7 @@ sealed class LoadingScreen : IDisposable
             {
                 _meitouRenderer = meitouRenderer,
                 _meitouCanvas = meitouCanvas,
+                _sheet = new(overlay.Gpu, meitouRenderer, resolve),
                 _stamp = stamp,
                 _step = step,
                 Faithful = faithful,
@@ -347,6 +362,7 @@ sealed class LoadingScreen : IDisposable
         _drawn = false;
         _released = false;
         _slides.Clear();
+        _sheet?.Restart();
         if (_painter is not null && (!_painter.HasTexture(MeitouWindowTexture) || !_painter.HasTexture(MeitouTipTexture)))
             _meitouArtReady = false;
         Pick();
@@ -395,12 +411,18 @@ sealed class LoadingScreen : IDisposable
         }
         if (_painter is not null) _painter.Mode = UiMode.Meitou;
         float departure = t * t * (3 - 2 * t), opacity = 1 - departure;
+        float progress = _exitStart is null ? Progress : 1;
+        if (background && _sheet is not null && _overlay.Target is { } target)
+        {
+            _sheet.Draw(target, width, height, progress, _label, _tip, opacity);
+            return;
+        }
+
         if (background)
         {
             _overlay.Rect(0, 0, width, height, new Vector4(0.02f, 0.02f, 0.018f, opacity));
             _overlay.Flush(width, height);
         }
-        float progress = _exitStart is null ? Progress : 1;
         // Two Meitou rust plates along the bottom: the loading panel on the left (header, progress bar, running step) and the tip panel on the
         // right. Sizes at 1080 rows, scaled with the height.
         float s = height / 1080f, margin = 40 * s, panelHeight = 108 * s, top = height - margin - panelHeight;
@@ -708,6 +730,7 @@ sealed class LoadingScreen : IDisposable
     /// </summary>
     public void Dispose()
     {
+        _sheet?.Dispose();
         _meitouRenderer?.Dispose();
         _painter?.Dispose();
         _stamp?.Dispose();
@@ -784,7 +807,7 @@ sealed class LoadingScreen : IDisposable
     /// </summary>
     const double ExitSeconds = 0.7;
     /// <summary>
-    /// When the exit began (seconds of <see cref="_clock"/>); null while loading.
+    /// When the exit began (seconds of <see cref="_clock"/>), a moment ahead while KenshiMO's drawing is finished; null while loading.
     /// </summary>
     double? _exitStart;
     /// <summary>
@@ -811,7 +834,7 @@ sealed class LoadingScreen : IDisposable
     /// </summary>
     public void Finish()
     {
-        if (_drawn) _exitStart ??= _clock.Elapsed.TotalSeconds - (Faithful ? ExitSeconds : 0);
+        if (_drawn) _exitStart ??= _clock.Elapsed.TotalSeconds + (Faithful ? -ExitSeconds : _sheet?.FinishSeconds ?? 0);
     }
 
     /// <summary>
@@ -822,6 +845,7 @@ sealed class LoadingScreen : IDisposable
     {
         if (_released || _exitStart is null || ExitProgress < 1) return;
         _painter?.ReleaseTextures();
+        _sheet?.Release();
         _meitouArtReady = false;
         _released = true;
     }

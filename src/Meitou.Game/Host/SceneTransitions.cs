@@ -201,6 +201,7 @@ sealed class SceneTransitions(GameHost host)
         Volatile.Write(ref ReadView, null);
         foreach (var stage in stages) ActiveSceneLoad.Stages.Enqueue(stage);
         host.Loader.Screen?.Restart();
+        host.Loader.Screen?.Goal = null;   // the caller says where it leads
         host.Loader.Steps = LoadingHost.SceneSteps;
         host.Loader.SetLoadingStep(stages.Length > 0 ? stages[0].Step : "build");
     }
@@ -344,7 +345,10 @@ sealed class SceneTransitions(GameHost host)
                     !host.Characters.EditorDraws(id, edited.Character, out _) || editorChars.Lists(host.Characters.DrawKey(id))
                     || host.Session.CurrentSnapshot.Characters.FirstOrDefault(c => c.Id == id) is not { Appearance: not null });
             if (host.CharacterEditor.PendingCreation is not null || !editorCharactersReady || host.CharacterEditor.Bar.EditorBarPending)
+            {
+                ReportWarmProgress(seconds, populationReady, charactersReady, sceneReady: false);   // else the bar stands still all this wait
                 return;
+            }
             (Warming, SkyArrival, PresentationHour) = (false, null, null);
             if (host.ActiveCharacters is { } editorCharacters) editorCharacters.LoadingFocus = null;
             host.Loader.Screen?.Finish();

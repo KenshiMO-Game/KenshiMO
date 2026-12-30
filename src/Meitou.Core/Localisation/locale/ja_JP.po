@@ -17225,3 +17225,108 @@ msgstr "{1} ライセンスの自由ソフトウェア"
 
 msgid "Not affiliated with Lo-Fi Games, the makers of Kenshi"
 msgstr "Kenshi の開発元 Lo-Fi Games とは関係ありません"
+
+msgid "Returning to"
+msgstr "戻る場所"
+
+msgid "Starting in"
+msgstr "開始する場所"
+
+msgid "Your game goes on in"
+msgstr "ゲームの続き"
+
+msgid "Tip"
+msgstr "ヒント"
+
+msgid "Ready"
+msgstr "準備完了"
+
+msgid "{1}%, preparing: {2}"
+msgstr "{1}%、準備中：{2}"
+
+msgid "Safe zones"
+msgstr "安全地帯"
+
+msgid "Inside a town's circle no player can attack or rob you. Outside of it, they can."
+msgstr "町の円の中では、他のプレイヤーに襲われることも盗まれることもありません。円の外ではあり得ます。"
+
+msgid "Two trades"
+msgstr "二つの職"
+
+msgid "Type /oficios and choose two. You will learn the others much more slowly."
+msgstr "/oficios と入力して二つ選びましょう。それ以外は覚えるのがずっと遅くなります。"
+
+msgid "Every town, its market"
+msgstr "町ごとの市場"
+
+msgid "What is sold in Squin is picked up in Squin. Carrying goods from one town to another pays."
+msgstr "Squinで売られた品はSquinで受け取ります。町から町へ品物を運べば儲かります。"
+
+msgid "Self-defence"
+msgstr "正当防衛"
+
+msgid "If someone attacks you, you can strike back for two minutes, even inside a town."
+msgstr "誰かに襲われたら、町の中でも二分間は反撃できます。"
+
+msgid "Prison ends"
+msgstr "牢にも終わりがある"
+
+msgid "Nobody spends more than two hours in a cell, whatever the price on their head."
+msgstr "懸賞金がいくらでも、牢で過ごすのは長くて二時間です。"
+
+msgid "the world"
+msgstr "世界"
+
+msgid "terrain"
+msgstr "地形"
+
+msgid "terrain colour map (first start only)"
+msgstr "地形の色（初回のみ）"
+
+msgid "terrain textures"
+msgstr "地形のテクスチャ"
+
+msgid "sky"
+msgstr "空"
+
+msgid "weather"
+msgstr "天候"
+
+msgid "weather effects"
+msgstr "天候の効果"
+
+msgid "water"
+msgstr "水面"
+
+msgid "buildings"
+msgstr "建物"
+
+msgid "foliage"
+msgstr "植生"
+
+msgid "lighting"
+msgstr "ライティング"
+
+msgid "people"
+msgstr "人々"
+
+msgid "the interface"
+msgstr "インターフェース"
+
+msgid "paths"
+msgstr "経路"
+
+msgid "characters"
+msgstr "キャラクター"
+
+msgid "finishing"
+msgstr "仕上げ"
+
+msgid "shaders"
+msgstr "シェーダー"
+
+msgid "the view"
+msgstr "視界"
+
+msgid "the save"
+msgstr "セーブデータ"

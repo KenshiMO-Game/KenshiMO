@@ -2416,8 +2416,8 @@ sealed class SettingsMenu(PlayerInterface player, SettingsPanel values, InputBin
         Config.SplashScreens = false;
         Config.ModLoadingScreens = true;
         Config.HiddenLoadingScreenMods.Clear();
-        Config.MainMenuTransitions = true;
-        Config.InGameTransitions = true;
+        Config.MainMenuTransitions = false;
+        Config.InGameTransitions = false;
         Config.MainMenuTransitionSpeed = 1.5f;
         Config.InGameTransitionSpeed = 1.5f;
         Config.CharacterFlights = false;

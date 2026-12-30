@@ -479,6 +479,7 @@ sealed class ServerSessions(GameHost host) : IServerJoin
                 return null;
             }));
         host.Loader.Screen?.SetMultiplayerSlides(connection.Latest?.Current);
+        host.Loader.Screen?.Goal = host.Player.Home?.Goal(focus, newcomer: connection.Latest is { Current.Viewer.Starter.IsNone: false });
         host.Transitions.SkyArrival?.ClimbAtOnce();   // from the Meitou title the flight waits to be told, as a new game's does
     }
 

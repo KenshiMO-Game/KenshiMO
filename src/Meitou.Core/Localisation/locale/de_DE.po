@@ -17234,3 +17234,108 @@ msgstr "Freie Software unter der Lizenz {1}"
 
 msgid "Not affiliated with Lo-Fi Games, the makers of Kenshi"
 msgstr "Nicht verbunden mit Lo-Fi Games, den Entwicklern von Kenshi"
+
+msgid "Returning to"
+msgstr "Zurück nach"
+
+msgid "Starting in"
+msgstr "Du beginnst in"
+
+msgid "Your game goes on in"
+msgstr "Dein Spiel geht weiter in"
+
+msgid "Tip"
+msgstr "Tipp"
+
+msgid "Ready"
+msgstr "Bereit"
+
+msgid "{1}%, preparing: {2}"
+msgstr "{1} %, wird vorbereitet: {2}"
+
+msgid "Safe zones"
+msgstr "Schutzzonen"
+
+msgid "Inside a town's circle no player can attack or rob you. Outside of it, they can."
+msgstr "Im Kreis einer Stadt kann dich kein Spieler angreifen oder bestehlen. Außerhalb schon."
+
+msgid "Two trades"
+msgstr "Zwei Berufe"
+
+msgid "Type /oficios and choose two. You will learn the others much more slowly."
+msgstr "Gib /oficios ein und wähle zwei. Die anderen lernst du viel langsamer."
+
+msgid "Every town, its market"
+msgstr "Jede Stadt hat ihren Markt"
+
+msgid "What is sold in Squin is picked up in Squin. Carrying goods from one town to another pays."
+msgstr "Was in Squin verkauft wird, holt man in Squin ab. Waren von einer Stadt zur anderen zu bringen lohnt sich."
+
+msgid "Self-defence"
+msgstr "Notwehr"
+
+msgid "If someone attacks you, you can strike back for two minutes, even inside a town."
+msgstr "Wenn dich jemand angreift, darfst du zwei Minuten lang zurückschlagen, sogar in einer Stadt."
+
+msgid "Prison ends"
+msgstr "Haft hat ein Ende"
+
+msgid "Nobody spends more than two hours in a cell, whatever the price on their head."
+msgstr "Niemand sitzt länger als zwei Stunden in einer Zelle, ganz gleich, welches Kopfgeld auf ihn steht."
+
+msgid "the world"
+msgstr "die Welt"
+
+msgid "terrain"
+msgstr "das Gelände"
+
+msgid "terrain colour map (first start only)"
+msgstr "die Farben des Geländes (nur beim ersten Start)"
+
+msgid "terrain textures"
+msgstr "die Texturen des Geländes"
+
+msgid "sky"
+msgstr "der Himmel"
+
+msgid "weather"
+msgstr "das Wetter"
+
+msgid "weather effects"
+msgstr "die Wettereffekte"
+
+msgid "water"
+msgstr "das Wasser"
+
+msgid "buildings"
+msgstr "die Gebäude"
+
+msgid "foliage"
+msgstr "die Vegetation"
+
+msgid "lighting"
+msgstr "die Beleuchtung"
+
+msgid "people"
+msgstr "die Leute"
+
+msgid "the interface"
+msgstr "die Oberfläche"
+
+msgid "paths"
+msgstr "die Wege"
+
+msgid "characters"
+msgstr "die Charaktere"
+
+msgid "finishing"
+msgstr "der letzte Schliff"
+
+msgid "shaders"
+msgstr "die Shader"
+
+msgid "the view"
+msgstr "die Aussicht"
+
+msgid "the save"
+msgstr "der Spielstand"

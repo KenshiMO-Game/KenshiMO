@@ -17229,3 +17229,108 @@ msgstr "Вільна програма за ліцензією {1}"
 
 msgid "Not affiliated with Lo-Fi Games, the makers of Kenshi"
 msgstr "Не пов’язано з Lo-Fi Games, творцями Kenshi"
+
+msgid "Returning to"
+msgstr "Ви повертаєтеся:"
+
+msgid "Starting in"
+msgstr "Ви починаєте:"
+
+msgid "Your game goes on in"
+msgstr "Ваша гра триває:"
+
+msgid "Tip"
+msgstr "Порада"
+
+msgid "Ready"
+msgstr "Готово"
+
+msgid "{1}%, preparing: {2}"
+msgstr "{1} %, підготовка: {2}"
+
+msgid "Safe zones"
+msgstr "Безпечні зони"
+
+msgid "Inside a town's circle no player can attack or rob you. Outside of it, they can."
+msgstr "У колі міста гравці не можуть напасти на вас чи обікрасти. Поза ним можуть."
+
+msgid "Two trades"
+msgstr "Два ремесла"
+
+msgid "Type /oficios and choose two. You will learn the others much more slowly."
+msgstr "Введіть /oficios і виберіть два. Решту ви опановуватимете значно повільніше."
+
+msgid "Every town, its market"
+msgstr "У кожного міста свій ринок"
+
+msgid "What is sold in Squin is picked up in Squin. Carrying goods from one town to another pays."
+msgstr "Продане у Squin забирають у Squin. Возити товари з міста до міста вигідно."
+
+msgid "Self-defence"
+msgstr "Самооборона"
+
+msgid "If someone attacks you, you can strike back for two minutes, even inside a town."
+msgstr "Якщо на вас напали, ви можете давати відсіч дві хвилини, навіть у місті."
+
+msgid "Prison ends"
+msgstr "В'язниця не назавжди"
+
+msgid "Nobody spends more than two hours in a cell, whatever the price on their head."
+msgstr "Ніхто не сидить у камері довше двох годин, хоч яка нагорода за голову."
+
+msgid "the world"
+msgstr "світ"
+
+msgid "terrain"
+msgstr "місцевість"
+
+msgid "terrain colour map (first start only)"
+msgstr "кольори місцевості (лише за першого запуску)"
+
+msgid "terrain textures"
+msgstr "текстури місцевості"
+
+msgid "sky"
+msgstr "небо"
+
+msgid "weather"
+msgstr "погода"
+
+msgid "weather effects"
+msgstr "погодні ефекти"
+
+msgid "water"
+msgstr "вода"
+
+msgid "buildings"
+msgstr "будівлі"
+
+msgid "foliage"
+msgstr "рослинність"
+
+msgid "lighting"
+msgstr "освітлення"
+
+msgid "people"
+msgstr "люди"
+
+msgid "the interface"
+msgstr "інтерфейс"
+
+msgid "paths"
+msgstr "шляхи"
+
+msgid "characters"
+msgstr "персонажі"
+
+msgid "finishing"
+msgstr "останні штрихи"
+
+msgid "shaders"
+msgstr "шейдери"
+
+msgid "the view"
+msgstr "краєвид"
+
+msgid "the save"
+msgstr "збереження"

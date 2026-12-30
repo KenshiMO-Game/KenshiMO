@@ -18,5 +18,15 @@
     [[-62461, 16347], [-57700, 15500], [-54190, 13000], [-52070, 8610], [-50979, 2932]],
     [[-50979, 2932], [-53950, -1770], [-55630, -7090], [-56047, -13188]],
     [[-56047, -13188], [-50960, -23610], [-44290, -30820], [-38800, -36820], [-37262, -43587]]
+  ],
+
+  // The loading screen's tips, for the way into the server: English texts of the client's catalogues. The rules are those of the server's files:
+  // change them here when they change there (mundo.json, oficios.json, mercado.json, ley.json).
+  "tips": [
+    { "title": "Safe zones", "text": "Inside a town's circle no player can attack or rob you. Outside of it, they can." },
+    { "title": "Two trades", "text": "Type /oficios and choose two. You will learn the others much more slowly." },
+    { "title": "Every town, its market", "text": "What is sold in Squin is picked up in Squin. Carrying goods from one town to another pays." },
+    { "title": "Self-defence", "text": "If someone attacks you, you can strike back for two minutes, even inside a town." },
+    { "title": "Prison ends", "text": "Nobody spends more than two hours in a cell, whatever the price on their head." }
   ]
 }

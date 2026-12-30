@@ -1457,6 +1457,7 @@ sealed class MetalGameLoop(GameHost host, Data.Gameplay.NewGameStart? start)
                 host.Config.ShowsLoadingPicture, Meitou.Data.LoadOrder.FromInstall(host.Install).Entries, host.Assets.Configured,
                 () => host.Config.ModLoadingScreens);
             host.Loader.Screen.SetMultiplayerSlides(host.Replica?.Latest?.Current);
+            if (host.Replica is not null) host.Loader.Screen.Goal = null;   // a --connect start has no title to open
         }
         catch (Exception e)
         {

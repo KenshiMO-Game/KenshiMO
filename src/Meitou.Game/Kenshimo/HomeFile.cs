@@ -18,7 +18,14 @@ namespace Meitou.Game.Kenshimo;
 sealed record HomeTown(string Name, string Note, float X, float Z, float SafeMeters, bool Start = false, bool NoteLeft = false, bool NoteUp = false);
 
 /// <summary>
-/// What <c>kenshimo.json</c> says: the one server this client plays on and the towns and roads of the title's map. The file beside the executable is the
+/// A tip of the loading screen.
+/// </summary>
+/// <param name="Title">What it is about: an English text of the catalogues.</param>
+/// <param name="Text">The tip: an English text of the catalogues.</param>
+sealed record HomeTip(string Title, string Text);
+
+/// <summary>
+/// What <c>kenshimo.json</c> says: the one server this client plays on, the towns and roads of the title's map and the loading screen's tips. The file beside the executable is the
 /// shipped one; one in the data folder replaces the keys it has.
 /// </summary>
 sealed class HomeFile
@@ -34,6 +41,19 @@ sealed class HomeFile
     internal static readonly string[] Notes =
     [
         Loc.Mark("Holy capital"), Loc.Mark("Holy Nation"), Loc.Mark("No man's land"), Loc.Mark("Shek Kingdom"), Loc.Mark("Shek capital"),
+    ];
+
+    /// <summary>
+    /// The shipped tips, for the build as <see cref="Notes"/>.
+    /// </summary>
+    internal static readonly string[] TipTexts =
+    [
+        Loc.Mark("Safe zones"), Loc.Mark("Inside a town's circle no player can attack or rob you. Outside of it, they can."),
+        Loc.Mark("Two trades"), Loc.Mark("Type /oficios and choose two. You will learn the others much more slowly."),
+        Loc.Mark("Every town, its market"),
+        Loc.Mark("What is sold in Squin is picked up in Squin. Carrying goods from one town to another pays."),
+        Loc.Mark("Self-defence"), Loc.Mark("If someone attacks you, you can strike back for two minutes, even inside a town."),
+        Loc.Mark("Prison ends"), Loc.Mark("Nobody spends more than two hours in a cell, whatever the price on their head."),
     ];
 
     /// <summary>
@@ -62,6 +82,11 @@ sealed class HomeFile
     public float[][][]? Roads { get; init; }
 
     /// <summary>
+    /// The loading screen's tips.
+    /// </summary>
+    public HomeTip[]? Tips { get; init; }
+
+    /// <summary>
     /// The data folder's file over the shipped one. A file that does not read is named in the log and left out.
     /// </summary>
     internal static HomeFile Load()
@@ -73,6 +98,7 @@ sealed class HomeFile
             Server = own?.Server ?? shipped?.Server ?? "127.0.0.1",
             Towns = own?.Towns ?? shipped?.Towns ?? [],
             Roads = own?.Roads ?? shipped?.Roads ?? [],
+            Tips = own?.Tips ?? shipped?.Tips ?? [],
         };
     }
 

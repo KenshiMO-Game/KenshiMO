@@ -701,9 +701,11 @@ sealed class UserConfig
         if (!on) HiddenLoadingScreenMods.Add(mod);
     }
     /// <summary>
-    /// The sky arrival's flight over a load from the title (Meitou main menu only; <see cref="Title.SkyArrival"/>), on by default.
+    /// The sky arrival's flight over a load from the title (Meitou main menu only; <see cref="Title.SkyArrival"/>), off by default: KenshiMO's loading
+    /// screen (<see cref="Kenshimo.LoadingSheet"/>) shows in its place. The file has it by another name than Meitou's, whose default was on.
     /// </summary>
-    public bool MainMenuTransitions { get; set; } = true;
+    [JsonPropertyName("mainMenuSkyFlight")]
+    public bool MainMenuTransitions { get; set; }
     /// <summary>
     /// The game's camera leash (Advanced settings, in neither side of the gameplay switch), on by default: the strategy and free cameras stay
     /// within <see cref="Data.World.KenshiCamera.LeashRadius"/> of the nearest of the player's characters.
@@ -719,9 +721,10 @@ sealed class UserConfig
     /// </summary>
     public bool MainMenuSceneFromSave { get; set; } = true;
     /// <summary>
-    /// The sky arrival's flight over a load during play (Meitou UI only), on by default.
+    /// The sky arrival's flight over a load during play (Meitou UI only), off by default as <see cref="MainMenuTransitions"/>.
     /// </summary>
-    public bool InGameTransitions { get; set; } = true;
+    [JsonPropertyName("inGameSkyFlight")]
+    public bool InGameTransitions { get; set; }
     /// <summary>
     /// The speed of the sky arrival from the title (1.5 by default; <see cref="Title.SkyArrival"/> clamps it to 0.25 … 4).
     /// </summary>

@@ -17241,3 +17241,108 @@ msgstr "Свободная программа под лицензией {1}"
 
 msgid "Not affiliated with Lo-Fi Games, the makers of Kenshi"
 msgstr "Не связано с Lo-Fi Games, создателями Kenshi"
+
+msgid "Returning to"
+msgstr "Вы возвращаетесь:"
+
+msgid "Starting in"
+msgstr "Вы начинаете:"
+
+msgid "Your game goes on in"
+msgstr "Ваша игра продолжается:"
+
+msgid "Tip"
+msgstr "Совет"
+
+msgid "Ready"
+msgstr "Готово"
+
+msgid "{1}%, preparing: {2}"
+msgstr "{1} %, подготовка: {2}"
+
+msgid "Safe zones"
+msgstr "Безопасные зоны"
+
+msgid "Inside a town's circle no player can attack or rob you. Outside of it, they can."
+msgstr "Внутри круга города игроки не могут напасть на вас или обокрасть. За его пределами могут."
+
+msgid "Two trades"
+msgstr "Два ремесла"
+
+msgid "Type /oficios and choose two. You will learn the others much more slowly."
+msgstr "Введите /oficios и выберите два. Остальные вы будете осваивать гораздо медленнее."
+
+msgid "Every town, its market"
+msgstr "У каждого города свой рынок"
+
+msgid "What is sold in Squin is picked up in Squin. Carrying goods from one town to another pays."
+msgstr "Проданное в Squin забирают в Squin. Возить товары из города в город выгодно."
+
+msgid "Self-defence"
+msgstr "Самооборона"
+
+msgid "If someone attacks you, you can strike back for two minutes, even inside a town."
+msgstr "Если на вас напали, вы можете давать сдачи две минуты, даже в городе."
+
+msgid "Prison ends"
+msgstr "Тюрьма не навсегда"
+
+msgid "Nobody spends more than two hours in a cell, whatever the price on their head."
+msgstr "Никто не сидит в камере дольше двух часов, какой бы ни была награда за голову."
+
+msgid "the world"
+msgstr "мир"
+
+msgid "terrain"
+msgstr "местность"
+
+msgid "terrain colour map (first start only)"
+msgstr "цвета местности (только при первом запуске)"
+
+msgid "terrain textures"
+msgstr "текстуры местности"
+
+msgid "sky"
+msgstr "небо"
+
+msgid "weather"
+msgstr "погода"
+
+msgid "weather effects"
+msgstr "погодные эффекты"
+
+msgid "water"
+msgstr "вода"
+
+msgid "buildings"
+msgstr "постройки"
+
+msgid "foliage"
+msgstr "растительность"
+
+msgid "lighting"
+msgstr "освещение"
+
+msgid "people"
+msgstr "люди"
+
+msgid "the interface"
+msgstr "интерфейс"
+
+msgid "paths"
+msgstr "пути"
+
+msgid "characters"
+msgstr "персонажи"
+
+msgid "finishing"
+msgstr "последние штрихи"
+
+msgid "shaders"
+msgstr "шейдеры"
+
+msgid "the view"
+msgstr "вид"
+
+msgid "the save"
+msgstr "сохранение"
