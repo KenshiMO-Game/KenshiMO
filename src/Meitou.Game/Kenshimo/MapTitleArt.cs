@@ -142,7 +142,7 @@ static class MapTitleArt
     /// <summary>
     /// Smooth noise, 0..1, a new value every whole step.
     /// </summary>
-    static float Noise(float x, float y)
+    internal static float Noise(float x, float y)
     {
         int column = (int)MathF.Floor(x), row = (int)MathF.Floor(y);
         float u = Ease(x - column), v = Ease(y - row);
