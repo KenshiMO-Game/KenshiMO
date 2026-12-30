@@ -2499,6 +2499,7 @@ sealed class SettingsMenu(PlayerInterface player, SettingsPanel values, InputBin
         Player.PortraitBar.HighlightIdlePortraits = Config.HighlightIdlePortraits = false;
         Player.FeedbackButtonInPlay = Config.FeedbackButton = true;
         Player.AdminHelpButtonInPlay = Config.AdminHelpButton = true;
+        Player.ConnectionMeter.Shown = Config.ConnectionMeter = true;
         if (Config.HudLayout?.Docks.TryGetValue(Ui.Hud.HudLayoutConfig.FeedbackButtonId, out var fbDock) == true)
             fbDock.Visible = true;
         if (Player.HudComposer?.Layout.Docks.TryGetValue(Ui.Hud.HudLayoutConfig.FeedbackButtonId, out var liveFbDock) == true)

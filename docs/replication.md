@@ -1445,7 +1445,8 @@ Code: `src/Meitou.Game/Host/Replica/` (`SeatEcho`, `ReplicaTimeline`, `ReplicaSe
 
 - **Ping** (`ClientMessage.Ping` 9: a token and the round trip measured so far, milliseconds plus one, 0 before the first; `ServerMessage.Pong` 5: the token and the world's tick when the hub read it, after the commands sent before it). `ReplicaConnection`
   sends one every 0.5 s and the session one after each echoed command; `ReplicaPings` keeps the smoothed round trip (weight 1/8, spread 1/4) and each ping's answered tick. The round trip is what a command pays,
-  the hub's loop (one frame of a 30 fps server) included.
+  the hub's loop (one frame of a 30 fps server) included. `Kenshimo/ConnectionMeter` shows it at the top right (up to 80 ms four bars, 150 three, 250 two, above one), and that the server
+  is silent once no answer has come for 3 s (`ReplicaPings.Quiet`).
 - **Local echo of the selection** (`SeatEcho`): `ReplicaSession.Enqueue` keeps each sent `SelectCommand` / `InspectCommand`, and the frame the interface and the effects read (`CurrentSnapshot`) is the server's with the
   pending commands played over its selection by the rules `PlayerSystem.Select` applies (alone, additive, toggle, the dead and other factions' characters left out; selecting clears the inspected character): copies of
   the characters whose `Selected`, `FirstSelected` or `Inspected` differ, the others shared, the snapshot itself when nothing differs. All 60-odd readers of `c.Selected` (the squad bar, the dock, the map, the

@@ -618,6 +618,10 @@ sealed class UserConfig
     /// </summary>
     public bool AdminHelpButton { get; set; } = true;
     /// <summary>
+    /// Show the link to the server during play (Interface settings, <see cref="Kenshimo.ConnectionMeter"/>).
+    /// </summary>
+    public bool ConnectionMeter { get; set; } = true;
+    /// <summary>
     /// Check the player's submitted GitHub feedback issues for new comments or state changes on the main menu (Interface settings, default on;
     /// <see cref="FeedbackActivity"/>).
     /// </summary>

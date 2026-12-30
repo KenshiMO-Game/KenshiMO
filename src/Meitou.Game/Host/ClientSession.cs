@@ -128,6 +128,11 @@ public abstract class ClientSession : ISessionView, IDisposable
     public virtual double? RoundTripSeconds => null;
 
     /// <summary>
+    /// How long the server has not answered, in seconds; 0 for a session that has none.
+    /// </summary>
+    internal virtual double ServerQuietSeconds => 0;
+
+    /// <summary>
     /// Whether the session runs a world of its own (a <see cref="WorldSession"/>): the saves, loads, scenes and editors need one.
     /// </summary>
     public virtual bool HasWorld => false;

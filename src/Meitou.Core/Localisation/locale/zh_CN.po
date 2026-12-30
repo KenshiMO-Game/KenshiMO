@@ -1945,6 +1945,15 @@ msgstr "1名玩家 - {1}"
 msgid "{1} players - {2}"
 msgstr "{1}名玩家 - {2}"
 
+msgid "Connection meter"
+msgstr "连接指示器"
+
+msgid "Show at the top right in multiplayer how the connection to the server is: its delay, and whether it answers."
+msgstr "在多人游戏中于右上角显示与服务器的连接状态：延迟以及服务器是否响应。"
+
+msgid "No answer"
+msgstr "无响应"
+
 msgid "Admin help button"
 msgstr "联系管理员按钮"
 

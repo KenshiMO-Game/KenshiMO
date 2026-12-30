@@ -511,6 +511,7 @@ sealed class GameBoot(GameHost host, NewGameStart? start) : IDisposable
         player.FixReplaceTargetWindow = config.FixReplaceTargetWindow;
         player.FeedbackButtonInPlay = config.FeedbackButton;
         player.AdminHelpButtonInPlay = config.AdminHelpButton;
+        player.ConnectionMeter.Shown = config.ConnectionMeter;
         player.FeedbackCheckActivity = config.FeedbackCheckActivity;
         if (guardActive is not null) player.MemoryWarning.GuardActive = guardActive;
         player.MemoryWarning.Enabled = config.MemoryWarning;

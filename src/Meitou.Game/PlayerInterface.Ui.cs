@@ -1688,6 +1688,7 @@ sealed partial class PlayerInterface
         ContextMenuWindow.AddContextMenu(controls);
         if (!NativeMeitouHud) ChatPanel.AddPopup(controls);
         FeedbackPanel.AddShortcuts(controls);
+        ConnectionMeter.Add(controls);
         MemoryWarning.AddMemoryWarning(controls);
     }
 

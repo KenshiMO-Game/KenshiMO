@@ -104,6 +104,9 @@ public sealed class ReplicaSession : ClientSession
     /// <inheritdoc/>
     public override double? RoundTripSeconds => _connection.Pings.Samples > 0 ? _connection.Pings.Rtt : null;
 
+    /// <inheritdoc/>
+    internal override double ServerQuietSeconds => _connection.Pings.Quiet;
+
     /// <summary>
     /// What the link counts (frames applied and failed, bytes), for the log.
     /// </summary>

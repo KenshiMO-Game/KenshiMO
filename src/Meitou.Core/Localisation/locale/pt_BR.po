@@ -3556,6 +3556,15 @@ msgstr "1 jogador - {1}"
 msgid "{1} players - {2}"
 msgstr "{1} jogadores - {2}"
 
+msgid "Connection meter"
+msgstr "Medidor de conexão"
+
+msgid "Show at the top right in multiplayer how the connection to the server is: its delay, and whether it answers."
+msgstr "Mostra no canto superior direito, no modo multijogador, como está a conexão com o servidor: o atraso e se ele responde."
+
+msgid "No answer"
+msgstr "Sem resposta"
+
 msgid "Admin help button"
 msgstr "Botão de ajuda da equipe"
 

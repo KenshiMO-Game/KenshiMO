@@ -112,6 +112,11 @@ public sealed class ReplicaPings
     int _samples;
 
     /// <summary>
+    /// The <see cref="Stopwatch.GetTimestamp"/> of the newest answer.
+    /// </summary>
+    long _answeredAt;
+
+    /// <summary>
     /// The smoothed round trip in seconds (0 before the first answer).
     /// </summary>
     public double Rtt
@@ -156,11 +161,23 @@ public sealed class ReplicaPings
     }
 
     /// <summary>
+    /// How long ago the server last answered, in seconds (0 before the first answer).
+    /// </summary>
+    public double Quiet
+    {
+        get
+        {
+            lock (_gate) return _samples == 0 ? 0 : Stopwatch.GetElapsedTime(_answeredAt).TotalSeconds;
+        }
+    }
+
+    /// <summary>
     /// Folds a sample of <paramref name="seconds"/> into the figures (the first is taken whole).
     /// </summary>
     void Take(double seconds)
     {
         _last = seconds;
+        _answeredAt = Stopwatch.GetTimestamp();
         if (_samples++ == 0) (_rtt, _spread) = (seconds, seconds / 2);
         else (_rtt, _spread) = (_rtt + (seconds - _rtt) * SampleWeight, _spread + (Math.Abs(seconds - _rtt) - _spread) * SpreadWeight);
     }

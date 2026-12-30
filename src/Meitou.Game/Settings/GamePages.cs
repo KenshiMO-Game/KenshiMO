@@ -702,6 +702,9 @@ sealed class GamePages(SettingsMenu menu)
         result.Add(new("Admin help button", "Show the Admin help button in multiplayer.",
             Toggle: new("Admin help button", () => menu.Config.AdminHelpButton,
                 v => menu.Player.AdminHelpButtonInPlay = menu.Config.AdminHelpButton = v, OnOff: true)));
+        result.Add(new("Connection meter", "Show at the top right in multiplayer how the connection to the server is: its delay, and whether it answers.",
+            Toggle: new("Connection meter", () => menu.Config.ConnectionMeter,
+                v => menu.Player.ConnectionMeter.Shown = menu.Config.ConnectionMeter = v, OnOff: true)));
         result.Add(new("Check my feedback for activity",
             "On the main menu, check your submitted GitHub feedback issues for new comments or status changes.",
             Toggle: new("Check my feedback for activity", () => menu.Config.FeedbackCheckActivity,

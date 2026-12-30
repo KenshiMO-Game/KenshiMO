@@ -1218,6 +1218,15 @@ msgstr "1 joueur - {1}"
 msgid "{1} players - {2}"
 msgstr "{1} joueurs - {2}"
 
+msgid "Connection meter"
+msgstr "Indicateur de connexion"
+
+msgid "Show at the top right in multiplayer how the connection to the server is: its delay, and whether it answers."
+msgstr "Afficher en haut à droite, en multijoueur, l’état de la connexion au serveur : son délai et s’il répond."
+
+msgid "No answer"
+msgstr "Pas de réponse"
+
 msgid "Admin help button"
 msgstr "Bouton \"Aide admin\""
 

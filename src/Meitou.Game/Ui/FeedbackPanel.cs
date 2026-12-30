@@ -418,6 +418,25 @@ sealed class FeedbackPanel(PlayerInterface player)
     }
 
     /// <summary>
+    /// The place beside the shortcuts shown, as high as they are and <paramref name="width"/> wide; theirs while there are none.
+    /// </summary>
+    internal UiRect PlaceBeside(List<UiControl> controls, float width)
+    {
+        var anchor = ShortcutBounds(controls);
+        float left = anchor.X + anchor.Width, right = left, gap = 0;
+        foreach (var shortcut in (ReadOnlySpan<UiRect>)[_feedbackButtonBounds, _adminHelpBounds])
+        {
+            if (shortcut.Width <= 0) continue;
+
+            (left, gap) = (MathF.Min(left, shortcut.X), anchor.Height * 0.2f);
+            right = MathF.Max(right, shortcut.X + shortcut.Width);
+        }
+
+        float x = left - gap - width;
+        return anchor with { X = x >= 0 ? x : right + gap, Width = width };
+    }
+
+    /// <summary>
     /// Prefer the left neighbour unless a custom dock placement leaves more room on the right.
     /// </summary>
     UiRect BesideFeedback(UiRect anchor)

@@ -1218,6 +1218,15 @@ msgstr "플레이어 1명 - {1}"
 msgid "{1} players - {2}"
 msgstr "플레이어 {1}명 - {2}"
 
+msgid "Connection meter"
+msgstr "연결 상태 표시"
+
+msgid "Show at the top right in multiplayer how the connection to the server is: its delay, and whether it answers."
+msgstr "멀티플레이에서 서버와의 연결 상태(지연 시간과 응답 여부)를 오른쪽 위에 표시합니다."
+
+msgid "No answer"
+msgstr "응답 없음"
+
 msgid "Admin help button"
 msgstr "관리자에게 문의 버튼"
 

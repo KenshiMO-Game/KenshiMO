@@ -807,6 +807,10 @@ sealed partial class PlayerInterface(ClientSession session, Func<float, float, f
     /// </summary>
     internal bool AdminHelpButtonInPlay { get; set; } = true;
     /// <summary>
+    /// The link to the server at the top right during play.
+    /// </summary>
+    internal Kenshimo.ConnectionMeter ConnectionMeter => field ??= new(this);
+    /// <summary>
     /// Whether the main menu checks tracked feedback issues on GitHub for new activity (<see cref="UserConfig.FeedbackCheckActivity"/>).
     /// </summary>
     public bool FeedbackCheckActivity { get; set; } = true;

@@ -1208,6 +1208,15 @@ msgstr "1 гравець - {1}"
 msgid "{1} players - {2}"
 msgstr "Гравців: {1} - {2}"
 
+msgid "Connection meter"
+msgstr "Індикатор з’єднання"
+
+msgid "Show at the top right in multiplayer how the connection to the server is: its delay, and whether it answers."
+msgstr "Показувати праворуч угорі в мережевій грі стан з’єднання із сервером: затримку та чи він відповідає."
+
+msgid "No answer"
+msgstr "Немає відповіді"
+
 msgid "Admin help button"
 msgstr "Кнопка \"Допомога адміна\""
 
