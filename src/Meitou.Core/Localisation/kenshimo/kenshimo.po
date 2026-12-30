@@ -473,3 +473,9 @@ msgstr "You are not on the website yet. Try again in a minute."
 
 msgid "Entra en {1}/steam y escribe {2}. Vale durante {3} minutos. No se lo digas a nadie."
 msgstr "Go to {1}/steam and type {2}. It works for {3} minutes. Do not tell anyone."
+
+msgid "El tiempo pasa igual para todos: aquí no se puede cambiar la velocidad."
+msgstr "Time runs the same for everyone: the speed cannot be changed here."
+
+msgid "A {1} acaban de soltarlo: nadie puede llevárselo todavía."
+msgstr "{1} has just been released: nobody can take them away yet."
