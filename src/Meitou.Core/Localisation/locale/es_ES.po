@@ -17282,6 +17282,9 @@ msgstr "Listo"
 msgid "{1}%, preparing: {2}"
 msgstr "{1} %, preparando: {2}"
 
+msgid "Ready. Click to go in"
+msgstr "Listo. Haz clic para entrar"
+
 msgid "Safe zones"
 msgstr "Zonas seguras"
 

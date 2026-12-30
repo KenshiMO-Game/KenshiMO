@@ -142,11 +142,6 @@ sealed class MapTitle(PlayerInterface player)
     #region Places
 
     /// <summary>
-    /// Map pixels one unit of the 1600x900 frame covers.
-    /// </summary>
-    const float Zoom = MapTitleArt.FrameWidth / 1600;
-
-    /// <summary>
     /// The map pixel at the frame's corner.
     /// </summary>
     static readonly Vector2 MapCorner = new(MapTitleArt.FrameLeft, MapTitleArt.FrameTop);
@@ -176,14 +171,14 @@ sealed class MapTitle(PlayerInterface player)
     /// </summary>
     UiRect Shown()
     {
-        float pixels = Zoom / Scale;
+        float pixels = MapTitleArt.Zoom / Scale;
         return new(MapCorner.X, MapCorner.Y - Top * pixels, player.Width * pixels, player.Height * pixels);
     }
 
     /// <summary>
     /// Where on the screen a world position is.
     /// </summary>
-    Vector2 OnScreen(float x, float z) => (MapTitleArt.OnMap(x, z) - MapCorner) * (Scale / Zoom) + new Vector2(0, Top);
+    Vector2 OnScreen(float x, float z) => (MapTitleArt.OnMap(x, z) - MapCorner) * (Scale / MapTitleArt.Zoom) + new Vector2(0, Top);
 
     /// <summary>
     /// Where the plate leads: the player's last place, else the chosen town; null when it is not on the part of the map that shows clear of the column.
@@ -510,7 +505,7 @@ sealed class MapTitle(PlayerInterface player)
             art.Add(Picture("HomeWordmark", new(64 * s, 64 * s, 430 * s, 96 * s), WordmarkPicture, Vector4.One));
         art.Add(Text("HomeState", new(68 * s, 184 * s, 480 * s, 26 * s), State(), 19 * s, Ink));
 
-        float right = player.Width - 56 * s, bar = 1000 * MapTitleArt.PixelsPerMetre / Zoom * s, line = 2 * s;
+        float right = player.Width - 56 * s, bar = 1000 * MapTitleArt.PixelsPerMetre / MapTitleArt.Zoom * s, line = 2 * s;
         var scale = new UiRect(right - bar, 48 * s, bar, 7 * s);
         art.Add(Fill("HomeScaleBar", scale with { Y = scale.Y + scale.Height - line, Height = line }, Ink));
         art.Add(Fill("HomeScaleFrom", scale with { Width = line }, Ink));

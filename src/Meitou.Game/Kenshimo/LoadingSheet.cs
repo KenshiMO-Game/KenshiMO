@@ -1,4 +1,3 @@
-using System.Diagnostics;
 using System.Numerics;
 using Meitou.Data.Ui;
 using Meitou.Game.Rendering.Gpu;
@@ -16,15 +15,16 @@ namespace Meitou.Game.Kenshimo;
 sealed record LoadingGoal(string Line, Func<string?> Place, bool Home = false)
 {
     /// <summary>
-    /// The title, which is no place in the world: its load shows the bare paper with the wordmark and how far it is.
+    /// The title, which is no place in the world: its load shows the walk over its map (<see cref="LoadingWalk"/>).
     /// </summary>
     internal static readonly LoadingGoal Title = new("", () => null);
 }
 
 /// <summary>
-/// KenshiMO's loading screen (the Meitou interface's): a sheet of paper on which one of the game's pictures draws itself as far as the load is
-/// (<see cref="SketchPass"/>), over where the player goes, a tip and the running step. The drawings are for the ways into the world only
-/// (<see cref="LoadingGoal.Title"/>). Sizes are those of a 1600x900 frame.
+/// KenshiMO's loading screen (the Meitou interface's): on the ways into the world a sheet of paper on which one of the game's pictures draws itself
+/// (<see cref="SketchPass"/>), over where the player goes, a tip and the running step; on the way to the title the walk over its map
+/// (<see cref="LoadingWalk"/>). Both keep a pace of their own (<see cref="LoadingPace"/>) and, on a quick load, end after it. Sizes are those of a
+/// 1600x900 frame.
 /// </summary>
 sealed class LoadingSheet : IDisposable
 {
@@ -51,14 +51,19 @@ sealed class LoadingSheet : IDisposable
     readonly SketchShelf _shelf;
 
     /// <summary>
-    /// KenshiMO's tips (<see cref="HomeFile.Tips"/>).
+    /// The way to the title.
     /// </summary>
-    readonly HomeTip[] _tips = HomeFile.Load().Tips ?? [];
+    readonly LoadingWalk _walk;
 
     /// <summary>
-    /// How fast the drawing follows the load, and at its end, a second.
+    /// KenshiMO's tips (<see cref="HomeFile.Tips"/>).
     /// </summary>
-    const float Pace = 6, LastPace = 9;
+    readonly HomeTip[] _tips;
+
+    /// <summary>
+    /// The finished drawing stays this long, a hurried one this long, and at most this long while the interface is made behind it.
+    /// </summary>
+    const double StillSeconds = 0.35, HurriedStill = 0.05, LongestStill = 1.5;
 
     /// <summary>
     /// The wordmark and its height for a width of 1; null when it is missing.
@@ -71,14 +76,24 @@ sealed class LoadingSheet : IDisposable
     Task<Sketch?>? _reading;
 
     /// <summary>
-    /// How much of the drawing shows done: it follows the load's progress, which jumps, smoothly.
+    /// This showing's drawing could not be read: the paper stays bare.
     /// </summary>
-    float _done;
+    bool _unread;
 
     /// <summary>
-    /// When the last frame was painted (a <see cref="Stopwatch"/> timestamp); 0 before the first of a showing.
+    /// The drawing's pace.
     /// </summary>
-    long _last;
+    readonly LoadingPace _pace;
+
+    /// <summary>
+    /// The hand has begun: it waits for the even frames, as the world's first ones take up to a second each.
+    /// </summary>
+    bool _begun;
+
+    /// <summary>
+    /// Seconds the finished drawing has stayed.
+    /// </summary>
+    double _still;
 
     /// <summary>
     /// This showing's tip of <see cref="_tips"/>; null without any.
@@ -100,16 +115,35 @@ sealed class LoadingSheet : IDisposable
     }
 
     /// <summary>
-    /// How long the sheet stays once the load is done, for the last strokes to be seen; nothing without a drawing.
+    /// The load leads into the world, not to the title.
     /// </summary>
-    internal double FinishSeconds => _pass.HasSketch ? 0.6 : 0;
+    bool ToWorld => Goal != LoadingGoal.Title;
+
+    /// <summary>
+    /// Whether the picture is at its end, for what is behind to show.
+    /// </summary>
+    internal bool Settled => ToWorld
+        ? !Drawing && _still >= (_pace.Hurried ? HurriedStill : StillSeconds) && (_pace.Steady || _still >= LongestStill)
+        : _walk.Arrived;
+
+    /// <summary>
+    /// Whether the interface may be made behind the sheet, which holds a frame or two: not while the hand draws. The walk only seems to pause.
+    /// </summary>
+    internal bool AllowsInterface => !ToWorld || !Drawing;
+
+    /// <summary>
+    /// There is a drawing, or one being read, that is not finished.
+    /// </summary>
+    bool Drawing => (_pass.HasSketch || _reading is not null) && _pace.Done < 1;
 
     /// <summary>
     /// The start's sheet, which leads to the title, drawing with <paramref name="renderer"/> the pictures <paramref name="resolve"/> finds.
     /// </summary>
     internal LoadingSheet(IGpuContext gpu, MeitouUiRenderer renderer, Func<string, string?> resolve)
     {
-        (_renderer, _pass, _shelf) = (renderer, new(gpu), new(resolve));
+        var home = HomeFile.Load();
+        (_renderer, _pass, _shelf, _walk) = (renderer, new(gpu), new(resolve), new(renderer, resolve, home));
+        (_tips, _pace) = (home.Tips ?? [], new(home.Loading?.DrawSeconds ?? 0, longestStep: 1 / 30.0));
         if (TitleLogo.Load("kenshimo-wordmark.png") is { } image)
         {
             var (texture, sampled) = renderer.CreateRgbaTexture(image, "kenshimo wordmark", mipmaps: true);
@@ -126,7 +160,17 @@ sealed class LoadingSheet : IDisposable
     internal void Restart()
     {
         Release();
+        _walk.Restart(returning: true);
         PickTip();
+    }
+
+    /// <summary>
+    /// The player wants no more of the picture: it ends in a moment.
+    /// </summary>
+    internal void Hurry()
+    {
+        (_pace.Hurried, _begun) = (true, true);
+        _walk.Hurry();
     }
 
     /// <summary>
@@ -146,7 +190,9 @@ sealed class LoadingSheet : IDisposable
     internal void Release()
     {
         _pass.SetSketch(null, _renderer);
-        (_reading, _done, _last) = (null, 0, 0);
+        _pace.Restart();
+        _walk.Release();
+        (_reading, _unread, _begun, _still) = (null, false, false, 0);
     }
 
     /// <summary>
@@ -154,7 +200,7 @@ sealed class LoadingSheet : IDisposable
     /// </summary>
     void TakeSketch()
     {
-        if (_pass.HasSketch) return;
+        if (_pass.HasSketch || _unread) return;
 
         if (_reading is null)
         {
@@ -164,19 +210,22 @@ sealed class LoadingSheet : IDisposable
 
         if (!_reading.IsCompleted) return;
 
+        _unread = _reading.Result is null;
         _pass.SetSketch(_reading.Result, _renderer);
         _reading = null;
     }
 
     /// <summary>
-    /// Brings the drawing nearer to <paramref name="progress"/>.
+    /// Moves the drawing on for a load at <paramref name="progress"/>, <paramref name="over"/> or not.
     /// </summary>
-    void Follow(float progress)
+    void Move(float progress, bool over)
     {
-        long now = Stopwatch.GetTimestamp();
-        float seconds = _last == 0 ? 0 : (float)Math.Min(Stopwatch.GetElapsedTime(_last, now).TotalSeconds, 0.1);
-        _last = now;
-        if (_pass.HasSketch) _done += (progress - _done) * Math.Min(1, seconds * (progress < 1 ? Pace : LastPace));
+        bool drawing = Drawing;
+        _pace.Frame(over ? 1 : 0.25f + 0.7f * progress, held: !_begun);
+        _begun |= _pass.HasSketch && _pace.Steady;
+        if (drawing && !Drawing) _pace.Settle();   // the interface is made behind it from now on
+
+        _still = over && !Drawing ? _still + _pace.Step : 0;
     }
 
     /// <summary>
@@ -185,6 +234,7 @@ sealed class LoadingSheet : IDisposable
     public void Dispose()
     {
         _pass.Dispose();
+        _walk.Dispose();
         _wordmark?.Texture.Dispose();
     }
 
@@ -193,29 +243,54 @@ sealed class LoadingSheet : IDisposable
     #region Drawing
 
     /// <summary>
-    /// One frame over all of <paramref name="target"/>: the load at <paramref name="progress"/> (0..1) in the step <paramref name="step"/>, with
-    /// <paramref name="kenshiTip"/> on a load that is not <see cref="LoadingGoal.Home"/>.
+    /// One frame over all of <paramref name="target"/>: the load at <paramref name="progress"/> (0..1) in the step <paramref name="step"/>, or
+    /// <paramref name="over"/>, with <paramref name="kenshiTip"/> on a load that is not <see cref="LoadingGoal.Home"/>.
     /// </summary>
-    internal void Draw(GpuTexture target, int width, int height, float progress, string step, string kenshiTip, float opacity)
+    internal void Draw(GpuTexture target, int width, int height, float progress, bool over, string step, string kenshiTip, float opacity)
     {
-        bool toWorld = Goal != LoadingGoal.Title;
-        if (toWorld) TakeSketch();
-        Follow(progress);
-
         float s = MathF.Min(width / 1600f, height / 900f);
-        var place = new UiRect((width - SketchField.Width * s) / 2, (height - SketchField.Height * s) / 2 - 26 * s, SketchField.Width * s, SketchField.Height * s);
-        _pass.Draw(target, width, height, place, s, _done, opacity);
+        if (!ToWorld)
+        {
+            DrawWalk(target, width, height, s, progress, over, step, opacity);
+            return;
+        }
+
+        TakeSketch();
+        Move(progress, over);
+        float across = SketchField.Width * s, down = SketchField.Height * s;
+        var place = new UiRect((width - across) / 2, (height - down) / 2 - 26 * s, across, down);
+        _pass.Draw(target, width, height, place, s, _pace.Done, opacity);
 
         _renderer.BeginFrame(width, height);
         _renderer.PushOpacity(opacity);
-        if (toWorld)
-        {
-            DrawGoal(height, s);
-            DrawTip(height, s, kenshiTip);
-        }
-
-        DrawProgress(width, height, s, progress, step);
+        DrawGoal(height, s);
+        DrawTip(height, s, kenshiTip);
+        DrawProgress(width, height, s, over && Drawing && !_pace.Hurried ? Loc.Tr("Ready. Click to go in") : ProgressText(progress, step));
         _renderer.Flush(target);
+    }
+
+    /// <summary>
+    /// One frame of the way to the title, its wordmark and line where the title has its own.
+    /// </summary>
+    void DrawWalk(GpuTexture target, int width, int height, float s, float progress, bool over, string step, float opacity)
+    {
+        _renderer.BeginFrame(width, height);
+        _renderer.PushOpacity(opacity);
+        _walk.Draw(width, height, s, progress, over);
+        if (_wordmark is { } mark) _renderer.Texture(mark.Sampled, new(64 * s, 64 * s, 430 * s, 430 * s * mark.Height), new(0, 0, 1, 1), Vector4.One);
+
+        float line = 19 * s;
+        _renderer.DrawText(ProgressText(progress, step), 68 * s, 197 * s - _renderer.LineHeight(line) / 2, line, Ink);
+        _renderer.Flush(target);
+    }
+
+    /// <summary>
+    /// How far the load is and its running step.
+    /// </summary>
+    static string ProgressText(float progress, string step)
+    {
+        int percent = (int)Math.Clamp(MathF.Round(progress * 100), 0, 100);
+        return percent == 100 || step.Length == 0 ? Loc.Tr("Ready") : Loc.Tr("{1}%, preparing: {2}", percent, Loc.Tr(step));
     }
 
     /// <summary>
@@ -249,12 +324,10 @@ sealed class LoadingSheet : IDisposable
     }
 
     /// <summary>
-    /// The wordmark over how far the load is and its running step, at the right; a long step goes on below.
+    /// The wordmark over <paramref name="text"/>, at the right; a long one goes on below.
     /// </summary>
-    void DrawProgress(int width, int height, float s, float progress, string step)
+    void DrawProgress(int width, int height, float s, string text)
     {
-        int percent = (int)Math.Clamp(MathF.Round(progress * 100), 0, 100);
-        string text = percent == 100 || step.Length == 0 ? Loc.Tr("Ready") : Loc.Tr("{1}%, preparing: {2}", percent, Loc.Tr(step));
         float right = width - 70 * s, room = 330 * s, size = 19 * s;
         float top = height - 56 * s - _renderer.LineHeight(size), pitch = 23 * s;
         var lines = _renderer.WrapText(text, room, size);

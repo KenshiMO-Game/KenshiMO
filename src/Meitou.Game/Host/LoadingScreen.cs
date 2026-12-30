@@ -30,6 +30,11 @@ sealed class LoadingScreen : IDisposable
     #region Showing
 
     /// <summary>
+    /// Whether the player turned the interface's animations off: KenshiMO's pictures then do not hold a load up.
+    /// </summary>
+    internal Func<bool> Still { get; set; } = static () => false;
+
+    /// <summary>
     /// The overlay the screen draws its rectangles and text with.
     /// </summary>
     readonly DebugOverlay _overlay;
@@ -358,7 +363,7 @@ sealed class LoadingScreen : IDisposable
     {
         _shown = 0;
         _from = _to = 0;
-        _exitStart = null;
+        (_finishAt, _exitStart) = (null, null);
         _drawn = false;
         _released = false;
         _slides.Clear();
@@ -410,11 +415,12 @@ sealed class LoadingScreen : IDisposable
             return;
         }
         if (_painter is not null) _painter.Mode = UiMode.Meitou;
+        if (_finishAt is not null && _exitStart is null && (!background || Still() || _sheet?.Settled != false)) _exitStart = _clock.Elapsed.TotalSeconds;
         float departure = t * t * (3 - 2 * t), opacity = 1 - departure;
-        float progress = _exitStart is null ? Progress : 1;
+        float progress = _finishAt is null ? Progress : 1;
         if (background && _sheet is not null && _overlay.Target is { } target)
         {
-            _sheet.Draw(target, width, height, progress, _label, _tip, opacity);
+            _sheet.Draw(target, width, height, progress, _finishAt is not null, _label, _tip, opacity);
             return;
         }
 
@@ -807,7 +813,15 @@ sealed class LoadingScreen : IDisposable
     /// </summary>
     const double ExitSeconds = 0.7;
     /// <summary>
-    /// When the exit began (seconds of <see cref="_clock"/>), a moment ahead while KenshiMO's drawing is finished; null while loading.
+    /// The most seconds KenshiMO's picture goes on once the load is over: a window that draws no frames ends it too.
+    /// </summary>
+    const double LongestFinish = 15;
+    /// <summary>
+    /// When the load was over (seconds of <see cref="_clock"/>); null while loading.
+    /// </summary>
+    double? _finishAt;
+    /// <summary>
+    /// When the exit began, once KenshiMO's picture was at its end (<see cref="LoadingSheet.Settled"/>); null before.
     /// </summary>
     double? _exitStart;
     /// <summary>
@@ -822,11 +836,16 @@ sealed class LoadingScreen : IDisposable
     /// <summary>
     /// The exit's progress, 0..1; 0 before it starts.
     /// </summary>
-    float ExitProgress => _exitStart is { } start ? (float)Math.Clamp((_clock.Elapsed.TotalSeconds - start) / ExitSeconds, 0, 1) : 0;
+    float ExitProgress => (_exitStart ?? _finishAt + LongestFinish) is { } start
+        ? (float)Math.Clamp((_clock.Elapsed.TotalSeconds - start) / ExitSeconds, 0, 1) : 0;
     /// <summary>
-    /// The panels are sliding out.
+    /// The load is over and the screen still shows: KenshiMO's picture draws to its end, then the screen leaves.
     /// </summary>
-    public bool Exiting => _exitStart is not null && ExitProgress < 1;
+    public bool Exiting => _finishAt is not null && ExitProgress < 1;
+    /// <summary>
+    /// <see cref="Exiting"/>, and the interface may be made and drawn behind the screen (<see cref="LoadingSheet.AllowsInterface"/>).
+    /// </summary>
+    public bool Revealing => Exiting && (Faithful || _exitStart is not null || _sheet?.AllowsInterface != false);
 
     /// <summary>
     /// Reveal the ready scene while the panels slide out (Faithful: hidden at once, as the original's window). A fast sky load that never showed
@@ -834,7 +853,10 @@ sealed class LoadingScreen : IDisposable
     /// </summary>
     public void Finish()
     {
-        if (_drawn) _exitStart ??= _clock.Elapsed.TotalSeconds + (Faithful ? -ExitSeconds : _sheet?.FinishSeconds ?? 0);
+        if (!_drawn || _finishAt is not null) return;
+
+        _finishAt = _clock.Elapsed.TotalSeconds;
+        if (Faithful) _exitStart = _finishAt - ExitSeconds;
     }
 
     /// <summary>
@@ -843,7 +865,7 @@ sealed class LoadingScreen : IDisposable
     /// </summary>
     public void ReleaseWhenGone()
     {
-        if (_released || _exitStart is null || ExitProgress < 1) return;
+        if (_released || _finishAt is null || ExitProgress < 1) return;
         _painter?.ReleaseTextures();
         _sheet?.Release();
         _meitouArtReady = false;
@@ -895,11 +917,12 @@ sealed class LoadingScreen : IDisposable
     public bool SplashPlaying => _splashSlide >= 0 && _splashSlide < SplashSlides.Length;
 
     /// <summary>
-    /// A key or button was pressed: the picture showing ends once it is fully shown.
+    /// A key or button was pressed: the picture showing ends once it is fully shown. KenshiMO's ends in a moment once the load is over.
     /// </summary>
     public void SkipSplash()
     {
         if (SplashPlaying) _skipSlide = true;
+        if (_finishAt is not null) _sheet?.Hurry();
     }
 
     /// <summary>

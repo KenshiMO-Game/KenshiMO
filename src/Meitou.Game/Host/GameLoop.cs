@@ -2360,8 +2360,8 @@ sealed class GameLoop(GameHost host)
     {
         bool sceneLoading = host.Transitions.ActiveSceneLoad is not null;
         // Under the cover the streams take bigger shares of a frame (smooth frames do not matter there), until the warm-up's content is ready: its
-        // run of smooth frames is then measured at the play budgets.
-        bool streamsCovered = covered && !(host.Transitions.Warming && host.Transitions.ReadySeconds > 0);
+        // run of smooth frames is then measured at the play budgets. So are the frames of the screen's exit, which is seen to move.
+        bool streamsCovered = covered && !(host.Transitions.Warming && host.Transitions.ReadySeconds > 0) && host.Loader.Screen is not { Exiting: true };
         if (host.Gpu.Characters is { } coveredCharacters) coveredCharacters.Covered = streamsCovered;
         if (host.Gpu.Foliage is { } coveredFoliage) coveredFoliage.Covered = streamsCovered;
         if (host.Gpu.Objects is { } coveredObjects) coveredObjects.Covered = streamsCovered;
@@ -2409,7 +2409,7 @@ sealed class GameLoop(GameHost host)
     void DrawInterface(Vector2D<int> size, bool covered, bool shot, bool take, bool feedbackShot)
     {
         // Hidden by F7, the cinema's clean picture and in recorded frames.
-        bool revealing = host.Loader.Screen is { Exiting: true } && host.Transitions.ActiveSceneLoad is null && !host.Transitions.Warming && host.Transitions.SkyArrival is null;
+        bool revealing = host.Loader.Screen is { Revealing: true } && host.Transitions.ActiveSceneLoad is null && !host.Transitions.Warming && host.Transitions.SkyArrival is null;
         // Bake/upload menu surfaces, fonts and pipelines behind the opaque cover, before timing the reveal.
         bool warmTitleUi = host.Transitions.Warming && host.Player.TitleOpen && host.Transitions.SkyArrival is null;
         bool ui = !host.AgentChannel.InterfaceHidden && !_cinema.Clean && !take && (!covered || revealing || warmTitleUi);

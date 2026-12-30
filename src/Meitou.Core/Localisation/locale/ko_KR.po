@@ -17244,6 +17244,9 @@ msgstr "준비 완료"
 msgid "{1}%, preparing: {2}"
 msgstr "{1}%, 준비 중: {2}"
 
+msgid "Ready. Click to go in"
+msgstr "준비 완료. 클릭하면 들어갑니다"
+
 msgid "Safe zones"
 msgstr "안전 구역"
 

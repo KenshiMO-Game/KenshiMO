@@ -17252,6 +17252,9 @@ msgstr "Prêt"
 msgid "{1}%, preparing: {2}"
 msgstr "{1} %, préparation : {2}"
 
+msgid "Ready. Click to go in"
+msgstr "Prêt. Cliquez pour entrer"
+
 msgid "Safe zones"
 msgstr "Zones sûres"
 

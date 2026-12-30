@@ -168,8 +168,11 @@ The reading worker hands over the save's CAMERA `pos` too; until the load ends t
 (`SceneTransitions.LoadAhead`, `WorldGpu.Ahead` and `Kept`), so the destination's terrain, objects and grass load during the climb. **Observed** (a town at night,
 from the title): the warm-up after the swap went from 6.7 to 5 s.
 Disabling either uses the loading screen and warm-up: in Meitou, KenshiMO's sheet (`Kenshimo/LoadingSheet`), on which one of the install's
-`loading_screen*.dds` draws itself stroke by stroke as far as the load is. `SketchMaker` works the strokes out on a worker and `SketchShelf` keeps
-them in the data folder's `loading`; the way to the title shows the bare paper. Enabled scene loads in Meitou use `SkyArrival`, the load starting at once:
+`loading_screen*.dds` draws itself stroke by stroke. `SketchMaker` works the strokes out on a worker and `SketchShelf` keeps
+them in the data folder's `loading`. The way to the title is a walk over the title's map (`LoadingWalk`) that ends in the title's own view. Both keep
+their own pace (`LoadingPace`; seconds in `assets/kenshimo/kenshimo.json` `loading`), never ahead of the load: the drawing starts once the frames come evenly
+(the world's first ones take up to a second each), and the interface is made behind it only when it is finished (`LoadingScreen.Revealing`), so no
+held frame shows. The screen leaves once the picture is at its end; a key or click hurries it, "No animations" does not wait. Enabled scene loads in Meitou use `SkyArrival`, the load starting at once:
 the hour runs forward to the destination's (title: its morning; save: CAMERA `time hour`/`minute`, handed over by
 the reading worker as soon as `quick.save` is parsed), 0.8 s + 1 s per 6 h, accelerating over its first half and braking over the second;
 a 0.5 s wall-clock hold; a 3.4 s ascent about

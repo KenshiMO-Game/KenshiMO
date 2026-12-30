@@ -30,12 +30,22 @@ static class MapTitleArt
     /// <summary>
     /// The width of the roads' dashes and the circles' rims, and the radius of a town's mark.
     /// </summary>
-    const float RoadWidth = 7.8f, RimWidth = 3.9f, MarkRadius = 18;
+    internal const float RoadWidth = 7.8f, RimWidth = 3.9f, MarkRadius = 18;
 
     /// <summary>
     /// The lengths of a road's dash and of the gap after it.
     /// </summary>
     const float Dash = 28, DashGap = 21;
+
+    /// <summary>
+    /// Map pixels one unit of the 1600x900 frame covers.
+    /// </summary>
+    internal const float Zoom = FrameWidth / 1600;
+
+    /// <summary>
+    /// The middle of a road's first dash and the distance between two, in units of the frame.
+    /// </summary>
+    internal const float DashMiddle = Dash / 2 / Zoom, DashPitch = (Dash + DashGap) / Zoom;
 
     /// <summary>
     /// How far the relief and the shores are blurred.
@@ -49,7 +59,7 @@ static class MapTitleArt
 
     /// <inheritdoc cref="Bare"/>
     static readonly Vector3 Paper = Rgb(214, 200, 168), Ink = Rgb(70, 34, 20), RoadInk = Rgb(122, 36, 19), SafeTint = Rgb(147, 50, 29),
-        MarkInk = Rgb(27, 16, 12);
+        MarkInk = Rgb(27, 16, 12), SandShade = Rgb(138, 106, 72), SandLight = Rgb(230, 220, 194);
 
     /// <summary>
     /// The colour of the 0-255 channels.
@@ -62,20 +72,20 @@ static class MapTitleArt
     internal static Vector2 OnMap(float x, float z) => Ui.WorldMap.MapPoint(new(x, 0, z)) * MapPixels;
 
     /// <summary>
+    /// The place of a map pixel in the 1600x900 frame.
+    /// </summary>
+    internal static Vector2 OnFrame(Vector2 map) => (map - new Vector2(FrameLeft, FrameTop)) / Zoom;
+
+    /// <summary>
     /// The printed map of <paramref name="area"/>, with the towns and roads of <paramref name="home"/>. Slow (a few tenths of a second): for a worker.
     /// </summary>
     internal static RgbaImage Print(string mapFile, UiRect area, HomeFile home)
     {
         var (red, green, blue) = Read(mapFile, area, out int width, out int height);
-        var grey = new float[width * height];
         var sea = new float[width * height];
-        for (int i = 0; i < grey.Length; i++)
-        {
-            grey[i] = red[i] * 0.3f + green[i] * 0.59f + blue[i] * 0.11f;
-            sea[i] = Math.Clamp((blue[i] - red[i] + 0.05f) * 12, 0, 1);
-        }
+        for (int i = 0; i < sea.Length; i++) sea[i] = Math.Clamp((blue[i] - red[i] + 0.05f) * 12, 0, 1);
 
-        var soft = Blur(grey, width, height, ReliefBlur / PixelStep);
+        var raised = Relief(red, green, blue, width, height);
         sea = Blur(sea, width, height, ShoreBlur / PixelStep);
 
         var image = new RgbaImage(width, height);
@@ -84,9 +94,8 @@ static class MapTitleArt
             for (int x = 0; x < width; x++)
             {
                 int i = y * width + x;
-                float relief = Math.Clamp(0.5f + (grey[i] - soft[i]) * 2.1f, 0, 1);
                 float warm = Math.Clamp((red[i] - blue[i]) * 1.5f, 0, 1);
-                Put(image, i, Print(relief, warm, sea[i], Grain(area.X + x * PixelStep, area.Y + y * PixelStep)));
+                Put(image, i, Print(raised[i], warm, sea[i], Grain(area.X + x * PixelStep, area.Y + y * PixelStep)));
             }
         });
 
@@ -95,6 +104,33 @@ static class MapTitleArt
         DrawMarks(image, area, home.Towns ?? []);
         Bleach(image, area);
         return image;
+    }
+
+    /// <summary>
+    /// The relief of <paramref name="area"/> alone, faint as in sand: what the footprints of the loading screen cross. For a worker, as
+    /// <see cref="Print(string, UiRect, HomeFile)"/>.
+    /// </summary>
+    internal static RgbaImage Sand(string mapFile, UiRect area)
+    {
+        var (red, green, blue) = Read(mapFile, area, out int width, out int height);
+        var raised = Relief(red, green, blue, width, height);
+        var image = new RgbaImage(width, height);
+        Parallel.For(0, raised.Length, i =>
+            Put(image, i, Vector3.Lerp(Bare, Vector3.Lerp(SandShade, SandLight, Ease(Math.Clamp((raised[i] - 0.1f) / 0.8f, 0, 1))), 0.42f)));
+        return image;
+    }
+
+    /// <summary>
+    /// How raised each point is against the land round it, 0..1, 0.5 for flat ground, by the map's lightness.
+    /// </summary>
+    static float[] Relief(float[] red, float[] green, float[] blue, int width, int height)
+    {
+        var grey = new float[width * height];
+        for (int i = 0; i < grey.Length; i++) grey[i] = red[i] * 0.3f + green[i] * 0.59f + blue[i] * 0.11f;
+
+        var soft = Blur(grey, width, height, ReliefBlur / PixelStep);
+        for (int i = 0; i < grey.Length; i++) grey[i] = Math.Clamp(0.5f + (grey[i] - soft[i]) * 2.1f, 0, 1);
+        return grey;
     }
 
     /// <summary>
@@ -203,7 +239,7 @@ static class MapTitleArt
     {
         foreach (var road in roads)
         {
-            var points = Curve([.. road.Where(p => p.Length >= 2).Select(p => OnMap(p[0], p[1]))]);
+            var points = RoadLine(road);
             float along = 0;
             for (int i = 1; i < points.Count; i++)
             {
@@ -214,6 +250,11 @@ static class MapTitleArt
             }
         }
     }
+
+    /// <summary>
+    /// The line of a road of <see cref="HomeFile.Roads"/> on the map.
+    /// </summary>
+    internal static List<Vector2> RoadLine(float[][] road) => Curve([.. road.Where(p => p.Length >= 2).Select(p => OnMap(p[0], p[1]))]);
 
     /// <summary>
     /// A smooth line through <paramref name="points"/> (Catmull-Rom), in steps short enough for the dashes.
@@ -282,20 +323,62 @@ static class MapTitleArt
     {
         for (int x = 0; x < image.Width; x++)
         {
-            float left = area.X + x * PixelStep, at = (left - FrameLeft) / FrameWidth;
-            if (at >= 0.38f) return;
+            float left = area.X + x * PixelStep, bare = Bareness((left - FrameLeft) / FrameWidth);
+            if (bare <= 0) return;
 
-            float bare = at < 0.06f ? 1
-                : at < 0.20f ? float.Lerp(1, 0.816f, (at - 0.06f) / 0.14f)
-                : float.Lerp(0.816f, 0, (at - 0.20f) / 0.18f);
             int i = y * image.Width + x;
             Put(image, i, Vector3.Lerp(Get(image, i), Bare * Grain(left, area.Y + y * PixelStep), bare));
         }
     });
 
+    /// <summary>
+    /// How bare the paper is at a part of the frame's width.
+    /// </summary>
+    static float Bareness(float at) => at < 0.06f ? 1
+        : at < 0.20f ? float.Lerp(1, 0.816f, (at - 0.06f) / 0.14f)
+        : Math.Clamp(float.Lerp(0.816f, 0, (at - 0.20f) / 0.18f), 0, 1);
+
     #endregion
 
     #region Small pictures
+
+    /// <summary>
+    /// The bare paper at the left of the frame as a strip one frame wide, to lay over a picture that has none.
+    /// </summary>
+    internal static RgbaImage Veil()
+    {
+        const int width = 400;
+        var image = new RgbaImage(width, 1);
+        for (int x = 0; x < width; x++) Put(image, x, Bare, Bareness(x / (float)width));
+        return image;
+    }
+
+    /// <summary>
+    /// The print of a right foot that points to the right, white: the sole and the heel, over <see cref="FootLength"/> by <see cref="FootWidth"/> units.
+    /// </summary>
+    internal static RgbaImage Foot()
+    {
+        const int scale = 10;
+        var image = new RgbaImage(FootLength * scale, FootWidth * scale);
+        for (int i = 0; i < image.Width * image.Height; i++)
+        {
+            var at = new Vector2(i % image.Width + 0.5f, i / image.Width + 0.5f) / scale - new Vector2(FootLength, FootWidth) / 2;
+            float sole = Oval(at, new(1.9f + at.Y * 0.18f, 0.1f), new(3.7f, 2.1f - at.X * 0.03f)), heel = Oval(at, new(-3.8f, -0.25f), new(1.9f, 1.6f));
+            Put(image, i, Vector3.One, Math.Max(sole, heel));
+        }
+
+        return image;
+    }
+
+    /// <summary>
+    /// The size of <see cref="Foot"/>, in units of the frame, with a clear edge so that it stays smooth when turned.
+    /// </summary>
+    internal const int FootLength = 14, FootWidth = 6;
+
+    /// <summary>
+    /// How much of a point an oval round <paramref name="middle"/> covers, with a soft edge.
+    /// </summary>
+    static float Oval(Vector2 at, Vector2 middle, Vector2 radius) => Math.Clamp((1 - ((at - middle) / radius).Length()) * 5, 0, 1);
 
     /// <summary>
     /// A label's paper, its stained edge and its ink, and the red of a seal's ring.

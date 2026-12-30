@@ -17248,6 +17248,9 @@ msgstr "Готово"
 msgid "{1}%, preparing: {2}"
 msgstr "{1} %, підготовка: {2}"
 
+msgid "Ready. Click to go in"
+msgstr "Готово. Клацніть, щоб увійти"
+
 msgid "Safe zones"
 msgstr "Безпечні зони"
 

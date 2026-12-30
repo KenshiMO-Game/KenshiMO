@@ -25,6 +25,13 @@ sealed record HomeTown(string Name, string Note, float X, float Z, float SafeMet
 sealed record HomeTip(string Title, string Text);
 
 /// <summary>
+/// How long the loading pictures take to draw themselves, in seconds, however quick the load is; 0 draws them as fast as it goes.
+/// </summary>
+/// <param name="DrawSeconds">The drawing on the way into the world.</param>
+/// <param name="WalkSeconds">The walk on the way to the title.</param>
+sealed record HomeLoading(double DrawSeconds, double WalkSeconds);
+
+/// <summary>
 /// What <c>kenshimo.json</c> says: the one server this client plays on, the towns and roads of the title's map and the loading screen's tips. The file beside the executable is the
 /// shipped one; one in the data folder replaces the keys it has.
 /// </summary>
@@ -87,6 +94,11 @@ sealed class HomeFile
     public HomeTip[]? Tips { get; init; }
 
     /// <summary>
+    /// The loading pictures' pace.
+    /// </summary>
+    public HomeLoading? Loading { get; init; }
+
+    /// <summary>
     /// The data folder's file over the shipped one. A file that does not read is named in the log and left out.
     /// </summary>
     internal static HomeFile Load()
@@ -99,6 +111,7 @@ sealed class HomeFile
             Towns = own?.Towns ?? shipped?.Towns ?? [],
             Roads = own?.Roads ?? shipped?.Roads ?? [],
             Tips = own?.Tips ?? shipped?.Tips ?? [],
+            Loading = own?.Loading ?? shipped?.Loading,
         };
     }
 

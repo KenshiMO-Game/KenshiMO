@@ -18042,6 +18042,9 @@ msgstr "准备就绪"
 msgid "{1}%, preparing: {2}"
 msgstr "{1}%，正在准备：{2}"
 
+msgid "Ready. Click to go in"
+msgstr "准备就绪，点击进入"
+
 msgid "Safe zones"
 msgstr "安全区"
 

@@ -20,6 +20,10 @@
     [[-56047, -13188], [-50960, -23610], [-44290, -30820], [-38800, -36820], [-37262, -43587]]
   ],
 
+  // How long the loading pictures take to draw themselves, in seconds, however quick the load is: the drawing on the way into the world and the
+  // footprints on the way to the title. A click or a key skips the rest once the load is over. 0: as fast as the load.
+  "loading": { "drawSeconds": 4, "walkSeconds": 3.6 },
+
   // The loading screen's tips, for the way into the server: English texts of the client's catalogues. The rules are those of the server's files:
   // change them here when they change there (mundo.json, oficios.json, mercado.json, ley.json).
   "tips": [
