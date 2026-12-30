@@ -17367,3 +17367,9 @@ msgstr "Розмістити замовлення"
 
 msgid "You cannot have more orders open."
 msgstr "Більше замовлень відкрити не можна."
+
+msgid "You can only build on the land round a house you own."
+msgstr "Будувати можна лише на землі довкола власного будинку."
+
+msgid "This land belongs to someone else's house."
+msgstr "Ця земля належить до чужого будинку."

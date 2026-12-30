@@ -17371,3 +17371,9 @@ msgstr "Publier la demande"
 
 msgid "You cannot have more orders open."
 msgstr "Vous ne pouvez pas avoir plus de demandes ouvertes."
+
+msgid "You can only build on the land round a house you own."
+msgstr "Vous ne pouvez construire que sur le terrain d'une maison qui vous appartient."
+
+msgid "This land belongs to someone else's house."
+msgstr "Ce terrain appartient à la maison de quelqu'un d'autre."

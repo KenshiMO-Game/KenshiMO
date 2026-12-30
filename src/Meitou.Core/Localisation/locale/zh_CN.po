@@ -18161,3 +18161,9 @@ msgstr "发布求购"
 
 msgid "You cannot have more orders open."
 msgstr "无法再发布更多求购。"
+
+msgid "You can only build on the land round a house you own."
+msgstr "只能在自己拥有的房屋周围的土地上建造。"
+
+msgid "This land belongs to someone else's house."
+msgstr "这块土地属于别人的房屋。"

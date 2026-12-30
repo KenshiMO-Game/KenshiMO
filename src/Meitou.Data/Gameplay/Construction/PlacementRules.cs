@@ -88,6 +88,14 @@ public enum PlacementFailure : byte
     /// Engine: the server blocks building near roads (<c>--no-road-building</c>; <see cref="PlacementRules.RoadBlockMargin"/>).
     /// </summary>
     TooCloseToRoad,
+    /// <summary>
+    /// Engine: a mod's house rule lets players build only on the land of their houses (<see cref="BuildLand.Only"/>).
+    /// </summary>
+    NoLand,
+    /// <summary>
+    /// Engine: the ground is the land of another faction's house (<see cref="BuildLand"/>).
+    /// </summary>
+    OthersLand,
 }
 
 /// <summary>
@@ -443,6 +451,8 @@ public static class PlacementRules
         PlacementFailure.NotAvailable => Loc.Tr("That building is not available yet."),
         PlacementFailure.HouseOnBuilding => Loc.Tr("Can't build a house on another building."),
         PlacementFailure.TooCloseToRoad => Loc.Tr("Can't build too close to a road."),
+        PlacementFailure.NoLand => Loc.Tr("You can only build on the land round a house you own."),
+        PlacementFailure.OthersLand => Loc.Tr("This land belongs to someone else's house."),
         _ => "",
     };
 }

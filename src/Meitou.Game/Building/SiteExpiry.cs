@@ -43,12 +43,13 @@ static class SiteExpiry
 
     /// <summary>
     /// The warning text shown above the build actions plate while holding a ghost that will decay standalone at <paramref name="position"/>,
-    /// or null when it is inside a building, inside a player outpost, or not an expiring kind.
+    /// or null when it is inside a building, inside a player outpost, on the land of the player's house, or not an expiring kind.
     /// </summary>
     internal static string? GhostWarning(PlayerInterface player, BuildingBuildData? building, Vector3 position, string? parent)
     {
         if (building is null || parent is not null || !ShowsBuildWarning(player, building)) return null;
         if (NearPlayerOutpost(player.Session.CurrentSnapshot, position, player.Viewer.Faction)) return null;
+        if (player.Viewer.Land?.IsOwn(new Vector2(position.X, position.Z), player.Viewer.Faction) == true) return null;
 
         return Loc.Tr("Will decay in {1,num} game hrs (outside building/outpost)", DecayHours);
     }

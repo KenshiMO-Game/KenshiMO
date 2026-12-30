@@ -546,7 +546,7 @@ public sealed class ConstructionSystem : ITickSystem, ITaskOwner, ITaskHandler, 
         {
             bool clans = world.Players.Mode == PlayerMode.FreeClans;
             var fail = Data(site.Record) is { } data
-                ? GroundBlock(world, data, position, faction, parent is not null, checkTowns: clans)
+                ? GroundBlock(world, data, position, faction, parent, checkTowns: clans)
                 : PlacementFailure.None;
             if (fail != PlacementFailure.None)
             {
@@ -1267,18 +1267,28 @@ public sealed class ConstructionSystem : ITickSystem, ITaskOwner, ITaskHandler, 
     {
         if (allyTown is null && ForeignParent(world, plan.Parent, plan.Position, faction)) return PlacementFailure.NotOwnedBuilding;
 
-        return GroundBlock(world, data, plan.Position, faction, plan.Parent is not null, checkTowns: true);
+        return GroundBlock(world, data, plan.Position, faction, plan.Parent, checkTowns: true);
     }
 
     /// <summary>
-    /// The town and road limits shared by new placements and Clans building moves. Other modes keep their road-only move check.
+    /// The land (<see cref="HouseLand"/>), town and road limits shared by new placements and Clans building moves; no town keeps an owner off its
+    /// house's land. Other modes check no town for a move.
     /// </summary>
-    PlacementFailure GroundBlock(World world, BuildingBuildData data, Vector3 position, int faction, bool inBuilding, bool checkTowns)
+    PlacementFailure GroundBlock(World world, BuildingBuildData data, Vector3 position, int faction, string? parent, bool checkTowns)
     {
         // A carrier's open floor may be the player's own wherever it stands (Meitou, Carriers.CarrierSpaces.OpenAt): no town's ground.
         if (world.CarrierSpaces.OpenAt(position) is not null) return PlacementFailure.None;
 
         var at = new Vector2(position.X, position.Z);
+        bool inBuilding = parent is not null;
+        if (world.HouseRules.Land.Of(world) is { } land)
+        {
+            var refused = land.Block(data, at, faction, inBuilding && OwnParent(world, parent!, position, faction));
+            if (refused != PlacementFailure.None) return refused;
+
+            checkTowns &= !land.IsOwn(at, faction);
+        }
+
         if (checkTowns)
         {
             var town = PlacementRules.TownBlock(data, at, TownsWithOutposts(world, faction), PlacingFactionId(world, faction), inBuilding);
@@ -1289,6 +1299,19 @@ public sealed class ConstructionSystem : ITickSystem, ITaskOwner, ITaskHandler, 
 
         var roads = world.SystemOf<PopulationSystem>()?.Data.Roads;
         return roads?.TooCloseToRoad(at, PlacementRules.RoadBlockMargin) == true ? PlacementFailure.TooCloseToRoad : PlacementFailure.None;
+    }
+
+    /// <summary>
+    /// Whether <paramref name="parent"/>, the building a plan at <paramref name="at"/> says it stands in, is a building of
+    /// <paramref name="faction"/> no farther than a building reaches: a client's word alone lets nobody build off its land.
+    /// </summary>
+    static bool OwnParent(World world, string parent, Vector3 at, int faction)
+    {
+        if (world.Buildings.Find(parent) is { } site) return site.Owner == faction && DistanceXz(site.Position, at) <= OwnParentReach;
+
+        return NearestLevelBuilding(world, parent, at) is { } level
+            && world.Fixtures.PropertyOwner(level.Building.Key) == faction
+            && DistanceXz(level.Building.Position, at) <= OwnParentReach;
     }
 
     /// <summary>
@@ -1428,6 +1451,12 @@ public sealed class ConstructionSystem : ITickSystem, ITaskOwner, ITaskHandler, 
     public const float JoinTownRange = 5000;
 
     /// <summary>
+    /// How far (X/Z) from its building's centre furniture still counts as standing in it for <see cref="OwnParent"/> (engine choice: 50 m, past the
+    /// largest town house's walls).
+    /// </summary>
+    const float OwnParentReach = 500;
+
+    /// <summary>
     /// ... or the town of the nearest player building within this far (<b>Verified</b>).
     /// </summary>
     public const float JoinBuildingRange = 2500;
@@ -1479,12 +1508,13 @@ public sealed class ConstructionSystem : ITickSystem, ITaskOwner, ITaskHandler, 
     /// town within <see cref="JoinTownRange"/> is not a player town: none); else the nearest player town within <see cref="JoinTownRange"/>; else the
     /// town of the nearest player building within <see cref="JoinBuildingRange"/>; else, for a <c>creates player town</c> building that is not a
     /// wall, a new outpost at its position plus the size of the ghost's bounds box (<b>Verified</b>, <c>FUN_1404d6d90</c>: <c>Aabb::getSize</c>, the
-    /// full X, Y and Z extent), which also takes in the player buildings whose nearest town within <see cref="AdoptRange"/> it is. 0 when none.
+    /// full X, Y and Z extent), which also takes in the player buildings whose nearest town within <see cref="AdoptRange"/> it is. 0 when none, and
+    /// on the land of its owner's house (<see cref="HouseLand"/>), which is the house's.
     /// </summary>
     int TownFor(World world, BuildSite site, BuildingBuildData data, Vector3 boundsSize, int faction, PlayerSeat? seat = null)
     {
         var reg = world.Buildings;
-        if (OnCarrier(world, site)) return 0;
+        if (OnCarrier(world, site) || world.HouseRules.Land.Holds(world, site)) return 0;
         if (site.Parent is { } parent && reg.Find(parent) is { } home) return home.Town;
         if (site.Parent is { } level && LevelTownOf(world, level, site.Position) is { } centre && DistanceXz(centre, site.Position) <= JoinTownRange)
             return 0;
@@ -1672,7 +1702,7 @@ public sealed class ConstructionSystem : ITickSystem, ITaskOwner, ITaskHandler, 
         var sum = Vector3.Zero;
         foreach (var s in placed)
         {
-            if (Data(s.Record) is { LinksTogether: true } && s.Town == 0)
+            if (NeedsWallTown(world, s))
             {
                 count++;
                 sum += s.Position;
@@ -1694,8 +1724,14 @@ public sealed class ConstructionSystem : ITickSystem, ITaskOwner, ITaskHandler, 
         }
 
         foreach (var s in placed)
-            if (Data(s.Record) is { LinksTogether: true } && s.Town == 0) s.Town = town;
+            if (NeedsWallTown(world, s)) s.Town = town;
     }
+
+    /// <summary>
+    /// Whether a queued wall is still without a town and wants one: one on the land of its owner's house is the house's (<see cref="HouseLand"/>).
+    /// </summary>
+    bool NeedsWallTown(World world, BuildSite site) =>
+        site.Town == 0 && Data(site.Record) is { LinksTogether: true } && !world.HouseRules.Land.Holds(world, site);
 
     /// <summary>
     /// The nearest town (X/Z) within <paramref name="radius"/> of any faction: a player town's number, -1 for a placed town of the level data, 0 for

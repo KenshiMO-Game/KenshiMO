@@ -660,7 +660,8 @@ ground strip and a 20-unit tall vertical white gradient wall fading to transpare
 at each nearby foreign outpost's [placement limit](#placement) for that building, including the outer buffer of a permitted ally.
 When `Show town limits` is off, build mode
 keeps the red band (10 units wide inside the radius) while holding a building. Both are drawn fainter where the scene hides them
-(`TownRangeRing`, rebuilt when the shown towns change).
+(`TownRangeRing`, rebuilt when the shown towns change). The land of the player's houses ([town houses](../modding.md#registration-surface)) has
+the white circle in build mode, limits shown or not.
 
 ### Upgrades
 

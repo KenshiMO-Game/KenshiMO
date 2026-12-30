@@ -17372,3 +17372,9 @@ msgstr "Anfrage aushängen"
 
 msgid "You cannot have more orders open."
 msgstr "Du kannst keine weiteren Anfragen offen haben."
+
+msgid "You can only build on the land round a house you own."
+msgstr "Du kannst nur auf dem Land rund um ein eigenes Haus bauen."
+
+msgid "This land belongs to someone else's house."
+msgstr "Dieses Land gehört zum Haus eines anderen."

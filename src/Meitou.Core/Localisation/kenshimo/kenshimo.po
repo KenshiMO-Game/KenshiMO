@@ -494,3 +494,6 @@ msgstr "A house has to be earned: you still have {1} contracts to complete, out 
 
 msgid "Una casa hay que ganársela: te falta un contrato por cumplir, de {1}."
 msgstr "A house has to be earned: you still have one contract to complete, out of {1}."
+
+msgid "La casa tiene {1} metros de terreno alrededor. Ahí solo puedes construir tú, pero te pueden atacar."
+msgstr "The house has {1} metres of land around it. Only you can build there, but you can still be attacked."

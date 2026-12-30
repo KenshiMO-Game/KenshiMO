@@ -1857,7 +1857,8 @@ town's layout sign (#2524); floor 0 is never hidden.
 #### Property transfer
 
 **Engine** (not in the original). A human faction gives a property to another (`PropertyTransfers`, `PropertyScope`, `PropertyOffers` in `Construction/`;
-keys in docs/replication.md "Commands"). Three kinds (`PropertyRef`), found by membership and parent links, never by distance:
+keys in docs/replication.md "Commands"). Three kinds (`PropertyRef`), found by membership and parent links, never by distance
+but for a house's [land](modding.md#registration-surface) (`HouseLand.GoesWith`: the sites in the open on it):
 - **A bought house** (`FixtureRegistry.IsGivableHouse`: a town property the faction owns and bought or was given with its contents): the house (its owner,
   its doors', own lock's and interior fixtures', its item slots and what lies in them, its rebuild site) and the sites in or on it, whose `Parent` chain
   (`BuildingRegistry.TownRoot`) ends at the house, or whose top one is mounted on it. Its neighbours and the town around it stay.

@@ -47,5 +47,10 @@ static class HouseCap
     /// Whether <paramref name="faction"/> owns <paramref name="house"/> (as its tenant too) or rents it out.
     /// </summary>
     static bool Holds(World world, string house, int faction) =>
-        (world.Buildings.Find(house)?.Owner ?? world.Fixtures.OwnerOf(house)) == faction || world.Players.Leases.LandlordOf(house) == faction;
+        OwnerOf(world, house) == faction || world.Players.Leases.LandlordOf(house) == faction;
+
+    /// <summary>
+    /// The faction owning <paramref name="house"/>, its tenant while it is rented out; -1 for none.
+    /// </summary>
+    internal static int OwnerOf(World world, string house) => world.Buildings.Find(house)?.Owner ?? world.Fixtures.OwnerOf(house);
 }

@@ -764,8 +764,12 @@ type 1000 (VARIABLE) refuse a mod as taken by `BFrizz_Extra_Extensions` ([dialog
   house (`CityPrice`, in load order, null: not for sale; the building's panel shows it and the purchase takes it) and refuses taking one with a line
   for the player (`Refuse`, told how many other town houses the faction holds), asked wherever the [house cap](simulation.md#house-cap) is: bought
   from the city, bought or rented on the house market, an accepted offer, a claim. The city's buyback, property upkeep and which homes a town keeps
-  free for buyers go on with the engine's price; an operator's gift does not ask. A throw drops the rule from the next tick and is hashed. Engine
-  API of the KenshiMO fork, not in the original.
+  free for buyers go on with the engine's price; an operator's gift does not ask. `LandRadius` gives a held house land
+  (`BuildLand`): a circle round it where only its owner builds in the open, whatever town it stands in; of overlapping plots the nearest house's has
+  the ground. What stands there is the house's: it changes hands with it ([property transfer](simulation.md#property-transfer)), makes or joins no
+  outpost and does not decay. `BuildOnLandOnly` lets human factions build only there and in or on their own buildings, a campfire and a camp bed
+  aside. The server refuses, the ghost shows why, and build mode circles the player's own land. A throw drops the rule from the next tick and is
+  hashed. Engine API of the KenshiMO fork, not in the original.
 - **Engagements:** a registered system implementing `ICombatEngageFilter` (`Meitou.Simulation.Combat`) is asked `Allows(World, in EngageAsk)`
   whether a fighter may take on a target: the tick, attacker, target, `Kind`, whether the target is the player's pick (an attack order the
   player gave, or the current target such an order named) and whether the fight is a defence. `EngageKind.Start` is every fight start

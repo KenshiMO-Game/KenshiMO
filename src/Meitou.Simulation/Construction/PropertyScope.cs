@@ -7,7 +7,8 @@ namespace Meitou.Simulation.Construction;
 
 /// <summary>
 /// What one gift of a property moves (docs/simulation.md "Property transfer", <b>Engine</b>), found by membership and parent links, never by
-/// distance. A house: the town house and its rebuild site, and the sites standing in or on it (through <see cref="BuildSite.Parent"/> chains, the
+/// distance but for the land a mod's rule gives a house (<see cref="HouseLand.GoesWith"/>). A house: the town house and its rebuild site, and the
+/// sites standing in or on it (through <see cref="BuildSite.Parent"/> chains, the
 /// top one's <see cref="BuildSite.Container"/>: a turret mounted on it too). An
 /// outpost: every site of the owner whose own town, or its root building's (<see cref="BuildingRegistry.TownRoot"/>), is the outpost (walls, gates,
 /// farms, unfinished sites, furniture and fixtures), and the worked rocks that joined it. Only what the owner owns; never characters, squads,
@@ -214,29 +215,35 @@ internal sealed class PropertyScope
 
     /// <summary>
     /// Adds the sites of <paramref name="owner"/> standing in or on the building <paramref name="key"/> (their <see cref="BuildSite.Parent"/> chain
-    /// ends at it, or its top one is mounted on it), the building's own site among them.
+    /// ends at it, or its top one is mounted on it) or on its land, the building's own site among them.
     /// </summary>
     static void AddSubtree(World world, BuildingRegistry reg, PropertyScope scope, string key, int owner)
     {
         foreach (var site in reg.OwnedBy(owner))
         {
-            if (InBuilding(world, reg.TownRoot(site), key)) scope.Sites.Add(site);
+            if (BelongsTo(world, reg.TownRoot(site), key)) scope.Sites.Add(site);
         }
     }
 
     /// <summary>
-    /// The placed sites standing in or on the building <paramref name="key"/>, whoever owns them, without the building's own site.
+    /// The placed sites standing in or on the building <paramref name="key"/>, or on its land, whoever owns them, without the building's own site.
     /// </summary>
     internal static List<BuildSite> ContentsOf(World world, string key)
     {
         var contents = new List<BuildSite>();
         foreach (var site in world.Buildings.All)
         {
-            if (site.Id != key && site.LevelPlacement is null && InBuilding(world, world.Buildings.TownRoot(site), key)) contents.Add(site);
+            if (site.Id != key && site.LevelPlacement is null && BelongsTo(world, world.Buildings.TownRoot(site), key)) contents.Add(site);
         }
 
         return contents;
     }
+
+    /// <summary>
+    /// Whether root site <paramref name="root"/> changes hands with building <paramref name="key"/>: it stands in or on it, or on its land.
+    /// </summary>
+    static bool BelongsTo(World world, BuildSite root, string key) =>
+        InBuilding(world, root, key) || world.HouseRules.Land.GoesWith(world, root, key);
 
     /// <summary>
     /// Whether root site <paramref name="root"/> is, or stands in or on, building <paramref name="key"/> (directly by site id or full key, or by a

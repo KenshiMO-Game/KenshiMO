@@ -27,7 +27,8 @@ internal sealed class SeatViewCache(World world)
             : 0;
 
         _views.TryGetValue(seat.Id, out var kept);
-        var resolved = SeatView.OfOrKeep(seat, factionId, world.Players, world.Tick, departedJoined, kept, population?.Db);
+        var land = world.HouseRules.Land.ViewOf(world, seat.Faction.Index);
+        var resolved = SeatView.OfOrKeep(seat, factionId, world.Players, world.Tick, departedJoined, kept, population?.Db, land);
         if (ReferenceEquals(resolved, kept)) return kept!;
 
         return _views[seat.Id] = resolved;

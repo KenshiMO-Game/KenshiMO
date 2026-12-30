@@ -9,7 +9,8 @@ namespace Meitou.Game.Building;
 /// The town limits (docs/game/buildings-production.md "Town range ring"): with <see cref="PlayerInterface.ShowTownLimits"/> on, a white ground
 /// circle with a 20-unit tall fading gradient wall round the player's towns in build mode, round the town of the hovered town panel, and round
 /// every town near the camera while the level editor is open (as the original's editor circles its towns; the rest is Meitou's own). With it
-/// off, the red band while holding a building. With limits on, nearby foreign clan build limits appear in red. Nearby roads
+/// off, the red band while holding a building. With limits on, nearby foreign clan build limits appear in red. The land of the player's houses
+/// (<see cref="Simulation.Player.SeatView.Land"/>) has the white circle in build mode either way. Nearby roads
 /// (with red clearance strips when <c>--no-road-building</c> is active) are
 /// drawn whenever the player turns on the world-roads overlay (<see cref="PlayerInterface.ShowWorldRoads"/>), turns on build mode's Roads
 /// toggle (<see cref="BuildMode.ShowRoads"/>) while in build mode, or holds an exterior building under <c>--no-road-building</c>. Drawn by
@@ -100,7 +101,7 @@ sealed class TownRangeRing(GameHost host)
         var current = buildMode ? host.Player.Build.CurrentBuilding() : null;
         var target = host.Session.Camera.Current.Target;
         bool showLimits = host.Player.ShowTownLimits;
-        var limitTowns = showLimits ? LimitTowns(buildMode, target) : [];
+        (int Number, Vector3 Position, float Radius)[] limitTowns = [.. showLimits ? LimitTowns(buildMode, target) : [], .. OwnLand(buildMode)];
         var redTowns = RedTowns(current, target, buildMode);
 
         var roads = host.PopData?.Roads ?? host.Nav.Walkability.Roads;
@@ -172,6 +173,18 @@ sealed class TownRangeRing(GameHost host)
         if (hovered is not { Radius: > 0 } || (editor && hovered.Twin) || towns.Any(t => t.Number == hovered.Number)) return towns;
 
         return [.. towns, (hovered.Number, hovered.Position, hovered.Radius)];
+    }
+
+    /// <summary>
+    /// The land of the player's houses under the server's house rules, shown in build mode with the limits off too: nowhere else may it build.
+    /// Numbered apart from every town.
+    /// </summary>
+    IEnumerable<(int Number, Vector3 Position, float Radius)> OwnLand(bool buildMode)
+    {
+        var viewer = host.Session.CurrentSnapshot.Viewer;
+        if (!buildMode || viewer.Land is not { } land) return [];
+
+        return land.Plots.Where(p => p.Owner == viewer.Faction).Select((p, i) => (int.MinValue + i, p.Centre, p.Radius));
     }
 
     /// <summary>

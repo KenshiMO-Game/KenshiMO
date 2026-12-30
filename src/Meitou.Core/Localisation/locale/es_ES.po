@@ -17401,3 +17401,9 @@ msgstr "Publicar el encargo"
 
 msgid "You cannot have more orders open."
 msgstr "No puedes tener más encargos abiertos."
+
+msgid "You can only build on the land round a house you own."
+msgstr "Solo puedes construir en el terreno de una casa tuya."
+
+msgid "This land belongs to someone else's house."
+msgstr "Este terreno es de la casa de otro."

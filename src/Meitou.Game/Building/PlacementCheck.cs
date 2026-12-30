@@ -288,6 +288,11 @@ public sealed class PlacementServices
     /// Whether the server's <c>--no-road-building</c> rule blocks an exterior building at the X/Z point. Null when roads are unrestricted.
     /// </summary>
     public Func<Vector2, bool>? RoadBlocked { get; init; }
+    /// <summary>
+    /// Where the player's faction may build under the server's house rules (<see cref="Simulation.Player.SeatView.Land"/>; null: they say nothing),
+    /// and that faction.
+    /// </summary>
+    public Func<(BuildLand? Land, int Faction)> Land { get; init; } = () => (null, -1);
 }
 
 /// <summary>
@@ -336,6 +341,10 @@ public sealed record PlacementQuery(
     /// The carrier whose open floor the ghost stands on (docs/modding.md "Carriers"), or null.
     /// </summary>
     public Simulation.Carriers.CarrierId? Carrier { get; init; }
+    /// <summary>
+    /// Whether the ghost stands in or on a building of the player's: a finished site's floor or node, or a town house it owns.
+    /// </summary>
+    internal bool InOwnBuilding => On is { Level: null } or { Owned: true } || SnappedOn is { IsLevel: false } or { Owned: true };
     /// <summary>
     /// The ghost took its <c>snaps to</c> target's place and turn: like a wall piece, it is judged by its own pitch, not by the ground's margins.
     /// </summary>
@@ -463,12 +472,12 @@ public static class PlacementCheck
     public static PlacementFailure Evaluate(PlacementQuery q) => Evaluate(q, out _);
 
     /// <summary>
-    /// Whether <paramref name="failure"/> keeps the ghost from standing: any reason but None, unless a mod's rule lifts it (never the town or road
-    /// block).
+    /// Whether <paramref name="failure"/> keeps the ghost from standing: any reason but None, unless a mod's rule lifts it (never the town, land or
+    /// road block).
     /// </summary>
     static bool Refused(PlacementQuery q, PlacementFailure failure) =>
         failure != PlacementFailure.None
-        && (failure is PlacementFailure.TooCloseToTown or PlacementFailure.TooCloseToRoad
+        && (failure is PlacementFailure.TooCloseToTown or PlacementFailure.TooCloseToRoad or PlacementFailure.NoLand or PlacementFailure.OthersLand
             || q.Services.Waive is not { } waive
             || !waive(q, failure));
 
@@ -489,7 +498,7 @@ public static class PlacementCheck
             || q.SnappedOn is { IsLevel: false }
             || q.SnappedOn is { IsLevel: true } sn && PlacementRules.MayBuildIn(b, sn.Owned, sn.Destroyed, sn.OwnerNotReal);
         // A carrier's floor is the player's own wherever it stands (Meitou): no town's ground.
-        var town = q.Carrier is null ? PlacementRules.TownBlock(b, at, q.Towns, q.PlayerFactionId, mayBuildIn) : PlacementFailure.None;
+        var town = q.Carrier is null ? LandOrTownBlock(q, at, mayBuildIn) : PlacementFailure.None;
         if (Refused(q, town)) return town;
 
         if (q.Carrier is null && PlacementRules.BlocksRoad(b, mayBuildIn) && q.Services.RoadBlocked?.Invoke(at) == true)
@@ -532,6 +541,20 @@ public static class PlacementCheck
 
         var slope = SlopeBlock(q, b, at, parent);
         return Refused(q, slope) ? slope : PlacementFailure.None;
+    }
+
+    /// <summary>
+    /// The land's reason (<see cref="BuildLand.Block"/>, the server's house rules), else the town's; no town keeps an owner off its house's land.
+    /// </summary>
+    static PlacementFailure LandOrTownBlock(PlacementQuery q, Vector2 at, bool mayBuildIn)
+    {
+        if (q.Services.Land() is var (land, faction) && land is not null)
+        {
+            var refused = land.Block(q.Building, at, faction, q.InOwnBuilding);
+            if (refused != PlacementFailure.None || land.IsOwn(at, faction)) return refused;
+        }
+
+        return PlacementRules.TownBlock(q.Building, at, q.Towns, q.PlayerFactionId, mayBuildIn);
     }
 
     /// <summary>

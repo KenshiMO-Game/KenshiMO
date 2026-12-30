@@ -9,16 +9,6 @@ namespace Meitou.Simulation.Construction;
 static class SiteLifetime
 {
     /// <summary>
-    /// BUILDING record id of the Campfire.
-    /// </summary>
-    internal const string CampfireRecord = "16848-nodes_otto1.mod";
-
-    /// <summary>
-    /// BUILDING record id of the Camp Bed.
-    /// </summary>
-    internal const string CampBedRecord = "16845-nodes_otto1.mod";
-
-    /// <summary>
     /// The <c>building category</c> value for camping structures.
     /// </summary>
     internal const string CampingCategory = "CAMPING";
@@ -41,7 +31,7 @@ static class SiteLifetime
     /// <summary>
     /// Whether <paramref name="record"/> is a temporary camp structure (Campfire or Camp Bed).
     /// </summary>
-    internal static bool IsTemporaryCamp(string record) => record is CampfireRecord or CampBedRecord;
+    internal static bool IsTemporaryCamp(string record) => BuildingBuildData.IsTemporaryCamp(record);
 
     /// <summary>
     /// Whether a building blueprint is the kind that decays after <see cref="DecayGameHours"/> in-game hours when placed standalone outside any
@@ -87,7 +77,7 @@ static class SiteLifetime
         if (site.LevelPlacement is not null || site.TownBuilt || site.WallParent is not null) return default;
         if (site.Carried is not null || site.Hibernated) return new(site.ExpiryUnixSeconds, site.ExpiryGameHours, false);
 
-        bool oneOff = IsOneOffFurniture(site, data);
+        bool oneOff = IsOneOffFurniture(site, data) && !world.HouseRules.Land.Holds(world, site);
         if (!oneOff && !site.Complete && (site.Progress > 0 || site.Deliverable > 0)) return default;
         if (world.Players.Of(site.Owner) is not { } faction) return default;
 

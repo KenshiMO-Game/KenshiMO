@@ -1,3 +1,5 @@
+using Meitou.Data.Gameplay.Construction;
+
 namespace Meitou.Simulation.Player;
 
 /// <summary>
@@ -223,6 +225,11 @@ public sealed record SeatView
     public SeatStore? Board { get; init; }
 
     /// <summary>
+    /// Where the viewer's faction may build under the server's house rules (<see cref="Construction.HouseLand"/>); null when they say nothing.
+    /// </summary>
+    public BuildLand? Land { get; init; }
+
+    /// <summary>
     /// Pending coalition invitations addressed to the viewer's faction.
     /// </summary>
     public IReadOnlyList<Factions.CoalitionInviteView> CoalitionInvites { get; init; } = [];
@@ -264,7 +271,7 @@ public sealed record SeatView
     /// <see cref="SeatView"/> record allocations and <c>with</c> copies.
     /// </summary>
     internal static SeatView OfOrKeep(PlayerSeat seat, string factionId, PlayerRoster roster, long tick, int departedJoined,
-        SeatView? kept, Meitou.Data.GameDatabase? db = null)
+        SeatView? kept, Meitou.Data.GameDatabase? db = null, BuildLand? land = null)
     {
         var faction = seat.Faction;
         var invites = roster.Invites.Involving(seat.Id);
@@ -306,6 +313,7 @@ public sealed record SeatView
                 && ReferenceEquals(kept.Menus, seat.Menus)
                 && ReferenceEquals(kept.Store, seat.Store)
                 && ReferenceEquals(kept.Board, seat.Board)
+                && ReferenceEquals(kept.Land, land)
                 && kept.NoPlayerShops == roster.Exchange.Disabled
                 && EqualityComparer<Trading.ExchangeView?>.Default.Equals(kept.Exchange, exchange)
                 && propEq
@@ -370,6 +378,7 @@ public sealed record SeatView
             Menus = seat.Menus,
             Store = seat.Store,
             Board = seat.Board,
+            Land = land,
             NoPlayerShops = roster.Exchange.Disabled,
             Exchange = exchange,
             PropertyOffers = propertyOffers,

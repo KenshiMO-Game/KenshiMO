@@ -17363,3 +17363,9 @@ msgstr "依頼を貼り出す"
 
 msgid "You cannot have more orders open."
 msgstr "これ以上依頼を出せません。"
+
+msgid "You can only build on the land round a house you own."
+msgstr "建築できるのは、所有する家の周囲の土地だけです。"
+
+msgid "This land belongs to someone else's house."
+msgstr "この土地は他人の家のものです。"

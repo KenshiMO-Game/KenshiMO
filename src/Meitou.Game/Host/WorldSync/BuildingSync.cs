@@ -817,6 +817,7 @@ sealed class BuildingSync(GameHost host)
             Refuse = host.Modding.Mods is { HasPlacementRules: true } refusers ? q => refusers.RefusePlacement(Ask(q)) : null,
             RoadBlocked = at => host.Session.CurrentSnapshot.Rules.NoRoadBuilding
                 && host.PopData?.Roads?.TooCloseToRoad(at, PlacementRules.RoadBlockMargin) == true,
+            Land = () => (host.Session.CurrentSnapshot.Viewer.Land, host.Session.CurrentSnapshot.Viewer.Faction),
         };
     }
 

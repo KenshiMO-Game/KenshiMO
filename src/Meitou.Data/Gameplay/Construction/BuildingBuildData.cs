@@ -19,6 +19,22 @@ public sealed record BuildingBuildData
     public const string BuildingMaterialsItem = "580-gamedata.base";
 
     /// <summary>
+    /// BUILDING record id of the Campfire.
+    /// </summary>
+    public const string CampfireRecord = "16848-nodes_otto1.mod";
+
+    /// <summary>
+    /// BUILDING record id of the Camp Bed.
+    /// </summary>
+    public const string CampBedRecord = "16845-nodes_otto1.mod";
+
+    /// <summary>
+    /// Whether <paramref name="record"/> is a temporary camp structure (Campfire or Camp Bed). By id: a server's language translates
+    /// <see cref="Category"/>.
+    /// </summary>
+    public static bool IsTemporaryCamp(string record) => record is CampfireRecord or CampBedRecord;
+
+    /// <summary>
     /// The BUILDING's string id.
     /// </summary>
     public required string Id { get; init; }
