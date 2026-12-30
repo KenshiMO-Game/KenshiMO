@@ -7,7 +7,7 @@
   "towns": [
     { "name": "Blister Hill", "note": "Holy capital", "x": -37262, "z": -43587, "safeMeters": 900 },
     { "name": "Stack", "note": "Holy Nation", "x": -56047, "z": -13188, "safeMeters": 700, "start": true, "noteLeft": true },
-    { "name": "The Hub", "note": "No man's land", "x": -50979, "z": 2932, "safeMeters": 250, "start": true },
+    { "name": "The Hub", "note": "No man's land", "x": -50979, "z": 2932, "safeMeters": 250, "start": true, "noteUp": true },
     { "name": "Squin", "note": "Shek Kingdom", "x": -62461, "z": 16347, "safeMeters": 700, "start": true, "noteLeft": true, "noteUp": true },
     { "name": "Admag", "note": "Shek capital", "x": -89275, "z": 15301, "safeMeters": 900, "noteUp": true }
   ],
