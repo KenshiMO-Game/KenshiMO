@@ -17155,8 +17155,8 @@ msgstr "Заберите в том городе, где предмет лежи�
 msgid "My sales"
 msgstr "Мои продажи"
 
-msgid "This market needs the Meitou UI style. Choose it in Settings."
-msgstr "Этому рынку нужен стиль интерфейса Meitou. Выберите его в настройках."
+msgid "This screen needs the Meitou UI style. Choose it in Settings."
+msgstr "Для этого экрана нужен стиль интерфейса Meitou. Выберите его в настройках."
 
 msgid "As in Kenshi"
 msgstr "Как в Kenshi"
@@ -17349,3 +17349,33 @@ msgstr "вид"
 
 msgid "the save"
 msgstr "сохранение"
+
+msgid "Contracts"
+msgstr "Контракты"
+
+msgid "My contracts"
+msgstr "Мои контракты"
+
+msgid "Ask for goods"
+msgstr "Заказать товар"
+
+msgid "You have taken no contracts."
+msgstr "У вас нет взятых контрактов."
+
+msgid "No contracts right now."
+msgstr "Сейчас контрактов нет."
+
+msgid "Choose one from the list"
+msgstr "Выберите из списка"
+
+msgid "Set aside now"
+msgstr "Откладывается сейчас"
+
+msgid "Back if nobody delivers"
+msgstr "Вернётся, если не привезут"
+
+msgid "Post the order"
+msgstr "Разместить заказ"
+
+msgid "You cannot have more orders open."
+msgstr "Больше заказов открыть нельзя."

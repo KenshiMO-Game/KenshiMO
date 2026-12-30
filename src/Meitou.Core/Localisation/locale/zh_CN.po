@@ -17937,8 +17937,8 @@ msgstr "请到物品所在的城镇取回。"
 msgid "My sales"
 msgstr "我的出售"
 
-msgid "This market needs the Meitou UI style. Choose it in Settings."
-msgstr "此市场需要 Meitou 界面风格,请在设置中选择。"
+msgid "This screen needs the Meitou UI style. Choose it in Settings."
+msgstr "此界面需要 Meitou UI 风格。请在设置中选择。"
 
 msgid "As in Kenshi"
 msgstr "与 Kenshi 相同"
@@ -18131,3 +18131,33 @@ msgstr "视野"
 
 msgid "the save"
 msgstr "存档"
+
+msgid "Contracts"
+msgstr "合同"
+
+msgid "My contracts"
+msgstr "我的合同"
+
+msgid "Ask for goods"
+msgstr "求购物品"
+
+msgid "You have taken no contracts."
+msgstr "你没有接受任何合同。"
+
+msgid "No contracts right now."
+msgstr "目前没有合同。"
+
+msgid "Choose one from the list"
+msgstr "从列表中选择一项"
+
+msgid "Set aside now"
+msgstr "现在预存"
+
+msgid "Back if nobody delivers"
+msgstr "无人交货时退还"
+
+msgid "Post the order"
+msgstr "发布求购"
+
+msgid "You cannot have more orders open."
+msgstr "无法再发布更多求购。"

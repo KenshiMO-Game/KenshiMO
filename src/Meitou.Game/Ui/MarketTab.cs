@@ -97,6 +97,7 @@ sealed class MarketTab(PlayerInterface player)
     {
         AddTab();
         KeepSelection(player);
+        ContractsTab.KeepSelection(player);
         if (!Available(player.Session.CurrentSnapshot)) b.Hidden.Add(TabName);
     }
 

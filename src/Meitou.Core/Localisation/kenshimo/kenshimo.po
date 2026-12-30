@@ -281,3 +281,183 @@ msgstr "Squin: Shek Kingdom"
 
 msgid "Stack: Nación Sagrada (ataca a colmena y esqueletos)"
 msgstr "Stack: Holy Nation (attacks hivers and skeletons)"
+
+msgid "Contratos"
+msgstr "Contracts"
+
+msgid "Contratos de {1}"
+msgstr "Contracts in {1}"
+
+msgid "Hay tablón de contratos en {1}."
+msgstr "There are contract boards in {1}."
+
+msgid "Caza"
+msgstr "Hunt"
+
+msgid "Captura"
+msgstr "Capture"
+
+msgid "Entrega"
+msgstr "Delivery"
+
+msgid "Encargo"
+msgstr "Order"
+
+msgid "Banda de {1}: {2}"
+msgstr "Band of {1}: {2}"
+
+msgid "Llevar {1}"
+msgstr "Deliver {1}"
+
+msgid "Una banda grande cerca de {1}. Mejor en grupo. Derríbalos a todos: cada uno cuenta en cuanto cae, muerto o no. Cobráis a partes iguales quienes los hayáis golpeado."
+msgstr "A large band near {1}. Better in a group. Take all of them down: each one counts as soon as they fall, dead or not. Everyone who hit them gets an equal share."
+
+msgid "Una banda pequeña cerca de {1}. Derríbalos a todos: cada uno cuenta en cuanto cae, muerto o no. Si vas en grupo, cobráis a partes iguales quienes los hayáis golpeado."
+msgstr "A small band near {1}. Take all of them down: each one counts as soon as they fall, dead or not. In a group, everyone who hit them gets an equal share."
+
+msgid "Anda cerca de {1} con {2} más. Déjalo inconsciente, cárgalo y mételo en la celda de una comisaría. Lo quieren vivo: si muere, no hay paga."
+msgstr "Last seen near {1} with {2} more. Knock them out, carry them and put them in a cell of a police station. They are wanted alive: no pay if they die."
+
+msgid "Te damos la carga aquí. Llévala al tablón de {1}. Dejas {2,num} cats de fianza: vuelven al entregarla y se pierden si no llega."
+msgstr "You get the goods here. Take them to the board in {1}. You leave a deposit of {2,num} cats: it comes back when you deliver and is lost if they never arrive."
+
+msgid "Lo pide otro jugador, y ya lo ha pagado. Entrega aquí lo que lleves suelto y cobras al momento. No vale lo usado ni lo robado."
+msgstr "Another player asks for it and has already paid. Hand in what you carry here and you are paid at once. Used and stolen goods do not count."
+
+msgid "{1}, {2} min"
+msgstr "{1}, {2} min"
+
+msgid "{1} min"
+msgstr "{1} min"
+
+msgid "quedan {1}"
+msgstr "{1} left"
+
+msgid "{1}, han caído {2}, quedan {3}"
+msgstr "{1}, {2} down, {3} left"
+
+msgid "{1}, completo"
+msgstr "{1}, complete"
+
+msgid "{1}, faltan {2} de {3}, quedan {4}"
+msgstr "{1}, {2} of {3} missing, {4} left"
+
+msgid "Te lo guardan en {1}. Recógelo allí."
+msgstr "It is kept for you in {1}. Collect it there."
+
+msgid "Si lo retiras, vuelve la paga de lo que falta menos el {1} %."
+msgstr "If you withdraw it, the pay for what is missing comes back, less {1}%."
+
+msgid "Entregar"
+msgstr "Deliver"
+
+msgid "Abandonar"
+msgstr "Abandon"
+
+msgid "Recoger"
+msgstr "Collect"
+
+msgid "Retirar"
+msgstr "Withdraw"
+
+msgid "No puedes tener más de {1} contratos a la vez."
+msgstr "You cannot have more than {1} contracts at a time."
+
+msgid "Con ese pasarías de {1,num} cats, lo más que se gana en un día con contratos. Mañana, más."
+msgstr "That one would take you past {1,num} cats, the most contracts pay in a day. More tomorrow."
+
+msgid "No te llega para la fianza: son {1,num} cats."
+msgstr "You cannot afford the deposit: it is {1,num} cats."
+
+msgid "Ese contrato ya no está."
+msgstr "That contract is gone."
+
+msgid "Ahora mismo no se puede. Prueba con otro."
+msgstr "That is not possible right now. Try another one."
+
+msgid "Contrato cogido. {1}: {2}. Está marcado en tu mapa y tienes {3} min."
+msgstr "Contract taken. {1}: {2}. It is marked on your map and you have {3} min."
+
+msgid "{1} coge un contrato. {2}: {3}. Está marcado en tu mapa."
+msgstr "{1} takes a contract. {2}: {3}. It is marked on your map."
+
+msgid "A {1} no le cabe la carga: {2}. Haz sitio y vuelve."
+msgstr "{1} has no room for the goods: {2}. Make room and come back."
+
+msgid "{1} lleva {2} de {3}. Tiene que estar todo."
+msgstr "{1} carries {2} of {3}. All of it must be there."
+
+msgid "Si lo abandonas pierdes {1,num} cats de fianza. Pulsa otra vez para confirmarlo."
+msgstr "If you abandon it you lose the deposit of {1,num} cats. Press again to confirm."
+
+msgid "Pulsa otra vez para abandonarlo."
+msgstr "Press again to abandon it."
+
+msgid "Has abandonado el contrato."
+msgstr "You abandoned the contract."
+
+msgid "Contrato cumplido. {1}: {2}. Cobras {3,num} cats."
+msgstr "Contract complete. {1}: {2}. You are paid {3,num} cats."
+
+msgid "Contrato cumplido. {1}: {2}. Cobras {3,num} cats. Has llegado al tope del día."
+msgstr "Contract complete. {1}: {2}. You are paid {3,num} cats. You have reached the day's limit."
+
+msgid "Contrato cumplido. {1}: {2}. Cobras {3,num} cats. Te devuelven {4,num} cats de fianza."
+msgstr "Contract complete. {1}: {2}. You are paid {3,num} cats. Your deposit of {4,num} cats comes back."
+
+msgid "Contrato cumplido. {1}: {2}. Cobras {3,num} cats. Te devuelven {4,num} cats de fianza. Has llegado al tope del día."
+msgstr "Contract complete. {1}: {2}. You are paid {3,num} cats. Your deposit of {4,num} cats comes back. You have reached the day's limit."
+
+msgid "Contrato cumplido. {1}: {2}. Cobran quienes han luchado."
+msgstr "Contract complete. {1}: {2}. Those who fought are paid."
+
+msgid "Contrato perdido. {1}: {2}. {3}"
+msgstr "Contract lost. {1}: {2}. {3}"
+
+msgid "Se acabó el plazo."
+msgstr "Time ran out."
+
+msgid "Otros han acabado con la banda."
+msgstr "Others finished the band."
+
+msgid "Se le ha perdido la pista."
+msgstr "The trail has gone cold."
+
+msgid "Lo querían vivo."
+msgstr "They were wanted alive."
+
+msgid "Es de un contrato: se paga cuando esté en la celda."
+msgstr "This is for a contract: it pays once they are in the cell."
+
+msgid "No puedes tener más de {1} encargos a la vez."
+msgstr "You cannot have more than {1} orders at a time."
+
+msgid "Encargas {1} en {2}. Se apartan {3,num} cats."
+msgstr "You order {1} in {2}. {3,num} cats are set aside."
+
+msgid "{1} no lleva {2} para entregar."
+msgstr "{1} carries no {2} to deliver."
+
+msgid "Ese encargo ya no está."
+msgstr "That order is gone."
+
+msgid "Entregas {1} y cobras {2,num} cats."
+msgstr "You deliver {1} and are paid {2,num} cats."
+
+msgid "Han entregado {1} de tu encargo. Recógelo en {2}."
+msgstr "{1} has been delivered for your order. Collect it in {2}."
+
+msgid "Retiras el encargo de {1}: vuelven {2,num} cats."
+msgstr "You withdraw the order for {1}: {2,num} cats come back."
+
+msgid "Te lo guardan en {1}."
+msgstr "It is kept for you in {1}."
+
+msgid "Contratos de {1}: nadie recogió {2} y se ha perdido."
+msgstr "Contracts in {1}: nobody collected {2} and it is lost."
+
+msgid "Tu encargo de {1} en {2} ha caducado: vuelven {3,num} cats."
+msgstr "Your order for {1} in {2} has expired: {3,num} cats come back."
+
+msgid "Contrato: {1}"
+msgstr "Contract: {1}"

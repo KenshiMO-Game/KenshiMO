@@ -206,6 +206,7 @@ print one line every 5 s (seated, refused, closed, frames, KB/s a bot, failed fr
 | `prospect` | `prospect` |
 | `putdown` | `putdown` |
 | `cage` | `cage` (take whom they carry to the nearest free cage) |
+| `stealth-ko` | `stealth-ko <id>` (knock a standing character out from behind; `stance sneak on` first) |
 | `getout` | `getout` (a prisoner leaves its unlocked cage) |
 | `spar` | `spar <id>\|accept` (challenge another clan's fighter, or take its challenge) |
 | `coalition` | `coalition create <name>\|invite <character id>\|accept\|leave` |
@@ -258,6 +259,8 @@ print one line every 5 s (seated, refused, closed, frames, KB/s a bot, failed fr
 | `trade` | `trade \| trade open <trader id> \| trade buy\|sell <item name> [n] \| trade close` |
 | `ui-click` | `ui-click <label\|index> \| ui-click [--id <widgetId>] [--label <text>] [--screen <name>] [--index <n>]` |
 | `store` | `store look \| buy <row> <count> \| sell <row> <count> <price> \| back <row> <count>` (the server's store; answers with it as it was before) |
+| `board` | as `store` (the server's board of contracts: `buy` takes a job or delivers, `sell` asks for goods, `back` hands in, collects or gives up) |
+| `map-pins` | `map-pins` (the pins the player's map shows; the server's own marks have negative ids) |
 | `escape` | `escape`: presses Escape in the interface |
 | `type` | `type [--open] <text>`: into the interface field being edited, then Enter (not with `--open`: a Meitou message box takes the text a frame later, so click its button) |
 | `ui-open` | `ui-open settings[:<page>]` or `ui-open hub` / `ui-open titles` (Clans contribution dialog or titles menu and private status) or `ui-open <menu or store command>` (what the server offers) |

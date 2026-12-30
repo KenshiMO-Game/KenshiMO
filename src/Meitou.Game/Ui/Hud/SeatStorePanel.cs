@@ -10,9 +10,10 @@ namespace Meitou.Game.Ui.Hud;
 
 /// <summary>
 /// The store the server runs for the player (<see cref="SeatStore"/>), inside the overview's Market tab: a searchable list of what is for sale, carried
-/// or put up on the left, and on the right the chosen item with the amount, a price the player writes and what it pays or gets.
+/// or put up on the left, and on the right the chosen item with the amount, a price the player writes and what it pays or gets. With
+/// <paramref name="board"/> it is the player's board, in the Contracts tab: jobs to take, goods to ask for, and what the player has going.
 /// </summary>
-internal sealed class SeatStorePanel
+internal sealed class SeatStorePanel(bool board)
 {
     #region State
 
@@ -50,7 +51,39 @@ internal sealed class SeatStorePanel
 
     long _looked;
 
+    /// <summary>
+    /// The store as the server sent it and as it shows.
+    /// </summary>
+    SeatStore? _offered, _shown;
+
+    /// <summary>
+    /// Whether the board's list of goods to ask for shows.
+    /// </summary>
+    bool Asking => board && _mode == SeatStoreAction.Sell;
+
     #endregion
+
+    /// <summary>
+    /// The server's store with its texts in the player's language, made again when the server sends another.
+    /// </summary>
+    internal SeatStore? Shown(SeatStore? store)
+    {
+        if (store is null || (ReferenceEquals(store, _offered) && ServerTexts.Of(store.Title) == _shown!.Title)) return store is null ? null : _shown;
+
+        _offered = store;
+        static SeatStoreRow[] Rows(IReadOnlyList<SeatStoreRow> rows) => [.. rows.Select(r => r with
+        {
+            Name = ServerTexts.Of(r.Name), Note = ServerTexts.Of(r.Note), Kind = ServerTexts.Of(r.Kind), About = ServerTexts.Of(r.About),
+            Button = ServerTexts.Of(r.Button), Item = r.Item is { } item ? item with { Name = ServerTexts.Of(item.Name) } : null,
+        })];
+        var carried = Rows(store.Carried);
+        return _shown = store with
+        {
+            Title = ServerTexts.Of(store.Title), Closed = ServerTexts.Of(store.Closed), Reply = ServerTexts.Of(store.Reply),
+            Goods = Rows(store.Goods), Carried = board ? [.. carried.OrderBy(r => r.Name, StringComparer.CurrentCultureIgnoreCase)] : carried,
+            Mine = Rows(store.Mine),
+        };
+    }
 
     /// <summary>
     /// Draws the store inside <paramref name="r"/> and keeps telling the server the player looks at it.
@@ -77,7 +110,7 @@ internal sealed class SeatStorePanel
         float detailW = MathF.Round(Math.Clamp(r.Width * 0.36f, 300f * s, 400f * s));
         var rows = Rows(store);
         var chosen = rows.FirstOrDefault(x => x.Id == _chosen);
-        DrawList(canvas, player, rows, new(r.X, top, r.Width - detailW - gap, h), s);
+        DrawList(canvas, player, store, rows, new(r.X, top, r.Width - detailW - gap, h), s);
         DrawDetail(canvas, player, store, chosen, new(r.X + r.Width - detailW, top, detailW, h), s);
     }
 
@@ -98,13 +131,14 @@ internal sealed class SeatStorePanel
     /// </summary>
     void DrawBar(KitCanvas canvas, PlayerInterface player, SeatStore store, UiRect r, float s)
     {
+        string mine = board ? Loc.Tr("My contracts") : Loc.Tr("My sales");
         (SeatStoreAction Mode, string Label)[] modes =
         [
-            (SeatStoreAction.Buy, Loc.Tr("Buy")),
-            (SeatStoreAction.Sell, Loc.Tr("Sell")),
-            (SeatStoreAction.TakeBack, Loc.Tr("My sales") + (store.Mine.Count > 0 ? $" ({store.Mine.Count})" : "")),
+            (SeatStoreAction.Buy, board ? Loc.Tr("Contracts") : Loc.Tr("Buy")),
+            (SeatStoreAction.Sell, board ? Loc.Tr("Ask for goods") : Loc.Tr("Sell")),
+            (SeatStoreAction.TakeBack, mine + (store.Mine.Count > 0 ? $" ({store.Mine.Count})" : "")),
         ];
-        float w = 130f * s, x = r.X;
+        float w = (board ? 158f : 130f) * s, x = r.X;
         for (int i = 0; i < modes.Length; i++, x += w + 6f * s)
         {
             if (canvas.ForgedButton(KitMotion.Id(BaseId + 1u, i), new(x, r.Y, w, r.Height), modes[i].Label, selected: _mode == modes[i].Mode))
@@ -122,21 +156,17 @@ internal sealed class SeatStorePanel
     /// <summary>
     /// The scrolling list; a click on a row chooses it.
     /// </summary>
-    void DrawList(KitCanvas canvas, PlayerInterface player, IReadOnlyList<SeatStoreRow> all, UiRect r, float s)
+    void DrawList(KitCanvas canvas, PlayerInterface player, SeatStore store, IReadOnlyList<SeatStoreRow> all, UiRect r, float s)
     {
         MeitouPanelHelpers.DrawWarmWell(canvas, r, 4f);
         string needle = _search.Trim();
-        List<SeatStoreRow> rows = [.. all.Where(x => needle.Length == 0 || x.Name.Contains(needle, StringComparison.OrdinalIgnoreCase))];
+        List<SeatStoreRow> rows = [.. all.Where(x => needle.Length == 0 || x.Name.Contains(needle, StringComparison.OrdinalIgnoreCase)
+            || x.Kind.Contains(needle, StringComparison.OrdinalIgnoreCase))];
         float pad = 8f * s, rowH = 38f * s;
         var inner = new UiRect(r.X + pad, r.Y + pad, r.Width - pad * 2f - 10f * s, MathF.Max(10f, r.Height - pad * 2f));
         if (rows.Count == 0)
         {
-            string empty = needle.Length > 0 && all.Count > 0 ? Loc.Tr("No matching items.") : _mode switch
-            {
-                SeatStoreAction.Sell => Loc.Tr("You carry nothing you can sell. What you wear and stolen goods do not count."),
-                SeatStoreAction.TakeBack => Loc.Tr("You have nothing for sale."),
-                _ => Loc.Tr("Nothing for sale."),
-            };
+            string empty = needle.Length > 0 && all.Count > 0 ? Loc.Tr("No matching items.") : Empty(store);
             canvas.Renderer.DrawText(canvas.Renderer.FitText(empty, inner.Width, 12.5f * s), inner.X + 4f * s, inner.Y + 8f * s, 12.5f * s, canvas.Tokens.GreyedBright);
             return;
         }
@@ -158,7 +188,19 @@ internal sealed class SeatStorePanel
     }
 
     /// <summary>
-    /// One row: icon, name, units, remark and price.
+    /// What the mode's list says when it has nothing.
+    /// </summary>
+    string Empty(SeatStore store) => _mode switch
+    {
+        SeatStoreAction.TakeBack when board => Loc.Tr("You have taken no contracts."),
+        _ when board => store.Closed.Length > 0 ? "" : Loc.Tr("No contracts right now."),   // elsewhere the line above says where to go
+        SeatStoreAction.Sell => Loc.Tr("You carry nothing you can sell. What you wear and stolen goods do not count."),
+        SeatStoreAction.TakeBack => Loc.Tr("You have nothing for sale."),
+        _ => Loc.Tr("Nothing for sale."),
+    };
+
+    /// <summary>
+    /// One row: icon (or its kind, when it has one), name, units, remark and price.
     /// </summary>
     void DrawRow(KitCanvas canvas, PlayerInterface player, SeatStoreRow row, UiRect rowR, int index, UiRect view, float s)
     {
@@ -173,8 +215,10 @@ internal sealed class SeatStorePanel
         if (clicked) (_chosen, _count, _price) = (row.Id, _mode == SeatStoreAction.TakeBack ? row.Count : 1, row.Price);
 
         float icon = 28f * s, px = 13f * s;
-        DrawIcon(canvas, player, row, new(rowR.X + 4f * s, rowR.Y + (rowR.Height - icon) * 0.5f, icon, icon), s);
-        float x = rowR.X + icon + 14f * s, ty = rowR.Y + (rowR.Height - canvas.Renderer.LineHeight(px)) * 0.5f;
+        float x = rowR.X + icon + 14f * s;
+        if (row.Kind.Length == 0) DrawIcon(canvas, player, row, new(rowR.X + 4f * s, rowR.Y + (rowR.Height - icon) * 0.5f, icon, icon), s);
+        else x = DrawKind(canvas, row.Kind, new(rowR.X + 4f * s, rowR.Y + (rowR.Height - 20f * s) * 0.5f, 78f * s, 20f * s), s) + 12f * s;
+        float ty = rowR.Y + (rowR.Height - canvas.Renderer.LineHeight(px)) * 0.5f;
         string price = Loc.Tr("{1,num} cats", row.Price);
         float priceW = canvas.Renderer.MeasureText(price, px), priceX = rowR.X + rowR.Width - 6f * s - priceW;
         canvas.Renderer.DrawText(price, priceX, ty, px, canvas.Tokens.Good);
@@ -187,9 +231,20 @@ internal sealed class SeatStorePanel
             right -= 12f * s;
         }
 
-        string name = row.Count > 1 ? $"{row.Name}  x{row.Count}" : row.Name;
+        string name = row.Count > 1 && !Asking ? $"{row.Name}  x{row.Count}" : row.Name;
         canvas.Renderer.DrawText(canvas.Renderer.FitText(name, MathF.Max(20f, right - x), px), x, ty, px, NameColour(canvas, row));
         canvas.Input.SetItemTooltip(hit, row.Name, row.Item);
+    }
+
+    /// <summary>
+    /// A row's kind as a small plate; returns its right edge.
+    /// </summary>
+    static float DrawKind(KitCanvas canvas, string kind, UiRect box, float s)
+    {
+        float px = 10.5f * s;
+        canvas.Renderer.Rect(box, canvas.Tokens.Brass with { W = 0.16f }, 3f * s, canvas.Tokens.BrassLight with { W = 0.4f }, 1f);
+        canvas.DrawCenteredText(canvas.Renderer.FitText(kind, box.Width - 8f * s, px), box, px, canvas.Tokens.BrassLight);
+        return box.X + box.Width;
     }
 
     static Vector4 NameColour(KitCanvas canvas, SeatStoreRow row) => row.Grade >= 0 ? MeitouInventoryWindows.ItemQualityColour(row.Grade) : canvas.Tokens.Main;
@@ -223,85 +278,130 @@ internal sealed class SeatStorePanel
 
         if (row is null)
         {
-            canvas.DrawCenteredText(Loc.Tr("Choose an item from the list"), new(r.X, r.Y, r.Width, 80f * s), 12.5f * s, canvas.Tokens.GreyedBright);
+            string choose = board ? Loc.Tr("Choose one from the list") : Loc.Tr("Choose an item from the list");
+            canvas.DrawCenteredText(choose, new(r.X, r.Y, r.Width, 80f * s), 12.5f * s, canvas.Tokens.GreyedBright);
             return;
         }
 
-        float icon = 60f * s;
-        DrawIcon(canvas, player, row, new(x, y, icon, icon), s);
-        float px = 15f * s;
-        canvas.Renderer.DrawText(canvas.Renderer.FitText(row.Name, w - icon - 12f * s, px), x + icon + 12f * s, y + 6f * s, px, NameColour(canvas, row));
-        string about = _mode switch
-        {
-            SeatStoreAction.Sell => Loc.Tr("Worth {1,num} cats", row.Price),
-            _ => row.Count > 1 ? Loc.Tr("{1,num} cats each", row.Price) : Loc.Tr("{1,num} cats", row.Price),
-        };
-        canvas.Renderer.DrawText(about, x + icon + 12f * s, y + 32f * s, 12.5f * s, canvas.Tokens.Good);
-        canvas.Input.SetItemTooltip(new(x, y, w, icon), row.Name, row.Item);
-        y += icon + 16f * s;
-
-        float line = 30f * s;
-        _count = Math.Clamp(_count, 1, row.Count);
-        if (row.Count > 1)
-        {
-            float btn = 74f * s;
-            _count = NumberField(canvas, KitMotion.Id(BaseId + 5u), new(x, y, w - (btn + 6f * s), line), Loc.Tr("Quantity"), _count, s);
-            if (canvas.ForgedButton(KitMotion.Id(BaseId + 6u), new(x + w - btn, y, btn, line), Loc.Tr("All") + $" ({row.Count})", fontSize: 11f, uppercase: false))
-                _count = row.Count;
-            _count = Math.Clamp(_count, 1, row.Count);
-            y += line + 10f * s;
-        }
-
-        if (_mode == SeatStoreAction.Sell)
-        {
-            _price = NumberField(canvas, KitMotion.Id(BaseId + 7u), new(x, y, w, line), Loc.Tr("Unit price"), _price, s);
-            y += line + 4f * s;
-            bool low = _price < row.Price;
-            canvas.Renderer.DrawText(Loc.Tr("Minimum: {1,num} cats, its value in the game", row.Price), x, y, 11.5f * s, low ? canvas.Tokens.BadBright : canvas.Tokens.GreyedBright);
-            y += 26f * s;
-        }
-
-        long total = (long)(_mode == SeatStoreAction.Sell ? _price : row.Price) * _count;
-        long fee = (total * store.FeeBasisPoints + 9999) / 10000;
-        void Line(string label, string value, Vector4 colour)
-        {
-            MeitouPanelHelpers.DrawLabelValue(canvas, label, value, canvas.Tokens.Main, colour, x, w, y, 13f * s, s);
-            y += 22f * s;
-        }
-
-        string button, why = store.Closed.Length > 0 ? store.Closed : "";
-        switch (_mode)
-        {
-            case SeatStoreAction.Sell:
-                Line(Loc.Tr("Total"), Loc.Tr("{1,num} cats", total), canvas.Tokens.Main);
-                Line(Loc.Tr("Market fee"), "-" + Loc.Tr("{1,num} cats", fee), canvas.Tokens.BrassLight);
-                Line(Loc.Tr("You get"), Loc.Tr("{1,num} cats", total - fee), canvas.Tokens.Good);
-                button = Loc.Tr("Put up for sale");
-                if (why.Length == 0 && store.Free <= 0) why = Loc.Tr("You cannot have more sales open.");
-                else if (why.Length == 0 && _price < row.Price) why = Loc.Tr("The price is below the minimum.");
-                break;
-            case SeatStoreAction.TakeBack:
-                if (row.Note.Length > 0) Line(row.Note, "", canvas.Tokens.Main);
-                button = Loc.Tr("Take back");
-                if (why.Length == 0 && !row.Open) why = Loc.Tr("Take it back in the town where it is.");
-                break;
-            default:
-                Line(Loc.Tr("Total"), Loc.Tr("{1,num} cats", total), canvas.Tokens.Good);
-                button = Loc.Tr("Buy");
-                if (why.Length == 0 && player.Viewer.Money < total) why = Loc.Tr("You can't afford that.");
-                break;
-        }
-
+        y = DrawHead(canvas, player, row, x, y, w, s);
+        y = DrawAmount(canvas, row, x, y, w, s);
+        var (button, why) = DrawSums(canvas, player, store, row, x, ref y, w, s);
+        if (store.Closed.Length > 0) why = store.Closed;
         y += 8f * s;
         if (canvas.ForgedButton(KitMotion.Id(BaseId + 8u), new(x, y, w, 36f * s), button, disabled: why.Length > 0 || !row.Open, fontSize: 13f))
         {
             Say(player, store, _mode, row.Id, _count, _price);
-            if (_count == row.Count) _chosen = 0;
+            if (_count == row.Count && !board) _chosen = 0;   // on a board a row can ask twice, and goes by itself
             _count = 1;
         }
 
         if (why.Length > 0)
             canvas.Renderer.DrawText(canvas.Renderer.FitText(why, w, 11.5f * s), x, y + 42f * s, 11.5f * s, canvas.Tokens.BadBright);
+    }
+
+    /// <summary>
+    /// The chosen row's icon or kind, name, price and what there is to read about it; returns where the next thing goes.
+    /// </summary>
+    float DrawHead(KitCanvas canvas, PlayerInterface player, SeatStoreRow row, float x, float y, float w, float s)
+    {
+        float icon = row.Item is null ? 0f : 60f * s, gap = row.Item is null ? 0f : 12f * s, px = 15f * s, px2 = 12.5f * s;
+        DrawIcon(canvas, player, row, new(x, y, icon, icon), s);
+        canvas.Renderer.DrawText(canvas.Renderer.FitText(row.Name, w - icon - gap, px), x + icon + gap, y + 6f * s, px, NameColour(canvas, row));
+        string about = _mode switch
+        {
+            SeatStoreAction.Sell => Loc.Tr("Worth {1,num} cats", row.Price),
+            _ => row.Count > 1 ? Loc.Tr("{1,num} cats each", row.Price) : Loc.Tr("{1,num} cats", row.Price),
+        };
+        canvas.Renderer.DrawText(about, x + icon + gap, y + 32f * s, px2, canvas.Tokens.Good);
+        if (row.Item is not null) canvas.Input.SetItemTooltip(new(x, y, w, icon), row.Name, row.Item);
+        y += 60f * s + (row.Item is null ? 0f : 16f * s);
+        if (row.About.Length == 0) return y;
+
+        foreach (string line in canvas.Renderer.WrapText(row.About, w, px2))
+        {
+            canvas.Renderer.DrawText(line, x, y, px2, canvas.Tokens.Main);
+            y += canvas.Renderer.LineHeight(px2) + 1f * s;
+        }
+
+        return y + 12f * s;
+    }
+
+    /// <summary>
+    /// The amount and, for goods put up or asked for, the price the player writes. What the player has on a board is acted on whole.
+    /// </summary>
+    float DrawAmount(KitCanvas canvas, SeatStoreRow row, float x, float y, float w, float s)
+    {
+        float line = 30f * s;
+        _count = board && _mode == SeatStoreAction.TakeBack ? row.Count : Math.Clamp(_count, 1, row.Count);
+        if (row.Count > 1 && !(board && _mode == SeatStoreAction.TakeBack))
+        {
+            float btn = Asking ? 0f : 80f * s;
+            _count = NumberField(canvas, KitMotion.Id(BaseId + 5u), new(x, y, w - btn, line), Loc.Tr("Quantity"), _count, s);
+            if (!Asking && canvas.ForgedButton(KitMotion.Id(BaseId + 6u), new(x + w - btn + 6f * s, y, btn - 6f * s, line), Loc.Tr("All") + $" ({row.Count})",
+                fontSize: 11f, uppercase: false)) _count = row.Count;
+            _count = Math.Clamp(_count, 1, row.Count);
+            y += line + 10f * s;
+        }
+
+        if (_mode != SeatStoreAction.Sell) return y;
+
+        _price = NumberField(canvas, KitMotion.Id(BaseId + 7u), new(x, y, w, line), Loc.Tr("Unit price"), _price, s);
+        y += line + 4f * s;
+        canvas.Renderer.DrawText(Loc.Tr("Minimum: {1,num} cats, its value in the game", row.Price), x, y, 11.5f * s,
+            _price < row.Price ? canvas.Tokens.BadBright : canvas.Tokens.GreyedBright);
+        return y + 26f * s;
+    }
+
+    /// <summary>
+    /// What the action pays or gets, line by line; returns the button's text and why it cannot be pressed ("" it can).
+    /// </summary>
+    (string Button, string Why) DrawSums(KitCanvas canvas, PlayerInterface player, SeatStore store, SeatStoreRow row, float x, ref float y, float w, float s)
+    {
+        long total = (long)(_mode == SeatStoreAction.Sell ? _price : row.Price) * _count;
+        long fee = (total * store.FeeBasisPoints + 9999) / 10000;
+        List<(string Label, string Value, Vector4 Colour)> lines = [];
+        string pays = Loc.Tr("{1,num} cats", total), why = "";
+        string button = row.Button;
+        switch (_mode)
+        {
+            case SeatStoreAction.Sell when board:
+                lines.Add((Loc.Tr("Set aside now"), pays, canvas.Tokens.BrassLight));
+                lines.Add((Loc.Tr("Back if nobody delivers"), Loc.Tr("{1,num} cats", total - fee), canvas.Tokens.Main));
+                button = Loc.Tr("Post the order");
+                why = store.Free <= 0 ? Loc.Tr("You cannot have more orders open.") : player.Viewer.Money < total ? Loc.Tr("You can't afford that.") : "";
+                break;
+            case SeatStoreAction.Sell:
+                lines.Add((Loc.Tr("Total"), pays, canvas.Tokens.Main));
+                lines.Add((Loc.Tr("Market fee"), "-" + Loc.Tr("{1,num} cats", fee), canvas.Tokens.BrassLight));
+                lines.Add((Loc.Tr("You get"), Loc.Tr("{1,num} cats", total - fee), canvas.Tokens.Good));
+                button = Loc.Tr("Put up for sale");
+                why = store.Free <= 0 ? Loc.Tr("You cannot have more sales open.") : "";
+                break;
+            case SeatStoreAction.TakeBack:
+                if (row.Note.Length > 0) lines.Add((row.Note, "", canvas.Tokens.Main));
+                if (button.Length == 0) button = Loc.Tr("Take back");
+                why = row.Open ? "" : Loc.Tr("Take it back in the town where it is.");
+                break;
+            case SeatStoreAction.Buy when board:
+                if (row.Note.Length > 0) lines.Add((row.Note, "", canvas.Tokens.Main));
+                lines.Add((Loc.Tr("You get"), pays, canvas.Tokens.Good));
+                if (button.Length == 0) button = Loc.Tr("Accept");
+                break;
+            default:
+                lines.Add((Loc.Tr("Total"), pays, canvas.Tokens.Good));
+                button = Loc.Tr("Buy");
+                why = player.Viewer.Money < total ? Loc.Tr("You can't afford that.") : "";
+                break;
+        }
+
+        if (_mode == SeatStoreAction.Sell && why.Length == 0 && _price < row.Price) why = Loc.Tr("The price is below the minimum.");
+        foreach (var (label, value, colour) in lines)
+        {
+            MeitouPanelHelpers.DrawLabelValue(canvas, label, value, canvas.Tokens.Main, colour, x, w, y, 13f * s, s);
+            y += 22f * s;
+        }
+
+        return (button, why);
     }
 
     /// <summary>

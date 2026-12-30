@@ -2174,6 +2174,19 @@ sealed class AgentOrders(PlayerInterface player)
     }
 
     /// <summary>
+    /// StealthKoOrder: the selection knocks a standing character out from behind.
+    /// </summary>
+    public bool ControlStealthKo(CharacterId target, out string message)
+    {
+        if (ControlCharacter(target) is { } t)
+            return ControlOrder(w => new Simulation.Carrying.StealthKoOrder(w, target) { Tick = player.Session.CommandTick },
+                $"stealth-ko {t.Name} {CharacterKey(target)}", out message);
+
+        message = $"refused: no character {CharacterKey(target)}";
+        return false;
+    }
+
+    /// <summary>
     /// Puts down what the selection carries.
     /// </summary>
     public bool ControlPutDown(out string message) => ControlOrder(w => new Simulation.Carrying.PutDownOrder(w) { Tick = player.Session.CommandTick },

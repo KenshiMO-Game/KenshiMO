@@ -17139,8 +17139,8 @@ msgstr "保管されている町で引き取ってください。"
 msgid "My sales"
 msgstr "自分の出品"
 
-msgid "This market needs the Meitou UI style. Choose it in Settings."
-msgstr "この市場にはMeitou UIスタイルが必要です。設定で選んでください。"
+msgid "This screen needs the Meitou UI style. Choose it in Settings."
+msgstr "この画面にはMeitou UIスタイルが必要です。設定で選んでください。"
 
 msgid "As in Kenshi"
 msgstr "Kenshiと同じ"
@@ -17333,3 +17333,33 @@ msgstr "視界"
 
 msgid "the save"
 msgstr "セーブデータ"
+
+msgid "Contracts"
+msgstr "契約"
+
+msgid "My contracts"
+msgstr "自分の契約"
+
+msgid "Ask for goods"
+msgstr "品物を依頼"
+
+msgid "You have taken no contracts."
+msgstr "受けている契約はありません。"
+
+msgid "No contracts right now."
+msgstr "現在、契約はありません。"
+
+msgid "Choose one from the list"
+msgstr "一覧から選んでください"
+
+msgid "Set aside now"
+msgstr "今すぐ預ける額"
+
+msgid "Back if nobody delivers"
+msgstr "納品がない場合の返金"
+
+msgid "Post the order"
+msgstr "依頼を貼り出す"
+
+msgid "You cannot have more orders open."
+msgstr "これ以上依頼を出せません。"

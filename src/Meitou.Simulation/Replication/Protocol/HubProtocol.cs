@@ -1093,8 +1093,9 @@ public static class HubProtocol
     /// apart from the original's versions, whose clients and servers do not understand it.
     /// Version 9159 adds the store a server runs for a player (<see cref="Player.SeatView.Store"/>, command 9001).
     /// Version 9160 tells the server's language with its world settings (<see cref="Localisation.ServerTexts"/>).
+    /// Version 9161 adds the board of jobs (<see cref="Player.SeatView.Board"/>) and what its rows say (<see cref="Player.SeatStoreRow.About"/>).
     /// </summary>
-    public const int Version = 9160;
+    public const int Version = 9161;
 
     /// <summary>
     /// Refusal reason when the server has reached <see cref="Hub.HubSettings.MaxPlayers"/>.

@@ -63,7 +63,7 @@ internal sealed class OverviewMarketTab
     /// <summary>
     /// The server's store, when it runs one.
     /// </summary>
-    readonly SeatStorePanel _store = new();
+    readonly SeatStorePanel _store = new(board: false);
 
     /// <summary>
     /// Left-pane item browser order-side filter (All by default, Selling, or Buying).
@@ -201,7 +201,7 @@ internal sealed class OverviewMarketTab
         var snapshot = player.Session.CurrentSnapshot;
         if (!MarketTab.Available(snapshot)) return;
 
-        if (Shown(player.Viewer.Store) is { } store)
+        if (_store.Shown(player.Viewer.Store) is { } store)
         {
             float barH = 28f * s;
             bool listings = MarketTab.ListingsAvailable(snapshot);
@@ -1369,22 +1369,4 @@ internal sealed class OverviewMarketTab
     };
 
     #endregion
-
-    SeatStore? _offered, _shownStore;
-
-    /// <summary>
-    /// The server's store with its texts in the player's language, made again when the server sends another.
-    /// </summary>
-    SeatStore? Shown(SeatStore? store)
-    {
-        if (store is null || (ReferenceEquals(store, _offered) && ServerTexts.Of(store.Title) == _shownStore!.Title)) return store is null ? null : _shownStore;
-
-        _offered = store;
-        static SeatStoreRow[] Rows(IReadOnlyList<SeatStoreRow> rows) => [.. rows.Select(r => r with { Name = ServerTexts.Of(r.Name), Note = ServerTexts.Of(r.Note) })];
-        return _shownStore = store with
-        {
-            Title = ServerTexts.Of(store.Title), Closed = ServerTexts.Of(store.Closed), Reply = ServerTexts.Of(store.Reply),
-            Goods = Rows(store.Goods), Carried = Rows(store.Carried), Mine = Rows(store.Mine),
-        };
-    }
 }

@@ -17147,8 +17147,8 @@ msgstr "Riprendilo nella città in cui si trova."
 msgid "My sales"
 msgstr "Le mie vendite"
 
-msgid "This market needs the Meitou UI style. Choose it in Settings."
-msgstr "Questo mercato richiede lo stile interfaccia Meitou. Sceglilo nelle impostazioni."
+msgid "This screen needs the Meitou UI style. Choose it in Settings."
+msgstr "Questa schermata richiede lo stile interfaccia Meitou. Sceglilo nelle impostazioni."
 
 msgid "As in Kenshi"
 msgstr "Come in Kenshi"
@@ -17341,3 +17341,33 @@ msgstr "la vista"
 
 msgid "the save"
 msgstr "il salvataggio"
+
+msgid "Contracts"
+msgstr "Contratti"
+
+msgid "My contracts"
+msgstr "I miei contratti"
+
+msgid "Ask for goods"
+msgstr "Richiedi merci"
+
+msgid "You have taken no contracts."
+msgstr "Non hai accettato contratti."
+
+msgid "No contracts right now."
+msgstr "Nessun contratto al momento."
+
+msgid "Choose one from the list"
+msgstr "Scegline uno dall'elenco"
+
+msgid "Set aside now"
+msgstr "Accantonati ora"
+
+msgid "Back if nobody delivers"
+msgstr "Restituiti se nessuno consegna"
+
+msgid "Post the order"
+msgstr "Pubblica la richiesta"
+
+msgid "You cannot have more orders open."
+msgstr "Non puoi avere altre richieste aperte."

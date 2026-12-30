@@ -17139,8 +17139,8 @@ msgstr "물건이 있는 마을에서 회수하세요."
 msgid "My sales"
 msgstr "내 판매"
 
-msgid "This market needs the Meitou UI style. Choose it in Settings."
-msgstr "이 시장에는 Meitou UI 스타일이 필요합니다. 설정에서 선택하세요."
+msgid "This screen needs the Meitou UI style. Choose it in Settings."
+msgstr "이 화면에는 Meitou UI 스타일이 필요합니다. 설정에서 선택하세요."
 
 msgid "As in Kenshi"
 msgstr "Kenshi와 동일"
@@ -17333,3 +17333,33 @@ msgstr "시야"
 
 msgid "the save"
 msgstr "저장된 게임"
+
+msgid "Contracts"
+msgstr "계약"
+
+msgid "My contracts"
+msgstr "내 계약"
+
+msgid "Ask for goods"
+msgstr "물품 요청"
+
+msgid "You have taken no contracts."
+msgstr "맡은 계약이 없습니다."
+
+msgid "No contracts right now."
+msgstr "지금은 계약이 없습니다."
+
+msgid "Choose one from the list"
+msgstr "목록에서 하나를 선택하세요"
+
+msgid "Set aside now"
+msgstr "지금 맡기는 금액"
+
+msgid "Back if nobody delivers"
+msgstr "납품이 없으면 환불"
+
+msgid "Post the order"
+msgstr "요청 게시"
+
+msgid "You cannot have more orders open."
+msgstr "요청을 더 올릴 수 없습니다."

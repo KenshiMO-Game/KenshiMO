@@ -66,6 +66,7 @@ internal sealed class MeitouOverviewWindow
         (5, "Dialogue"),
         (SquadAiTab.AiTab, "AI"),
         (MarketTab.Index, "Market"),
+        (ContractsTab.Index, "Contracts"),
         (PlotsTab.Index, "Plots"),
     ];
 
@@ -81,6 +82,7 @@ internal sealed class MeitouOverviewWindow
     readonly OverviewAiTab _aiTab = new();
     readonly OverviewMarketTab _marketTab = new();
     readonly OverviewPlotsTab _plotsTab = new();
+    readonly SeatStorePanel _board = new(board: true);
 
     /// <summary>
     /// User drag offset in logical units from the default centered position.
@@ -144,7 +146,8 @@ internal sealed class MeitouOverviewWindow
 
         ClanTab.KeepSelection(player);
         MarketTab.KeepSelection(player);
-        int activeTab = Math.Clamp(player.FaithfulScreens.GetTab("overview", "TabsMain"), 0, PlotsTab.Index);
+        ContractsTab.KeepSelection(player);
+        int activeTab = Math.Clamp(player.FaithfulScreens.GetTab("overview", "TabsMain"), 0, ContractsTab.Index);
         if (activeTab == ClanTab.Index)
         {
             activeTab = FactionWindow.FactionTab;
@@ -334,13 +337,13 @@ internal sealed class MeitouOverviewWindow
     }
 
     /// <summary>
-    /// The tabs the strip shows: all of <see cref="Tabs"/>, omitting Market while it is unavailable.
+    /// The tabs the strip shows: all of <see cref="Tabs"/>, omitting Market and Contracts while they are unavailable.
     /// </summary>
     static List<(int Index, string Label)> ShownTabs(PlayerInterface player)
     {
         var snapshot = player.Session.CurrentSnapshot;
-        bool market = MarketTab.Available(snapshot);
-        return [.. Tabs.Where(t => market || t.Index != MarketTab.Index)];
+        bool market = MarketTab.Available(snapshot), contracts = ContractsTab.Available(player);
+        return [.. Tabs.Where(t => (market || t.Index != MarketTab.Index) && (contracts || t.Index != ContractsTab.Index))];
     }
 
     /// <summary>
@@ -377,6 +380,9 @@ internal sealed class MeitouOverviewWindow
                 break;
             case PlotsTab.Index:
                 _plotsTab.Draw(canvas, player, contentR, s);
+                break;
+            case ContractsTab.Index:
+                if (_board.Shown(player.Viewer.Board) is { } board) _board.Draw(canvas, player, board, contentR, s);
                 break;
         }
     }

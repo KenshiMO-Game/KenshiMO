@@ -471,7 +471,7 @@ internal sealed class OverviewMapTab
             return;
         }
 
-        if (map.HitTestUserPin(ptr) is { } hitPin)
+        if (map.HitTestUserPin(ptr) is { IsMark: false } hitPin)
         {
             OpenEditDraft(hitPin);
             return;
@@ -768,7 +768,8 @@ internal sealed class OverviewMapTab
         var delR = new UiRect(rowR.X + rowR.Width - delW, rowR.Y + 7f * s, delW, rowR.Height - 14f * s);
         var editR = new UiRect(delR.X - gap - editW, rowR.Y + 7f * s, editW, rowR.Height - 14f * s);
 
-        var focusArea = new UiRect(rowR.X, rowR.Y, MathF.Max(20f, editR.X - gap - rowR.X), rowR.Height);
+        float right = pin.IsMark ? rowR.X + rowR.Width : editR.X - gap;
+        var focusArea = new UiRect(rowR.X, rowR.Y, MathF.Max(20f, right - rowR.X), rowR.Height);
         var (hovered, _, clicked, _, _) = canvas.Input.Interact(KitMotion.Id(PinBaseId + 0x100u, index), focusArea);
         if (hovered) canvas.Renderer.Rect(focusArea, new Vector4(1f, 1f, 1f, 0.06f), 3f);
         if (clicked) map.CenterOnWorld(new(pin.X, 0f, pin.Z));
@@ -776,11 +777,13 @@ internal sealed class OverviewMapTab
         canvas.Renderer.Rect(new UiRect(rowR.X + 2f * s, rowR.Y + 9f * s, dot, dot), WorldMap.PinColourOf(pin.ColourIndex), dot * 0.5f);
         float textX = rowR.X + dot + 8f * s;
         float textW = MathF.Max(10f, focusArea.X + focusArea.Width - textX);
-        canvas.Renderer.DrawText(canvas.Renderer.FitText(pin.Name, textW, 12f * s), textX, rowR.Y + 3f * s, 12f * s, canvas.Tokens.Main);
+        canvas.Renderer.DrawText(canvas.Renderer.FitText(WorldMap.PinName(pin), textW, 12f * s), textX, rowR.Y + 3f * s, 12f * s, canvas.Tokens.Main);
 
         string coords = WorldMap.FormatCoords(pin.X, pin.Z);
-        string sub = multiplayer ? WorldMap.ScopeLabel(pin.Scope) + " · " + coords : coords;
+        string sub = multiplayer && !pin.IsMark ? WorldMap.ScopeLabel(pin.Scope) + " · " + coords : coords;
         canvas.Renderer.DrawText(canvas.Renderer.FitText(sub, textW, 10f * s), textX, rowR.Y + 20f * s, 10f * s, canvas.Tokens.GreyedBright);
+
+        if (pin.IsMark) return;
 
         if (canvas.ForgedButton(KitMotion.Id(PinBaseId + 0x200u, index), editR, Loc.Tr("Edit"), fontSize: 10f, uppercase: false))
             OpenEditDraft(pin);

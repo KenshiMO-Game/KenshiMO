@@ -218,6 +218,11 @@ public sealed record SeatView
     public SeatStore? Store { get; init; }
 
     /// <summary>
+    /// The board of jobs the server runs for the player (<see cref="PlayerSeat.Board"/>).
+    /// </summary>
+    public SeatStore? Board { get; init; }
+
+    /// <summary>
     /// Pending coalition invitations addressed to the viewer's faction.
     /// </summary>
     public IReadOnlyList<Factions.CoalitionInviteView> CoalitionInvites { get; init; } = [];
@@ -300,6 +305,7 @@ public sealed record SeatView
                 && kept.Projects == seat.Projects
                 && ReferenceEquals(kept.Menus, seat.Menus)
                 && ReferenceEquals(kept.Store, seat.Store)
+                && ReferenceEquals(kept.Board, seat.Board)
                 && kept.NoPlayerShops == roster.Exchange.Disabled
                 && EqualityComparer<Trading.ExchangeView?>.Default.Equals(kept.Exchange, exchange)
                 && propEq
@@ -363,6 +369,7 @@ public sealed record SeatView
             Projects = seat.Projects,
             Menus = seat.Menus,
             Store = seat.Store,
+            Board = seat.Board,
             NoPlayerShops = roster.Exchange.Disabled,
             Exchange = exchange,
             PropertyOffers = propertyOffers,

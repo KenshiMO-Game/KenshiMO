@@ -730,7 +730,12 @@ type 1000 (VARIABLE) refuse a mod as taken by `BFrizz_Extra_Extensions` ([dialog
   saved, and shows in the overview's Market tab (Meitou UI) and by "/" and its `Command` in chat. While it shows, the client sends `Look` every 3 s, so a
   system need only fill the rows then. `ISeatStoreHandler.Traded(World, PlayerSeat, SeatStoreCommand)` is told serially of what the player does: only on
   an open row of the seat's current store, with a count it has and, for a sale, at least the row's price; the handler checks everything else itself.
-  Engine API of the KenshiMO fork, not in the original (`SeatStoreTests`).
+  `PlayerSeat.Board` is a second one, drawn as a board of jobs in a Contracts tab: `Goods` pay the player, `Carried` is what it may ask others for,
+  `Mine` what it has going; a row's `Kind`, `About` and `Button` are its tag, what there is to read and the button's text. The two need different
+  commands. Engine API of the KenshiMO fork, not in the original (`SeatStoreTests`; the board has no test of its own).
+- **Map marks:** a system shows a player places on its map by setting `PlayerSeat.Marks` to a new list of `MapPin.Mark(number, name, x, z, colour)` in
+  a serial step: that player alone sees them, before its own pins, and cannot edit or remove them. Not saved: set them again after a load. Engine
+  API of the KenshiMO fork, not in the original (no test of its own).
 - **Stored items:** `ItemArchive.Write(item)` (`Meitou.Simulation.Items`) gives an item as text, with the keys a save writes of it and a container's
   contents, and `ItemArchive.Read(text, factory)` makes it again, null when the game data lacks its record: for a system that keeps items outside
   every inventory (a market, a mailbox) in its `IModSaveData`. The stolen mark is not kept. Engine API of the KenshiMO fork, not in the original

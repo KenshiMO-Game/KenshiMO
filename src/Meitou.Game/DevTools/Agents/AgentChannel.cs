@@ -774,7 +774,11 @@ sealed class AgentChannel(GameHost host)
         Add("type", "type [--open] <text>", "type text into the interface's field being edited, then Enter (not with --open)", ControlType);
         Add("escape", "escape", "press Escape in the interface", (_, con) => con.Print(EscapeInterface() ? "taken" : "nothing took it"));
         Add("store", "store look | buy <row> <count> | sell <row> <count> <price> | back <row> <count>",
-            "act in the server's store as its Market tab does; answers with the store as it was before", ControlStore);
+            "act in the server's store as its Market tab does; answers with the store as it was before", (a, con) => ControlStore(a, con, board: false));
+        Add("board", "board look | buy <row> <count> | sell <row> <count> <price> | back <row> <count>",
+            "the same on the server's board of contracts (buy: take or deliver, sell: ask for goods)", (a, con) => ControlStore(a, con, board: true));
+        Add("map-pins", "map-pins", "list the pins the player's map shows, the server's own marks included (negative ids)",
+            (_, con) => PrintData(con, JsonSerializer.Serialize(host.Player.Session.CurrentSnapshot.MapPins)));
         Add("ui-open", "ui-open settings[:<page>]", "open the settings window, on a page (" + string.Join(", ", SettingsMenu.PageNames) + ")",
             ControlUiOpen, (i, typed) => i == 0 ? SettingsMenu.PageNames.Select(p => "settings:"
             + p).Where(p => p.StartsWith(typed, StringComparison.OrdinalIgnoreCase)) : []);
@@ -805,14 +809,15 @@ sealed class AgentChannel(GameHost host)
     bool EscapeInterface() => host.Player.UiKey(Meitou.Game.Host.Input.Key.Escape, false, false);
 
     /// <summary>
-    /// The <c>store</c> command: one <see cref="Simulation.Player.SeatStoreCommand"/>, for a client that draws no window.
+    /// The <c>store</c> and <c>board</c> commands: one <see cref="Simulation.Player.SeatStoreCommand"/>, for a client that draws no window.
     /// </summary>
-    void ControlStore(IReadOnlyList<string> args, DevConsole con)
+    void ControlStore(IReadOnlyList<string> args, DevConsole con, bool board)
     {
         var inv = System.Globalization.CultureInfo.InvariantCulture;
-        if (host.Player.Viewer.Store is not { } store)
+        string name = board ? "board" : "store";
+        if ((board ? host.Player.Viewer.Board : host.Player.Viewer.Store) is not { } store)
         {
-            con.Error("store: this server runs none");
+            con.Error($"{name}: this server runs none");
             return;
         }
 
@@ -822,7 +827,7 @@ sealed class AgentChannel(GameHost host)
             if (!long.TryParse(args[i], inv, out numbers[i - 1])) action = -1;
         if (action < 0)
         {
-            con.Error("usage: store look | buy <row> <count> | sell <row> <count> <price> | back <row> <count>");
+            con.Error($"usage: {name} look | buy <row> <count> | sell <row> <count> <price> | back <row> <count>");
             return;
         }
 
@@ -1058,6 +1063,12 @@ sealed class AgentChannel(GameHost host)
         if (host.Player.FactionWindow.MarketTab.OpenStore("/" + args[0]))
         {
             PrintData(con, JsonSerializer.Serialize(host.Player.Viewer.Store));
+            return;
+        }
+
+        if (ContractsTab.Open(host.Player, "/" + args[0]))
+        {
+            PrintData(con, JsonSerializer.Serialize(host.Player.Viewer.Board));
             return;
         }
 

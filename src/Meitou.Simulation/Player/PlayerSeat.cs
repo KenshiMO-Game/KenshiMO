@@ -112,6 +112,17 @@ public sealed class PlayerSeat
     public SeatStore? Store { get; set; }
 
     /// <summary>
+    /// The board of jobs the server runs for this seat, beside its <see cref="Store"/> and under another command (null: none).
+    /// </summary>
+    public SeatStore? Board { get; set; }
+
+    /// <summary>
+    /// The places the server marks on this seat's map alone, which its player can neither move nor remove (<see cref="MapPin.Mark"/>). A system sets a
+    /// new list to change them, serially; not saved.
+    /// </summary>
+    public IReadOnlyList<MapPin> Marks { get; set; } = [];
+
+    /// <summary>
     /// Admin cheat: allows this seat to select and issue orders to non-player characters, including hostile NPCs (runtime-only, cleared on admin
     /// logout).
     /// </summary>
@@ -165,6 +176,8 @@ public sealed class PlayerSeat
         Projects = null;
         Menus = [];
         Store = null;
+        Board = null;
+        Marks = [];
         Starter = CharacterId.None;
         CreationMembers = null;
         OwnsFactionCreation = false;

@@ -835,6 +835,13 @@ sealed class AgentPlay(GameHost host)
         add("carry", "carry <id>", "the selected characters pick up a downed character (a knocked-out or dead body, or a stranger: "
             + "a kidnap)", ControlCarry);
 
+        add("stealth-ko", "stealth-ko <id>", "the selected characters knock a standing character out from behind (sneak first: stance sneak on)", (args, con) =>
+        {
+            if (!Loaded(con)) return;
+            if (args.Count != 1) con.Error("usage: stealth-ko <c:slot.gen>");
+            else if (Character(args[0], con, "stealth-ko", out var id)) Result(con, host.Player.AgentOrders.ControlStealthKo(id, out string m), m);
+        });
+
         add("cage", "cage", "the selected characters take whom they carry to the nearest free cage", (_, con) =>
         {
             if (Loaded(con)) Result(con, host.Player.AgentOrders.ControlCage(out string m), m);

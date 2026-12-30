@@ -295,7 +295,7 @@ sealed class WorldMap(PlayerInterface player)
         if (TryPickAt(p) || !FaithfulPinsEnabled(IsMultiplayer(player.Session.CurrentSnapshot))) return;
 
         if (shift && WorldAt(p) is { } world) PromptNewPin(world);
-        else if (ShowCustomPins && HitTestUserPin(p) is { } pin) PromptEditPin(pin);
+        else if (ShowCustomPins && HitTestUserPin(p) is { IsMark: false } pin) PromptEditPin(pin);
     }
 
     /// <summary>
@@ -2409,7 +2409,7 @@ sealed class WorldMap(PlayerInterface player)
             string id = "map-pin-" + pin.Id.ToString(CultureInfo.InvariantCulture);
             AddMarker(ref frame, id, "SmallPlace", box, colour, tooltip: lazy ? null : UserPinTooltip(pin, multiplayer),
                 nativeTooltip: lazy ? new(NativeTooltipKind.UserPin, i) : default);
-            AddLabel(ref frame, id + "-label", pin.Name, new(centre.X, box.Y + box.Height + MathF.Round(3.2f * frame.Ui)), colour);
+            AddLabel(ref frame, id + "-label", PinName(pin), new(centre.X, box.Y + box.Height + MathF.Round(3.2f * frame.Ui)), colour);
             _userPinHits.Add((box, pin));
         }
     }
@@ -2509,12 +2509,17 @@ sealed class WorldMap(PlayerInterface player)
     }
 
     /// <summary>
+    /// A pin's name as shown: the server's own marks in the player's language, the rest as someone wrote them.
+    /// </summary>
+    internal static string PinName(MapPin pin) => pin.IsMark ? ServerTexts.Of(pin.Name) : pin.Name;
+
+    /// <summary>
     /// Builds a tooltip for a custom user map pin showing its name, coordinates, and (in multiplayer) sharing scope and author.
     /// </summary>
     static string UserPinTooltip(MapPin pin, bool multiplayer)
     {
-        string text = pin.Name + "\n" + Loc.Tr("Coords:") + "\t" + FormatCoords(pin.X, pin.Z);
-        if (!multiplayer) return text;
+        string text = PinName(pin) + "\n" + Loc.Tr("Coords:") + "\t" + FormatCoords(pin.X, pin.Z);
+        if (!multiplayer || pin.IsMark) return text;
 
         string scope = ScopeLabel(pin.Scope);
         string author = string.IsNullOrEmpty(pin.OwnerName) ? "-" : pin.OwnerName;

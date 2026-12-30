@@ -42,7 +42,24 @@ public enum MapPinScope : byte
 /// <param name="OwnerName">Displayed name of the player who placed the pin.</param>
 /// <param name="ColourIndex">Palette index (0..4) choosing the marker tint.</param>
 public sealed record MapPin(int Id, string Name, float X, float Z, MapPinScope Scope, int Faction, string OwnerKey, string OwnerName,
-    int ColourIndex);
+    int ColourIndex)
+{
+    /// <summary>
+    /// The ids of the server's marks start here and go down, clear of a player's pins and of those a client awaits.
+    /// </summary>
+    const int FirstMark = -1_000_000;
+
+    /// <summary>
+    /// A place the server marks for one player (<see cref="PlayerSeat.Marks"/>); <paramref name="number"/> tells its marks apart, from 0.
+    /// </summary>
+    public static MapPin Mark(int number, string name, float x, float z, int colourIndex) =>
+        new(FirstMark - number, name, x, z, MapPinScope.Private, -1, "", "", colourIndex);
+
+    /// <summary>
+    /// Whether the server keeps it: its player can neither edit nor remove it.
+    /// </summary>
+    public bool IsMark => Id <= FirstMark;
+}
 
 /// <summary>
 /// Places a new custom map pin at world coordinates (<paramref name="X"/>, <paramref name="Z"/>).
@@ -105,7 +122,8 @@ internal sealed class MapPinStore
     /// Per-seat cached visible pin list keyed by seat id, reused while pins, treaties, faction, and member key are unchanged.
     /// Concurrent: a send's capture asks for distinct seats in parallel (<see cref="Replication.ReplicationParts.PrepareSeats"/>).
     /// </summary>
-    readonly ConcurrentDictionary<int, (long Version, int Sides, int Faction, string Key, IReadOnlyList<MapPin> Pins)> _visibleCache = [];
+    readonly ConcurrentDictionary<int, (long Version, int Sides, int Faction, string Key, IReadOnlyList<MapPin> Marks, IReadOnlyList<MapPin> Pins)>
+        _visibleCache = [];
 
     /// <summary>
     /// Read-only view of all stored pins for saving.
@@ -149,23 +167,24 @@ internal sealed class MapPinStore
     }
 
     /// <summary>
-    /// Returns every pin visible to <paramref name="seat"/> given <paramref name="relations"/>.
+    /// Returns every pin visible to <paramref name="seat"/> given <paramref name="relations"/>, the server's marks for it first.
     /// </summary>
     internal IReadOnlyList<MapPin> VisibleTo(PlayerSeat seat, FactionRelations? relations)
     {
-        if (_pins.Count == 0 || !seat.Faction.Exists) return [];
+        var marks = seat.Marks;
+        if (_pins.Count + marks.Count == 0 || !seat.Faction.Exists) return [];
 
         int faction = seat.Faction.Index;
         string key = seat.MemberKey;
         int sides = relations?.SidesRevision ?? -1;
         if (_visibleCache.TryGetValue(seat.Id, out var cached)
             && cached.Version == _version && cached.Sides == sides
-            && cached.Faction == faction && cached.Key == key)
+            && cached.Faction == faction && cached.Key == key && ReferenceEquals(cached.Marks, marks))
         {
             return cached.Pins;
         }
 
-        List<MapPin>? visible = null;
+        List<MapPin>? visible = marks.Count > 0 ? [.. marks] : null;
         for (int i = 0; i < _pins.Count; i++)
         {
             var pin = _pins[i];
@@ -173,7 +192,7 @@ internal sealed class MapPinStore
         }
 
         IReadOnlyList<MapPin> result = visible is null ? [] : visible;
-        _visibleCache[seat.Id] = (_version, sides, faction, key, result);
+        _visibleCache[seat.Id] = (_version, sides, faction, key, marks, result);
         return result;
     }
 

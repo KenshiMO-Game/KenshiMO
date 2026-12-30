@@ -17143,8 +17143,8 @@ msgstr "Заберіть у тому місті, де предмет лежит�
 msgid "My sales"
 msgstr "Мої продажі"
 
-msgid "This market needs the Meitou UI style. Choose it in Settings."
-msgstr "Цьому ринку потрібен стиль інтерфейсу Meitou. Виберіть його в налаштуваннях."
+msgid "This screen needs the Meitou UI style. Choose it in Settings."
+msgstr "Для цього екрана потрібен стиль інтерфейсу Meitou. Виберіть його в налаштуваннях."
 
 msgid "As in Kenshi"
 msgstr "Як у Kenshi"
@@ -17337,3 +17337,33 @@ msgstr "краєвид"
 
 msgid "the save"
 msgstr "збереження"
+
+msgid "Contracts"
+msgstr "Контракти"
+
+msgid "My contracts"
+msgstr "Мої контракти"
+
+msgid "Ask for goods"
+msgstr "Замовити товар"
+
+msgid "You have taken no contracts."
+msgstr "У вас немає взятих контрактів."
+
+msgid "No contracts right now."
+msgstr "Зараз контрактів немає."
+
+msgid "Choose one from the list"
+msgstr "Виберіть зі списку"
+
+msgid "Set aside now"
+msgstr "Відкладається зараз"
+
+msgid "Back if nobody delivers"
+msgstr "Повернеться, якщо не привезуть"
+
+msgid "Post the order"
+msgstr "Розмістити замовлення"
+
+msgid "You cannot have more orders open."
+msgstr "Більше замовлень відкрити не можна."
