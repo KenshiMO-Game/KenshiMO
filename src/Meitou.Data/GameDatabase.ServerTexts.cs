@@ -17,6 +17,8 @@ public sealed partial class GameDatabase
         bool english = server == GameLanguage.DefaultCode;
         string? path = GameLanguage.TranslationOf(install, english ? Loc.Language.Code : server);
         List<KeyValuePair<string, string>> texts = [];
+        Dictionary<string, string> names = [];
+        HashSet<string> own = [.. _records.Values.Select(r => r.Name)];
         if (path is not null && path.EndsWith(".translation", StringComparison.OrdinalIgnoreCase))
         {
             var loader = new FcsGameLoader(File.ReadAllBytes(path), AsGameBytes(path), AsGameBytes(""), new FcsLoaderSession(), _records.ContainsKey);
@@ -24,7 +26,10 @@ public sealed partial class GameDatabase
             {
                 if (_records.GetValueOrDefault(source.StringId) is not { } record) continue;
                 string name = english ? record.BaseName : source.Name;
-                if (name != record.Name) texts.Add(new(name, record.Name));
+                // one name there can be several records here, a town and its changed states ("Squin (override) destroyed"): a name used here too is
+                // the same, else the shortest is the plain one
+                string to = own.Contains(name) ? name : record.Name;
+                if (!names.TryGetValue(name, out string? plain) || to.Length < plain.Length) names[name] = to;
                 foreach (var (field, text) in source.Strings)
                 {
                     if (field.StartsWith(original, StringComparison.Ordinal) != english) continue;
@@ -44,6 +49,6 @@ public sealed partial class GameDatabase
             }
         }
 
-        return (texts, words);
+        return (names.Concat(texts), words);
     }
 }
