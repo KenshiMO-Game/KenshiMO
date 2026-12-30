@@ -186,7 +186,7 @@ sealed class ReplayHost(GameHost host) : IDisposable
         if (host.GameOptions.Server || host.Duel.IsDuel || host.GameOptions.PlayBench is not null || host.GameOptions.NoPopulation)
             return;
 
-        bool titleOrLoading = host.TitleScreen.TitleVisible || host.Transitions.Covered || host.Transitions.ActiveSceneLoad is not null;
+        bool titleOrLoading = host.Player.TitleOpen || host.Transitions.Covered || host.Transitions.ActiveSceneLoad is not null;
         if (InReplay || titleOrLoading) return;
 
         SyncBufferConfig();
