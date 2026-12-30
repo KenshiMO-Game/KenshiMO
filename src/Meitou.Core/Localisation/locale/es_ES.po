@@ -17185,3 +17185,81 @@ msgstr "Color"
 
 msgid "Surfaces"
 msgstr "Superficies"
+
+msgid "Holy capital"
+msgstr "Capital sagrada"
+
+msgid "Holy Nation"
+msgstr "Nación Sagrada"
+
+msgid "No man's land"
+msgstr "Tierra de nadie"
+
+msgid "Shek Kingdom"
+msgstr "Reino Shek"
+
+msgid "Shek capital"
+msgstr "Capital shek"
+
+msgid "Circles: safe zone"
+msgstr "Círculos: zona segura"
+
+msgid "Back"
+msgstr "Atrás"
+
+msgid "Looking for the server…"
+msgstr "Buscando el servidor…"
+
+msgid "Online, {1} of {2} players"
+msgstr "En línea, {1} de {2} jugadores"
+
+msgid "Full, {1} of {2} players"
+msgstr "Lleno, {1} de {2} jugadores"
+
+msgid "The server runs another version"
+msgstr "El servidor usa otra versión"
+
+msgid "Server offline"
+msgstr "Servidor apagado"
+
+msgid "Connecting…"
+msgstr "Conectando…"
+
+msgid "Click to cancel"
+msgstr "Pulsa para cancelar"
+
+msgid "Try again"
+msgstr "Reintentar"
+
+msgid "Update the game to play"
+msgstr "Actualiza el juego para jugar"
+
+msgid "Join the queue"
+msgstr "Hacer cola"
+
+msgid "Back to {1}"
+msgstr "Volver a {1}"
+
+msgid "Choose another town on the map"
+msgstr "Elige otra ciudad en el mapa"
+
+msgid "This client only plays on the KenshiMO server."
+msgstr "Este cliente solo juega en el servidor de KenshiMO."
+
+msgid "This is a multiplayer Clans game. Loading it here plays its first faction, not your own, which stays in the save."
+msgstr "Esta es una partida multijugador de Clanes. Si la cargas aquí, juegas con su primera facción y no con la tuya, que sigue en la partida guardada."
+
+msgid "Online, players: {1}"
+msgstr "En línea, jugadores: {1}"
+
+msgid "Out in the open: {1}"
+msgstr "En campo abierto: {1}"
+
+msgid "A modified version of MeitouClient, by VlcekM and contributors"
+msgstr "Una versión modificada de MeitouClient, de VlcekM y colaboradores"
+
+msgid "Free software under the {1} licence"
+msgstr "Software libre con licencia {1}"
+
+msgid "Not affiliated with Lo-Fi Games, the makers of Kenshi"
+msgstr "Sin relación con Lo-Fi Games, los creadores de Kenshi"

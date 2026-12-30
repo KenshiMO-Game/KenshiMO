@@ -501,7 +501,9 @@ sealed class ScreenRouter(PlayerInterface player)
     {
         if (id == "title")
         {
-            if (player.MeitouMainMenu) player.TitleMenu.MeitouTitleMenu(controls);
+            if (player.Home is not null) player.MapTitle.Draw(controls);
+            else if (player.MeitouMainMenu) player.TitleMenu.MeitouTitleMenu(controls);
+
             player.TitleMenu.AddDataProblems(controls);
             return true;
         }

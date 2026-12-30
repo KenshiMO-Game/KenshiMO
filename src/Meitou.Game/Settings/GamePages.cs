@@ -585,6 +585,22 @@ sealed class GamePages(SettingsMenu menu)
         menu.Player.PlayerTagDots = menu.Config.PlayerTagDots = UserConfig.ClampPlayerTagDots((int)MathF.Round(v / 5) * 5);
 
     /// <summary>
+    /// Which main menu shows and its scene: a client with a home server has its own title instead.
+    /// </summary>
+    void MainMenuRows(List<SettingsMenu.Entry> result)
+    {
+        result.Add(new("Main menu style", "Choose the original Kenshi title screen or the Meitou main menu over a live world scene, whatever the UI style.",
+            Choice: new(() => ["Faithful", "Meitou"], () => menu.Config.MeitouMainMenu ? 1 : 0, i => menu.Player.MeitouMainMenu = menu.Config.MeitouMainMenu = i == 1)));
+        if (menu.Player.MeitouMainMenu)
+        {
+            result.Add(new("Main menu scene", "Show Okran's Pride or the region where you last played in singleplayer or multiplayer. "
+                + "This does not change what Continue loads.",
+                Choice: new(() => ["Default", "Where you left off"], () => menu.Config.MainMenuSceneFromSave ? 1 : 0,
+                    i => menu.Config.MainMenuSceneFromSave = i == 1)));
+        }
+    }
+
+    /// <summary>
     /// The Interface page: UI style, units, floaters, font size, interface scale, animations, names, markers and the mouse.
     /// </summary>
     internal void InterfaceRows(List<SettingsMenu.Entry> result)
@@ -600,15 +616,8 @@ sealed class GamePages(SettingsMenu menu)
                     v => menu.Player.WorldMap.SingleplayerMapPins = menu.Config.SingleplayerMapPins = v, OnOff: true)));
         }
 
-        result.Add(new("Main menu style", "Choose the original Kenshi title screen or the Meitou main menu over a live world scene, whatever the UI style.",
-            Choice: new(() => ["Faithful", "Meitou"], () => menu.Config.MeitouMainMenu ? 1 : 0, i => menu.Player.MeitouMainMenu = menu.Config.MeitouMainMenu = i == 1)));
-        if (menu.Player.MeitouMainMenu)
-        {
-            result.Add(new("Main menu scene", "Show Okran's Pride or the region where you last played in singleplayer or multiplayer. "
-                + "This does not change what Continue loads.",
-                Choice: new(() => ["Default", "Where you left off"], () => menu.Config.MainMenuSceneFromSave ? 1 : 0,
-                    i => menu.Config.MainMenuSceneFromSave = i == 1)));
-        }
+        if (menu.Player.Home is null) MainMenuRows(result);
+
         result.Add(new("Speed units", "The unit of the run speed in the character's information panel, and with it of weapon ranges and "
             + "bolt speeds: yards and ft/s with mph, metres and m/s with km/h (the game: mph, the weapons metric).",
             Choice: new(() => ["mph", "km/h"], () => (int)menu.Config.SpeedUnit, i => menu.Player.SpeedUnit = menu.Config.SpeedUnit = (SpeedUnit)i)));

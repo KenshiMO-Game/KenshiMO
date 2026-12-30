@@ -1,0 +1,22 @@
+{
+  // The server the title's main button enters. A kenshimo.json in the data folder can replace any of these keys.
+  "server": "127.0.0.1:27015",
+
+  // The towns drawn on the title's map. x and z: the place in the world. safeMeters: the safe zone, as in the server's mundo.json.
+  // start: a new player can begin there (the server's spawnTowns). note: an English text of the client's catalogues.
+  "towns": [
+    { "name": "Blister Hill", "note": "Holy capital", "x": -37262, "z": -43587, "safeMeters": 900 },
+    { "name": "Stack", "note": "Holy Nation", "x": -56047, "z": -13188, "safeMeters": 700, "start": true, "noteLeft": true },
+    { "name": "The Hub", "note": "No man's land", "x": -50979, "z": 2932, "safeMeters": 250, "start": true },
+    { "name": "Squin", "note": "Shek Kingdom", "x": -62461, "z": 16347, "safeMeters": 700, "start": true, "noteLeft": true, "noteUp": true },
+    { "name": "Admag", "note": "Shek capital", "x": -89275, "z": 15301, "safeMeters": 900, "noteUp": true }
+  ],
+
+  // The roads drawn between them: points in the world.
+  "roads": [
+    [[-89275, 15301], [-80730, 17150], [-72290, 16030], [-62461, 16347]],
+    [[-62461, 16347], [-57700, 15500], [-54190, 13000], [-52070, 8610], [-50979, 2932]],
+    [[-50979, 2932], [-53950, -1770], [-55630, -7090], [-56047, -13188]],
+    [[-56047, -13188], [-50960, -23610], [-44290, -30820], [-38800, -36820], [-37262, -43587]]
+  ]
+}

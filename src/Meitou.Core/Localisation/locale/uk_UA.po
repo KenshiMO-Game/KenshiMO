@@ -17151,3 +17151,81 @@ msgstr "Як у Kenshi"
 
 msgid "The language of the game: interface, items, dialogue and server messages."
 msgstr "Мова гри: інтерфейс, предмети, діалоги та повідомлення сервера."
+
+msgid "Holy capital"
+msgstr "Священна столиця"
+
+msgid "Holy Nation"
+msgstr "Свята Нація"
+
+msgid "No man's land"
+msgstr "Нічия земля"
+
+msgid "Shek Kingdom"
+msgstr "Королівство шеків"
+
+msgid "Shek capital"
+msgstr "Столиця шеків"
+
+msgid "Circles: safe zone"
+msgstr "Кола: безпечна зона"
+
+msgid "Back"
+msgstr "Назад"
+
+msgid "Looking for the server…"
+msgstr "Пошук сервера…"
+
+msgid "Online, {1} of {2} players"
+msgstr "У мережі, гравців: {1} з {2}"
+
+msgid "Full, {1} of {2} players"
+msgstr "Місць немає, гравців: {1} з {2}"
+
+msgid "The server runs another version"
+msgstr "На сервері інша версія"
+
+msgid "Server offline"
+msgstr "Сервер не в мережі"
+
+msgid "Connecting…"
+msgstr "Підключення…"
+
+msgid "Click to cancel"
+msgstr "Натисніть, щоб скасувати"
+
+msgid "Try again"
+msgstr "Повторити"
+
+msgid "Update the game to play"
+msgstr "Оновіть гру, щоб грати"
+
+msgid "Join the queue"
+msgstr "Стати в чергу"
+
+msgid "Back to {1}"
+msgstr "Повернутися: {1}"
+
+msgid "Choose another town on the map"
+msgstr "Виберіть інше місто на мапі"
+
+msgid "This client only plays on the KenshiMO server."
+msgstr "Цей клієнт грає лише на сервері KenshiMO."
+
+msgid "This is a multiplayer Clans game. Loading it here plays its first faction, not your own, which stays in the save."
+msgstr "Це мережева гра кланів. Якщо завантажити її тут, ви гратимете за її першу фракцію, а не за свою; ваша залишається у збереженні."
+
+msgid "Online, players: {1}"
+msgstr "У мережі, гравців: {1}"
+
+msgid "Out in the open: {1}"
+msgstr "Просто неба: {1}"
+
+msgid "A modified version of MeitouClient, by VlcekM and contributors"
+msgstr "Змінена версія MeitouClient від VlcekM та учасників"
+
+msgid "Free software under the {1} licence"
+msgstr "Вільна програма за ліцензією {1}"
+
+msgid "Not affiliated with Lo-Fi Games, the makers of Kenshi"
+msgstr "Не пов’язано з Lo-Fi Games, творцями Kenshi"

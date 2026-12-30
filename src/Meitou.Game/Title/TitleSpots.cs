@@ -180,8 +180,8 @@ static class TitleSpots
     /// </summary>
     internal static void PlaceTitle(GameOptions game, WorldOptions world, Content.GameInstall install, UserConfig config)
     {
-        bool liveTitle = (game.MeitouMainMenu ?? config.MeitouMainMenu) || ChristmasMenu(config.ChristmasMask);
-        if (!game.TitlePreview && (!game.BootsToTitle || !liveTitle)) return;
+        // The home server's title covers the world with its map (PlayerInterface.Home): only a picture of the old title asks for its place.
+        if (!game.TitlePreview) return;
         if ((world.X, world.Z) != TitleComposition.Focus || world.Town is not null || world.Zone is not null) return;
 
         TitleComposition.Spot = PreferredCode(config, install, game.TitlePreview);

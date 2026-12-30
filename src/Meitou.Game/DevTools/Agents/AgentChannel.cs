@@ -771,7 +771,8 @@ sealed class AgentChannel(GameHost host)
         Add("clipboard", "clipboard", "print the game's clipboard text as a JSON string (null when it holds none)",
             (_, con) => { string json = JsonSerializer.Serialize(host.Player.ClipboardRead?.Invoke()); PrintData(con, json); });
 
-        Add("type", "type <text>", "type text into the interface's field being edited, then Enter", ControlType);
+        Add("type", "type [--open] <text>", "type text into the interface's field being edited, then Enter (not with --open)", ControlType);
+        Add("escape", "escape", "press Escape in the interface", (_, con) => con.Print(EscapeInterface() ? "taken" : "nothing took it"));
         Add("store", "store look | buy <row> <count> | sell <row> <count> <price> | back <row> <count>",
             "act in the server's store as its Market tab does; answers with the store as it was before", ControlStore);
         Add("ui-open", "ui-open settings[:<page>]", "open the settings window, on a page (" + string.Join(", ", SettingsMenu.PageNames) + ")",
@@ -786,15 +787,22 @@ sealed class AgentChannel(GameHost host)
     {
         if (args.Count == 0)
         {
-            con.Error("usage: type <text>");
+            con.Error("usage: type [--open] <text>");
             return;
         }
 
-        string text = string.Join(' ', args);
+        // The Meitou windows take the text on the next frame: a prompt that Enter closes needs --open and a click on its button.
+        bool open = args[0] == "--open";
+        string text = string.Join(' ', open ? args.Skip(1) : args);
         foreach (char c in text) host.Player.UiText(c);
-        host.Player.UiKey(Meitou.Game.Host.Input.Key.Enter, false, false);
+        if (!open) host.Player.UiKey(Meitou.Game.Host.Input.Key.Enter, false, false);
         con.Print($"typed {text}");
     }
+
+    /// <summary>
+    /// The <c>escape</c> command's key press; false when no part of the interface took it.
+    /// </summary>
+    bool EscapeInterface() => host.Player.UiKey(Meitou.Game.Host.Input.Key.Escape, false, false);
 
     /// <summary>
     /// The <c>store</c> command: one <see cref="Simulation.Player.SeatStoreCommand"/>, for a client that draws no window.

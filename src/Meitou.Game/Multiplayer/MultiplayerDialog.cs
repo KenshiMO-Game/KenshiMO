@@ -211,11 +211,12 @@ sealed class MultiplayerDialog(PlayerInterface player)
     });
 
     /// <summary>
-    /// Runs the requested action only after both first-visit prompts succeed. Cancelling either leaves the player at the title.
+    /// Runs the requested action only after both first-visit prompts succeed. Cancelling either leaves the player at the title. The warning is about
+    /// saves the player hosts: a client with a home server only asks the name.
     /// </summary>
     internal void WithUsername(Action ready)
     {
-        if (!Settings.DisclaimerAccepted)
+        if (!Settings.DisclaimerAccepted && player.Home is null)
         {
             ShowDisclaimer(ready);
             return;
@@ -798,7 +799,7 @@ sealed class MultiplayerDialog(PlayerInterface player)
     /// <summary>
     /// Opens a masked prompt asking for the server's join password and connects when confirmed.
     /// </summary>
-    void OpenPasswordPrompt(JoinRequest request, string playerId, bool wrong)
+    internal void OpenPasswordPrompt(JoinRequest request, string playerId, bool wrong)
     {
         string hint = wrong ? Loc.Tr("Wrong server password. Try again.") : Loc.Tr("Enter the password for {1}.", request.Display);
         player.PromptText(TitleMenu.UpperTr("Server password"), hint, Loc.Tr("Password"), "", 128,

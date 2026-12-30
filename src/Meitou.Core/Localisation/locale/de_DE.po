@@ -17156,3 +17156,81 @@ msgstr "Wie in Kenshi"
 
 msgid "The language of the game: interface, items, dialogue and server messages."
 msgstr "Die Sprache des Spiels: Oberfläche, Gegenstände, Dialoge und Servermeldungen."
+
+msgid "Holy capital"
+msgstr "Heilige Hauptstadt"
+
+msgid "Holy Nation"
+msgstr "Heilige Nation"
+
+msgid "No man's land"
+msgstr "Niemandsland"
+
+msgid "Shek Kingdom"
+msgstr "Königreich Shek"
+
+msgid "Shek capital"
+msgstr "Hauptstadt der Shek"
+
+msgid "Circles: safe zone"
+msgstr "Kreise: Schutzzone"
+
+msgid "Back"
+msgstr "Zurück"
+
+msgid "Looking for the server…"
+msgstr "Server wird gesucht…"
+
+msgid "Online, {1} of {2} players"
+msgstr "Online, {1} von {2} Spielern"
+
+msgid "Full, {1} of {2} players"
+msgstr "Voll, {1} von {2} Spielern"
+
+msgid "The server runs another version"
+msgstr "Der Server hat eine andere Version"
+
+msgid "Server offline"
+msgstr "Server offline"
+
+msgid "Connecting…"
+msgstr "Verbindung wird hergestellt…"
+
+msgid "Click to cancel"
+msgstr "Zum Abbrechen klicken"
+
+msgid "Try again"
+msgstr "Erneut versuchen"
+
+msgid "Update the game to play"
+msgstr "Aktualisiere das Spiel, um zu spielen"
+
+msgid "Join the queue"
+msgstr "In die Warteschlange"
+
+msgid "Back to {1}"
+msgstr "Zurück nach {1}"
+
+msgid "Choose another town on the map"
+msgstr "Wähle eine andere Stadt auf der Karte"
+
+msgid "This client only plays on the KenshiMO server."
+msgstr "Dieser Client spielt nur auf dem KenshiMO-Server."
+
+msgid "This is a multiplayer Clans game. Loading it here plays its first faction, not your own, which stays in the save."
+msgstr "Dies ist ein Clans-Spiel für mehrere Spieler. Wenn du es hier lädst, spielst du seine erste Fraktion und nicht deine eigene, die im Spielstand bleibt."
+
+msgid "Online, players: {1}"
+msgstr "Online, Spieler: {1}"
+
+msgid "Out in the open: {1}"
+msgstr "Im offenen Gelände: {1}"
+
+msgid "A modified version of MeitouClient, by VlcekM and contributors"
+msgstr "Eine veränderte Version von MeitouClient, von VlcekM und Mitwirkenden"
+
+msgid "Free software under the {1} licence"
+msgstr "Freie Software unter der Lizenz {1}"
+
+msgid "Not affiliated with Lo-Fi Games, the makers of Kenshi"
+msgstr "Nicht verbunden mit Lo-Fi Games, den Entwicklern von Kenshi"

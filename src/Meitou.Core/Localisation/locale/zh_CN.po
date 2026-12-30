@@ -17945,3 +17945,81 @@ msgstr "与 Kenshi 相同"
 
 msgid "The language of the game: interface, items, dialogue and server messages."
 msgstr "游戏语言：界面、物品、对话和服务器消息。"
+
+msgid "Holy capital"
+msgstr "圣国首都"
+
+msgid "Holy Nation"
+msgstr "圣国"
+
+msgid "No man's land"
+msgstr "无主之地"
+
+msgid "Shek Kingdom"
+msgstr "沙克王国"
+
+msgid "Shek capital"
+msgstr "沙克首都"
+
+msgid "Circles: safe zone"
+msgstr "圆圈：安全区"
+
+msgid "Back"
+msgstr "返回"
+
+msgid "Looking for the server…"
+msgstr "正在查找服务器…"
+
+msgid "Online, {1} of {2} players"
+msgstr "在线，玩家 {1}/{2}"
+
+msgid "Full, {1} of {2} players"
+msgstr "已满，玩家 {1}/{2}"
+
+msgid "The server runs another version"
+msgstr "服务器使用的是其他版本"
+
+msgid "Server offline"
+msgstr "服务器离线"
+
+msgid "Connecting…"
+msgstr "正在连接…"
+
+msgid "Click to cancel"
+msgstr "点击取消"
+
+msgid "Try again"
+msgstr "重试"
+
+msgid "Update the game to play"
+msgstr "请更新游戏后再玩"
+
+msgid "Join the queue"
+msgstr "加入队列"
+
+msgid "Back to {1}"
+msgstr "返回{1}"
+
+msgid "Choose another town on the map"
+msgstr "可在地图上选择其他城镇"
+
+msgid "This client only plays on the KenshiMO server."
+msgstr "此客户端只能在 KenshiMO 服务器上游玩。"
+
+msgid "This is a multiplayer Clans game. Loading it here plays its first faction, not your own, which stays in the save."
+msgstr "这是氏族模式的多人游戏。在这里读取时，你扮演的是其中的第一个派系，而不是你自己的派系；你的派系仍保留在存档中。"
+
+msgid "Online, players: {1}"
+msgstr "在线，玩家：{1}"
+
+msgid "Out in the open: {1}"
+msgstr "野外：{1}"
+
+msgid "A modified version of MeitouClient, by VlcekM and contributors"
+msgstr "MeitouClient 的修改版，原作者 VlcekM 及贡献者"
+
+msgid "Free software under the {1} licence"
+msgstr "以 {1} 许可证发布的自由软件"
+
+msgid "Not affiliated with Lo-Fi Games, the makers of Kenshi"
+msgstr "与 Kenshi 的开发商 Lo-Fi Games 无关"

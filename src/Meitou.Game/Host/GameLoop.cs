@@ -422,7 +422,7 @@ sealed class GameLoop(GameHost host)
         _display = new VulkanDisplay(_headless ? null : WindowOptions.Default with
         {
             Size = new Vector2D<int>(host.WorldOptions.Width, host.WorldOptions.Height),
-            Title = "MeitouClient",
+            Title = "KenshiMO",
             // Hidden while the device is made (a second or two in which nothing can be drawn), shown maximised with the first loading frame.
             IsVisible = false,
             FramesPerSecond = 0,

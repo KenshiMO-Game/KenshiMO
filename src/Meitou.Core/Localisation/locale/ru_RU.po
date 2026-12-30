@@ -17163,3 +17163,81 @@ msgstr "Как в Kenshi"
 
 msgid "The language of the game: interface, items, dialogue and server messages."
 msgstr "Язык игры: интерфейс, предметы, диалоги и сообщения сервера."
+
+msgid "Holy capital"
+msgstr "Священная столица"
+
+msgid "Holy Nation"
+msgstr "Святая Нация"
+
+msgid "No man's land"
+msgstr "Ничья земля"
+
+msgid "Shek Kingdom"
+msgstr "Королевство шеков"
+
+msgid "Shek capital"
+msgstr "Столица шеков"
+
+msgid "Circles: safe zone"
+msgstr "Круги: безопасная зона"
+
+msgid "Back"
+msgstr "Назад"
+
+msgid "Looking for the server…"
+msgstr "Поиск сервера…"
+
+msgid "Online, {1} of {2} players"
+msgstr "В сети, игроков: {1} из {2}"
+
+msgid "Full, {1} of {2} players"
+msgstr "Мест нет, игроков: {1} из {2}"
+
+msgid "The server runs another version"
+msgstr "На сервере другая версия"
+
+msgid "Server offline"
+msgstr "Сервер не в сети"
+
+msgid "Connecting…"
+msgstr "Подключение…"
+
+msgid "Click to cancel"
+msgstr "Нажмите для отмены"
+
+msgid "Try again"
+msgstr "Повторить"
+
+msgid "Update the game to play"
+msgstr "Обновите игру, чтобы играть"
+
+msgid "Join the queue"
+msgstr "Встать в очередь"
+
+msgid "Back to {1}"
+msgstr "Вернуться: {1}"
+
+msgid "Choose another town on the map"
+msgstr "Выберите другой город на карте"
+
+msgid "This client only plays on the KenshiMO server."
+msgstr "Этот клиент играет только на сервере KenshiMO."
+
+msgid "This is a multiplayer Clans game. Loading it here plays its first faction, not your own, which stays in the save."
+msgstr "Это сетевая игра в режиме «Кланы». Если загрузить её здесь, вы будете играть за её первую фракцию, а не за свою; ваша остаётся в сохранении."
+
+msgid "Online, players: {1}"
+msgstr "В сети, игроков: {1}"
+
+msgid "Out in the open: {1}"
+msgstr "Под открытым небом: {1}"
+
+msgid "A modified version of MeitouClient, by VlcekM and contributors"
+msgstr "Изменённая версия MeitouClient от VlcekM и участников"
+
+msgid "Free software under the {1} licence"
+msgstr "Свободная программа под лицензией {1}"
+
+msgid "Not affiliated with Lo-Fi Games, the makers of Kenshi"
+msgstr "Не связано с Lo-Fi Games, создателями Kenshi"

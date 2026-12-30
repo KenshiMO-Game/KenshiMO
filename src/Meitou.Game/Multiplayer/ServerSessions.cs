@@ -255,7 +255,7 @@ sealed class ServerSessions(GameHost host) : IServerJoin
         var game = host.GameOptions;
         if (!game.TitleOnServerMods || game.PendingJoin is not null || Connecting || ModParityPrompt.Busy) return false;
         if (host.Player.Frontend.PendingConfirmation is not null || host.Transitions.ActiveSceneLoad is not null) return false;
-        if (_passwordPrompt is not null && host.Player.MultiplayerDialog.IsOpen) return false;
+        if (_passwordPrompt is not null && (host.Player.MultiplayerDialog.IsOpen || host.Player.Home is not null)) return false;
 
         TitleArguments = TakeFailure() is { } failure ? ["--title-notice", failure] : [];
         Console.WriteLine("multiplayer  the join ended on the server's mods: starting the title again on the player's own");
@@ -843,11 +843,18 @@ sealed class ServerSessions(GameHost host) : IServerJoin
 
     /// <summary>
     /// A friend's Join Game or an accepted invite (<see cref="SteamSession.JoinHandler"/>): at the title the join starts in the Multiplayer window; in a
-    /// game the player is asked first, and the join starts once that game was left for the title. Ignored while a join or a load runs.
+    /// game the player is asked first, and the join starts once that game was left for the title. Ignored while a join or a load runs. A client with a
+    /// home server (<see cref="Kenshimo.HomeServer"/>) follows no invite to another.
     /// </summary>
     internal void JoinFriend(Meitou.Join.JoinTarget target)
     {
         var request = JoinInput.FromInvite(target);
+        if (host.Player.Home is { } home && !home.Is(request))
+        {
+            host.Player.Notice(Loc.Tr("This client only plays on the KenshiMO server."), error: true);
+            return;
+        }
+
         if (CanJoin())
         {
             StartFriendJoin(request);
@@ -913,7 +920,7 @@ sealed class ServerSessions(GameHost host) : IServerJoin
         var dialog = host.Player.MultiplayerDialog;
         dialog.WithUsername(() =>
         {
-            if (Start(request, dialog.PlayerId, password)) dialog.ShowJoining(request.Display);
+            if (Start(request, dialog.PlayerId, password) && host.Player.Home is null) dialog.ShowJoining(request.Display);
         });
     }
 

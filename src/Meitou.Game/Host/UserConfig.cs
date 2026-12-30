@@ -1824,6 +1824,12 @@ sealed class UserConfig
     public string? LastTitleRegion { get; set; }
 
     /// <summary>
+    /// Where the player left their character on the home server, for the title (<see cref="Kenshimo.HomeServer"/>); null for none.
+    /// </summary>
+    [BenchmarkNeutral]
+    public Kenshimo.HomeVisit? HomeVisit { get; set; }
+
+    /// <summary>
     /// The code mods' settings the player changed (docs/modding.md "Settings"): mod id to setting key to the value as text; a default is not kept.
     /// </summary>
     public Dictionary<string, Dictionary<string, string>> ModSettings { get; set; } = [];

@@ -131,9 +131,24 @@ sealed class PlayerInterfaceServices(GameHost host)
         ui.MultiplayerDialog.SaveSettings = host.Config.Save;
         ui.MultiplayerDialog.Joins = host.Servers;
         ui.MultiplayerDialog.Browser.LocalMods = LocalModsHash;
+        if (ui.Home is { } home)
+        {
+            home.Visit = host.Config.HomeVisit;
+            home.KeepVisit = KeepHomeVisit;
+        }
+
         ui.HostMenu.Connection = host.Replica;
         ui.ServerSettings = host.Servers.WorldSettings;
         ui.Frontend.StartNotice = host.GameOptions.TitleNotice;
+    }
+
+    /// <summary>
+    /// Writes where the player left off on the home server at once, so a quit or crash keeps it.
+    /// </summary>
+    void KeepHomeVisit(Kenshimo.HomeVisit? visit)
+    {
+        host.Config.HomeVisit = visit;
+        host.Config.Save();
     }
 
     /// <summary>

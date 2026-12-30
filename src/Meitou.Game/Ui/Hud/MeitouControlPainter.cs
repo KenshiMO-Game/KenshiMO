@@ -506,6 +506,12 @@ internal sealed class MeitouControlPainter
         UiRect content = UiTextLayout.ContentRect(resources, c, uiScale);
         if (content.Width <= 1f || content.Height <= 1f) content = b;
 
+        if (c.Properties.GetValueOrDefault(PlainBannerProperty) == "true")
+        {
+            DrawPlainBanner(canvas.Renderer, c, StripTags(c.Caption), content, px, baseColour);
+            return;
+        }
+
         if (IsBannerFont(fontName))
         {
             string plain = StripTags(c.Caption);
@@ -571,6 +577,22 @@ internal sealed class MeitouControlPainter
         if (scrolled) canvas.Renderer.PushClip(content);
         DrawColouredLines(canvas.Renderer, layout, content, startY, px, baseColour, align, shadow, tooltipRemap);
         if (scrolled) canvas.Renderer.PopClip();
+    }
+
+    /// <summary>
+    /// The property of a control whose text is in the banner font as written, aligned as it says and without the shadow.
+    /// </summary>
+    internal const string PlainBannerProperty = "PlainBanner";
+
+    /// <summary>
+    /// Draws a <see cref="PlainBannerProperty"/> text: <see cref="MeitouUiRenderer.DrawBannerText"/> centres it in a box of its own width.
+    /// </summary>
+    static void DrawPlainBanner(MeitouUiRenderer renderer, UiControl c, string text, UiRect content, float px, Vector4 colour)
+    {
+        const float fit = 8;
+        float width = renderer.MeasureBannerText(text, px, uppercase: false);
+        float left = UiTextLayout.LineLeft(content, width, c.Properties.GetValueOrDefault("TextAlign") ?? "Left VCenter");
+        renderer.DrawBannerText(text, content with { X = left - fit, Width = width + 2 * fit + 1 }, px, colour, shadow: false, uppercase: false);
     }
 
     /// <summary>

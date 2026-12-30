@@ -376,10 +376,12 @@ sealed class FeedbackPanel(PlayerInterface player)
     }
 
     /// <summary>
-    /// The title, game menu and HUD editor keep Feedback accessible even if hidden during play.
+    /// The title, game menu and HUD editor keep Feedback accessible even if hidden during play. The home server's title leaves it out: the reports go
+    /// to Meitou's own service.
     /// </summary>
     bool ShowFeedback()
     {
+        if (player.TitleOpen && player.Home is not null) return false;
         if (!UsesHudLayout) return player.FeedbackButtonInPlay || player.TitleOpen || player.FaithfulScreens.IsOpen("menu");
 
         var hud = player.HudComposer!;

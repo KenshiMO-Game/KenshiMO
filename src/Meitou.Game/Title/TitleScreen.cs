@@ -168,6 +168,7 @@ sealed class TitleScreen(GameHost host)
     {
         if (host.GameOptions.Server || host.Player.TitleOpen || host.Player.CharacterEditor.EditorOpen) return;
         if (host.Transitions.ActiveSceneLoad is not null || !host.Player.Viewer.Exists) return;
+        host.Player.Home?.Remember();
         if (TitleSpots.LastPlace(host.Player) is not { } at) return;
 
         var region = host.Player.BiomeBanner.RegionAt?.Invoke(at.X, at.Z);

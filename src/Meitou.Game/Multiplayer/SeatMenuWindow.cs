@@ -23,7 +23,7 @@ sealed class SeatMenuWindow(PlayerInterface player)
     internal void Poll()
     {
         var viewer = player.Viewer;
-        if (viewer.InCreation || !viewer.Starter.IsNone || viewer.CreationMembers.Count > 0 || !viewer.Exists) return;
+        if (!player.HasCharacter) return;
         foreach (var menu in viewer.Menus)
         {
             if (menu.Prompt <= 0 || _prompted.GetValueOrDefault(menu.Command) == menu.Prompt) continue;

@@ -17147,3 +17147,81 @@ msgstr "Kenshi와 동일"
 
 msgid "The language of the game: interface, items, dialogue and server messages."
 msgstr "게임 언어: 인터페이스, 아이템, 대화, 서버 메시지."
+
+msgid "Holy capital"
+msgstr "신성한 수도"
+
+msgid "Holy Nation"
+msgstr "신성 왕국"
+
+msgid "No man's land"
+msgstr "주인 없는 땅"
+
+msgid "Shek Kingdom"
+msgstr "셰크 왕국"
+
+msgid "Shek capital"
+msgstr "셰크 수도"
+
+msgid "Circles: safe zone"
+msgstr "원: 안전 구역"
+
+msgid "Back"
+msgstr "뒤로"
+
+msgid "Looking for the server…"
+msgstr "서버를 찾는 중…"
+
+msgid "Online, {1} of {2} players"
+msgstr "온라인, 플레이어 {1}/{2}명"
+
+msgid "Full, {1} of {2} players"
+msgstr "가득 참, 플레이어 {1}/{2}명"
+
+msgid "The server runs another version"
+msgstr "서버의 버전이 다릅니다"
+
+msgid "Server offline"
+msgstr "서버 오프라인"
+
+msgid "Connecting…"
+msgstr "연결 중…"
+
+msgid "Click to cancel"
+msgstr "클릭하면 취소"
+
+msgid "Try again"
+msgstr "다시 시도"
+
+msgid "Update the game to play"
+msgstr "플레이하려면 게임을 업데이트하세요"
+
+msgid "Join the queue"
+msgstr "대기열 참가"
+
+msgid "Back to {1}"
+msgstr "{1}(으)로 돌아가기"
+
+msgid "Choose another town on the map"
+msgstr "지도에서 다른 마을을 고를 수 있습니다"
+
+msgid "This client only plays on the KenshiMO server."
+msgstr "이 클라이언트는 KenshiMO 서버에서만 플레이할 수 있습니다."
+
+msgid "This is a multiplayer Clans game. Loading it here plays its first faction, not your own, which stays in the save."
+msgstr "이것은 멀티플레이 클랜 게임입니다. 여기서 불러오면 자신의 세력이 아니라 첫 번째 세력으로 플레이합니다. 자신의 세력은 저장 파일에 남아 있습니다."
+
+msgid "Online, players: {1}"
+msgstr "온라인, 플레이어: {1}명"
+
+msgid "Out in the open: {1}"
+msgstr "야외: {1}"
+
+msgid "A modified version of MeitouClient, by VlcekM and contributors"
+msgstr "VlcekM과 기여자들이 만든 MeitouClient의 수정판"
+
+msgid "Free software under the {1} licence"
+msgstr "{1} 라이선스의 자유 소프트웨어"
+
+msgid "Not affiliated with Lo-Fi Games, the makers of Kenshi"
+msgstr "Kenshi 제작사 Lo-Fi Games와 관련이 없습니다"

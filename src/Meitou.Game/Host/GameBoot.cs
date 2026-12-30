@@ -477,6 +477,7 @@ sealed class GameBoot(GameHost host, NewGameStart? start) : IDisposable
         host.Player = new PlayerInterface(host.Session, pickGround, host.Characters.DrawnPosition);
         host.Player.LoadUi(host.GameOptions.UiMode ?? host.Config.UiMode, host.Assets.Find);
         host.Player.MeitouMainMenu = host.GameOptions.MeitouMainMenu ?? host.Config.MeitouMainMenu;
+        if (!host.GameOptions.Server && !host.GameOptions.TitlePreview) host.Player.Home = new(host.Player, Kenshimo.HomeFile.Load());
         ApplyPlayerConfig(host.Player, host.Config, () => host.Gpu?.Guard?.Active == true);
     }
 

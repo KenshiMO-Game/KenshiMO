@@ -258,7 +258,8 @@ print one line every 5 s (seated, refused, closed, frames, KB/s a bot, failed fr
 | `trade` | `trade \| trade open <trader id> \| trade buy\|sell <item name> [n] \| trade close` |
 | `ui-click` | `ui-click <label\|index> \| ui-click [--id <widgetId>] [--label <text>] [--screen <name>] [--index <n>]` |
 | `store` | `store look \| buy <row> <count> \| sell <row> <count> <price> \| back <row> <count>` (the server's store; answers with it as it was before) |
-| `type` | `type <text>`: into the interface field being edited, then Enter |
+| `escape` | `escape`: presses Escape in the interface |
+| `type` | `type [--open] <text>`: into the interface field being edited, then Enter (not with `--open`: a Meitou message box takes the text a frame later, so click its button) |
 | `ui-open` | `ui-open settings[:<page>]` or `ui-open hub` / `ui-open titles` (Clans contribution dialog or titles menu and private status) or `ui-open <menu or store command>` (what the server offers) |
 | `ui-set` | `ui-set <label\|index> <0..1> \| ui-set [--id ..] [--label ..] [--screen ..] [--index ..] <0..1>` |
 | `ui-tree` | `ui-tree` |

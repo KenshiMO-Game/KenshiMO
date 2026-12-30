@@ -883,6 +883,15 @@ internal sealed class HudComposer : IDisposable
     }
 
     /// <summary>
+    /// The width of <paramref name="text"/> as written in the banner font at <paramref name="pixels"/>.
+    /// </summary>
+    public float MeasureBannerText(string text, float pixels, float fontSizeSetting)
+    {
+        _renderer.FontScale = ComputeFontScale(fontSizeSetting);
+        return _renderer.MeasureBannerText(text, pixels, uppercase: false);
+    }
+
+    /// <summary>
     /// Measures <paramref name="text"/> at explicit pixel size <paramref name="pixels"/> using <see cref="MeitouUiRenderer"/>.
     /// </summary>
     public UiPainter.TextSize MeasurePixelText(string text, float wrapWidth, int pixels, float fontSizeSetting)

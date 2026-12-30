@@ -148,7 +148,7 @@ sealed class TitleMenu(PlayerInterface player)
     /// <summary>
     /// Button <paramref name="name"/>'s eased hover progress (0..1), moved towards <paramref name="hovered"/> over 0.16 s.
     /// </summary>
-    float TitleHover(string name, bool hovered)
+    internal float TitleHover(string name, bool hovered)
     {
         var states = _menuHover ??= [];
         long now = System.Diagnostics.Stopwatch.GetTimestamp();
@@ -345,7 +345,7 @@ sealed class TitleMenu(PlayerInterface player)
     /// <summary>
     /// A title button with nothing drawn: no skin, caption or background, the same bounds and action.
     /// </summary>
-    static UiControl Hollow(UiControl c) => c with { Skin = "", Caption = "", Background = Vector4.Zero };
+    internal static UiControl Hollow(UiControl c) => c with { Skin = "", Caption = "", Background = Vector4.Zero };
 
     /// <summary>
     /// The tight box of a button's icon in the atlas, cached per crop.

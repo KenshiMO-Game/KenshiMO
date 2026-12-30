@@ -1301,12 +1301,17 @@ internal sealed unsafe class MeitouUiRenderer : IDisposable
     }
 
     /// <summary>
+    /// The font resource of the game's stamp face.
+    /// </summary>
+    internal const string BannerFont = "Kenshi_BannerTextFont";
+
+    /// <summary>
     /// The file of the game's banner font resource, which a language's own <c>kenshi_fonts.xml</c> names (the western stamp face
     /// <c>MailartRubberstamp-Regular.ttf</c> has no Cyrillic, so Russian brings <c>Mount.ttf</c>), else the stamp face; null when neither is there.
     /// </summary>
     static string? BannerFontFile(MyGuiResources resources, Func<string, string?> resolve)
     {
-        var spec = resources.Resources.TryGetValue("Kenshi_BannerTextFont", out var resource) ? MyGuiTrueTypeFont.Read(resource) : null;
+        var spec = resources.Resources.TryGetValue(BannerFont, out var resource) ? MyGuiTrueTypeFont.Read(resource) : null;
         return (spec is null ? null : resolve(spec.Source)) ?? resolve("MailartRubberstamp-Regular.ttf");
     }
 

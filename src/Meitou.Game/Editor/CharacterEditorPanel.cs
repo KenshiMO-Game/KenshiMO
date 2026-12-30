@@ -249,12 +249,26 @@ sealed class CharacterEditorPanel(PlayerInterface player)
             AnyCharacter = anyCharacter,
             SpawnTowns = kind == EditKind.Creation && player.Viewer.SpawnTowns is { Count: > 1 } towns ? new SpawnTownPicker([.. towns.Select(ServerTexts.Of)]) : null,
         };
+        if (kind == EditKind.Creation && player.Home is { } home) StartAsChosen(home);
+
         player.FaithfulScreens.ClearSelection("editor", "SpawnTown");
         Previews.Clear();
         player.FaithfulScreens.Open("editor");
         ShowEditorCharacter();
         player.UpdateMenuPause();
         return true;
+    }
+
+    /// <summary>
+    /// A character made on the home server starts in the town chosen on the title's map, until the player picks another here; the place of the last
+    /// one is forgotten.
+    /// </summary>
+    void StartAsChosen(Kenshimo.HomeServer home)
+    {
+        if (player.HostMenu.Connection is null) return;
+
+        home.Forget();
+        if (home.StartTown is { } town) Editor?.SpawnTowns?.Prefer(town.Name);
     }
 
     /// <summary>

@@ -14,6 +14,11 @@ internal sealed class SpawnTownPicker
     readonly int[] _indices;
 
     /// <summary>
+    /// The towns in the server's order.
+    /// </summary>
+    readonly IReadOnlyList<string> _towns;
+
+    /// <summary>
     /// Localised captions for the native dropdown.
     /// </summary>
     internal string[] Labels { get; }
@@ -45,7 +50,14 @@ internal sealed class SpawnTownPicker
         Selected = Array.IndexOf(_indices, 0);
         Labels = [.. _indices.Select(i => Loc.Tr("Start in {1}", towns[i]))];
         Items = [.. Labels.Select((label, row) => new UiListItem(row.ToString(CultureInfo.InvariantCulture), label))];
+        _towns = towns;
     }
+
+    /// <summary>
+    /// Chooses the town whose text begins with <paramref name="name"/> (a server may write more after it); keeps the choice when none does.
+    /// </summary>
+    internal void Prefer(string name) =>
+        Select(Array.FindIndex(_indices, i => _towns[i].StartsWith(name, StringComparison.CurrentCultureIgnoreCase)));
 
     /// <summary>
     /// Keeps the choice across character switches until the whole squad is confirmed.

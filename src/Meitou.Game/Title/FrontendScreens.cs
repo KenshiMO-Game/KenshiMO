@@ -712,6 +712,8 @@ sealed class FrontendScreens(PlayerInterface player)
         bool wasOpen = player.FaithfulScreens.IsOpen(window);
         if (title && !(e.Widget == "NewGameButton" && wasOpen)) CloseTitleWindows();
 
+        if (title && player.Home is not null && player.MapTitle.Action(e.Widget)) return;
+
         switch (e.Widget)
         {
             case "ResumeButton": player.FaithfulScreens.Close("menu"); break;
@@ -930,6 +932,13 @@ sealed class FrontendScreens(PlayerInterface player)
             return;
         }
 
+        if (player.Home is not null)
+        {
+            player.Confirm(title, "This is a multiplayer Clans game. Loading it here plays its first faction, not your own, "
+                + "which stays in the save.", load, yes);
+            return;
+        }
+
         player.Confirm(title, "This is a multiplayer Clans game. Loading it here plays its first faction, not your own, "
             + "which stays in the save. To go on with your faction, host it from the main menu.", load, yes,
             player.Viewer.Exists ? null : ("Host", () => player.MultiplayerDialog.OpenHost(slot.Folder)));
@@ -1126,7 +1135,8 @@ sealed class FrontendScreens(PlayerInterface player)
         }
 
         Enable(b, "ExitButton", "CreditsButton", "ReplaysButton", Multiplayer.MultiplayerLayouts.TitleButton);
-        bool mergedImport = player.MeitouMainMenu && player.NativeMeitouHud;
+        bool ownTitle = player.MeitouMainMenu || player.Home is not null;
+        bool mergedImport = ownTitle && player.NativeMeitouHud;
         if (mergedImport)
         {
             // Import game is merged into the reworked Meitou Load Game dialog.
@@ -1144,6 +1154,8 @@ sealed class FrontendScreens(PlayerInterface player)
                 b.Positions[widget] = at;
         }
 
+        foreach (string name in Kenshimo.MapTitle.Widgets) b.Hidden.Add(name);
+
         // Continue is shown only while the last save written still exists (docs/game/ui-screens.md section 3), not greyed out.
         if (ContinueSlot is not null) Enable(b, "ContinueButton");
         else b.Hidden.Add("ContinueButton");
@@ -1152,6 +1164,7 @@ sealed class FrontendScreens(PlayerInterface player)
         if (ShowCredits) BindCredits(b);
 
         b.Text["VersionText"] = player.UiMode == UiMode.Meitou ? "Meitou" : "Meitou - Faithful UI";
+        if (player.Home is not null) player.MapTitle.Bind(b);
     }
 
     /// <summary>
@@ -1173,14 +1186,15 @@ sealed class FrontendScreens(PlayerInterface player)
         var layout = player.FaithfulScreens.Layout("title");
         var panel = player.CharacterEditor.RealBounds(layout, "CreditsPanel");
         var view = player.CharacterEditor.RealBounds(layout, "CreditsPanelContent");
+        string text = player.Home is null ? _credits : Kenshimo.MapTitle.Credits() + _credits;
         double seconds = System.Diagnostics.Stopwatch.GetElapsedTime(_creditsStart).TotalSeconds;
         float scroll = MathF.Round((float)(panel.Height * 0.85 - seconds * 25), MidpointRounding.AwayFromZero);
         b.Positions["CreditsPanelContent"] = view with
         {
             Y = view.Y + scroll,
-            Height = Math.Max(view.Height, _credits.Count(c => c == '\n') * 40 * player.UiScale + 100),
+            Height = Math.Max(view.Height, text.Count(c => c == '\n') * 40 * player.UiScale + 100),
         };
-        b.Text["CreditsPanelContent"] = _credits;
+        b.Text["CreditsPanelContent"] = text;
     }
 
     /// <summary>
@@ -1377,7 +1391,7 @@ sealed class FrontendScreens(PlayerInterface player)
         var root = player.FaithfulScreens.Layout(id).Roots[0];
         var size = root.Position.RelativeTo(new(0, 0, player.Width, player.Height), root.RealPosition);
         float w = Math.Min(size.Width * player.InterfaceScale, player.Width), h = Math.Min(size.Height * player.InterfaceScale, player.Height);
-        float x = player.TitleOpen && !player.MeitouMainMenu ? Math.Min(player.Width / 2f, player.Width - w) : (player.Width - w) / 2;
+        float x = player.TitleOpen && !player.MeitouMainMenu && player.Home is null ? Math.Min(player.Width / 2f, player.Width - w) : (player.Width - w) / 2;
         b.Positions[root.Name] = new(x, (player.Height - h) / 2, w, h);
 
         // Meitou: the save list ends above the buttons' row, where the Kenshi saves tick goes (WithSaveFilter).

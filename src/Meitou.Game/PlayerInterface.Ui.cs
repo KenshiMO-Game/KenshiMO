@@ -143,11 +143,12 @@ sealed partial class PlayerInterface
     /// </summary>
     public bool UiVisible { get; set; } = true;
     /// <summary>
-    /// The seasonal scene temporarily overrides the regular main menu style, independently of <see cref="UiMode"/>.
+    /// The seasonal scene temporarily overrides the regular main menu style, independently of <see cref="UiMode"/>. Off while the map title shows
+    /// (<see cref="Home"/>): it covers the world, as the Faithful title does.
     /// </summary>
     public bool MeitouMainMenu
     {
-        get => field || Title.TitleSpots.ChristmasMenu(Session.ChristmasMask?.Invoke() ?? 0);
+        get => Home is null && (field || Title.TitleSpots.ChristmasMenu(Session.ChristmasMask?.Invoke() ?? 0));
         set;
     } = true;
 
@@ -348,6 +349,22 @@ sealed partial class PlayerInterface
     /// Whether text measurement is available (via <see cref="HudComposer"/> in Meitou mode or <see cref="UiPainter"/> in Faithful mode).
     /// </summary>
     internal bool CanMeasureUiText => NativeMeitouHud || UiPainter is not null;
+
+    /// <summary>
+    /// The width of <paramref name="text"/> in the stamp face at <paramref name="pixels"/>; 0 while text cannot be measured.
+    /// </summary>
+    internal float MeasureBannerText(string text, float pixels) => NativeMeitouHud
+        ? HudComposer!.MeasureBannerText(text, pixels, _fontSize)
+        : UiPainter?.MeasureText(MeitouUiRenderer.BannerFont, text, Height, 0, 0, BannerScale(pixels)).Width ?? 0;
+
+    /// <summary>
+    /// The <c>TextScale</c> that draws the stamp face at <paramref name="pixels"/>.
+    /// </summary>
+    internal float BannerScale(float pixels)
+    {
+        var spec = UiResources.Resources.TryGetValue(MeitouUiRenderer.BannerFont, out var resource) ? MyGuiTrueTypeFont.Read(resource) : null;
+        return spec is { Size: > 0, Resolution: > 0 } ? pixels * 72 / (spec.Size * spec.Resolution) : pixels / 16;
+    }
 
     /// <summary>
     /// Measures <paramref name="text"/> in <paramref name="fontName"/> using <see cref="HudComposer"/> in Meitou mode or
@@ -1405,7 +1422,12 @@ sealed partial class PlayerInterface
         // The conversation panel covers the HUD bar (engine reading of its layout); Graphics settings also hides the HUD for live preview.
         bool hud = !TitleOpen && !CharacterEditor.EditorOpen && !DialogueWindow.ConversationShown && !HideHudForSettings;
         TownPanel.SyncTownPanel(hud);
-        if (!TitleOpen) TitleMenu.ReleaseTitleLogo();
+        if (!TitleOpen)
+        {
+            TitleMenu.ReleaseTitleLogo();
+            if (Home is not null) MapTitle.Release();
+        }
+
         return hud;
     }
 
@@ -1575,7 +1597,7 @@ sealed partial class PlayerInterface
             if (_messageControlsStart < 0 && screen.Id == "message") _messageControlsStart = controls.Count;
             if (screen.Id == "editor") controls.AddRange(CharacterEditor.EditorBackdrop());
             int rangeStart = controls.Count;
-            controls.AddRange(screen.Controls.Where(c => !MeitouMainMenu ||
+            controls.AddRange(screen.Controls.Where(c => !MeitouMainMenu && Home is null ||
                 !c.Properties.TryGetValue("ImageResource", out var resource) || resource != "Kenshi_TitleScreen"));
             if (screen.Id == "title" && MeitouMainMenu && !Frontend.ShowCredits) AddTitleMark(controls);
             if (NativeMeitouHud
@@ -2550,6 +2572,8 @@ sealed partial class PlayerInterface
         // a title window; hiding the credits does not count as closing one). With a title window open the generic Esc below closes it.
         if (FaithfulScreens.IsOpen("title") && FaithfulScreens.OpenScreens.Count == 1)
         {
+            if (Home is not null && MapTitle.Back()) return true;
+
             Frontend.ShowCredits = false;
             ScreenAction?.Invoke(new("menu", "ExitGameButton", "exit"));
             return true;

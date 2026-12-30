@@ -17,9 +17,14 @@ static class TitleLogo
     /// <summary>
     /// The wordmark as straight-alpha RGBA, rows top to bottom, or null when the resource is missing.
     /// </summary>
-    public static RgbaImage? Load()
+    public static RgbaImage? Load() => Load(Resource);
+
+    /// <summary>
+    /// The embedded picture <paramref name="resource"/>, as <see cref="Load()"/> gives the wordmark.
+    /// </summary>
+    internal static RgbaImage? Load(string resource)
     {
-        using var stream = typeof(TitleLogo).Assembly.GetManifestResourceStream(Resource);
+        using var stream = typeof(TitleLogo).Assembly.GetManifestResourceStream(resource);
         if (stream is null) return null;
         using var bytes = new MemoryStream();
         stream.CopyTo(bytes);

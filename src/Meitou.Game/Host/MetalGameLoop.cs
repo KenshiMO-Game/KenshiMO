@@ -290,7 +290,7 @@ sealed class MetalGameLoop(GameHost host, Data.Gameplay.NewGameStart? start)
         _display = new MetalDisplay(WindowOptions.Default with
         {
             Size = new Vector2D<int>(host.WorldOptions.Width, host.WorldOptions.Height),
-            Title = "Meitou (metal)",
+            Title = "KenshiMO (metal)",
             // Made hidden: MacWindow.Show puts it on screen, in front or behind, once its layer and black background are set.
             IsVisible = false,
             FramesPerSecond = 0,

@@ -17147,3 +17147,81 @@ msgstr "Kenshiと同じ"
 
 msgid "The language of the game: interface, items, dialogue and server messages."
 msgstr "ゲームの言語：インターフェース、アイテム、会話、サーバーからのメッセージ。"
+
+msgid "Holy capital"
+msgstr "聖なる首都"
+
+msgid "Holy Nation"
+msgstr "ホーリーネーション"
+
+msgid "No man's land"
+msgstr "無主の地"
+
+msgid "Shek Kingdom"
+msgstr "シェク王国"
+
+msgid "Shek capital"
+msgstr "シェクの首都"
+
+msgid "Circles: safe zone"
+msgstr "円：安全地帯"
+
+msgid "Back"
+msgstr "戻る"
+
+msgid "Looking for the server…"
+msgstr "サーバーを探しています…"
+
+msgid "Online, {1} of {2} players"
+msgstr "オンライン、プレイヤー {1}／{2} 人"
+
+msgid "Full, {1} of {2} players"
+msgstr "満員、プレイヤー {1}／{2} 人"
+
+msgid "The server runs another version"
+msgstr "サーバーのバージョンが違います"
+
+msgid "Server offline"
+msgstr "サーバーはオフラインです"
+
+msgid "Connecting…"
+msgstr "接続中…"
+
+msgid "Click to cancel"
+msgstr "クリックでキャンセル"
+
+msgid "Try again"
+msgstr "再試行"
+
+msgid "Update the game to play"
+msgstr "プレイするにはゲームを更新してください"
+
+msgid "Join the queue"
+msgstr "順番待ちに並ぶ"
+
+msgid "Back to {1}"
+msgstr "{1}へ戻る"
+
+msgid "Choose another town on the map"
+msgstr "地図で別の町を選べます"
+
+msgid "This client only plays on the KenshiMO server."
+msgstr "このクライアントで遊べるのは KenshiMO サーバーだけです。"
+
+msgid "This is a multiplayer Clans game. Loading it here plays its first faction, not your own, which stays in the save."
+msgstr "これはマルチプレイのクランのゲームです。ここでロードすると、自分の勢力ではなく最初の勢力でプレイします。自分の勢力はセーブに残っています。"
+
+msgid "Online, players: {1}"
+msgstr "オンライン、プレイヤー：{1} 人"
+
+msgid "Out in the open: {1}"
+msgstr "野外：{1}"
+
+msgid "A modified version of MeitouClient, by VlcekM and contributors"
+msgstr "VlcekM と協力者による MeitouClient の改変版"
+
+msgid "Free software under the {1} licence"
+msgstr "{1} ライセンスの自由ソフトウェア"
+
+msgid "Not affiliated with Lo-Fi Games, the makers of Kenshi"
+msgstr "Kenshi の開発元 Lo-Fi Games とは関係ありません"

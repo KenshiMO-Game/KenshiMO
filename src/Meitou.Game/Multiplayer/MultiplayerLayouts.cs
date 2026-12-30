@@ -594,7 +594,8 @@ static class MultiplayerLayouts
         const double top = 0.1, bottom = 0.9;
         double height = buttons["ExitButton"].Position.Height, pitch = (bottom - top - height) / (order.Length - 1);
         var spaced = order.Select((name, i) => buttons[name] with { Position = buttons[name].Position with { Y = (float)(top + i * pitch) } }).ToList();
-        var others = background.Children.Where(w => !order.Contains(w.Name));
+        var others = background.Children.Where(w => !order.Contains(w.Name))
+            .Concat(Kenshimo.MapTitle.Widgets.Select(name => import with { Name = name }));
         var widened = background with { Children = [.. spaced, .. others] };
         return title with { Roots = [root with { Children = [widened, .. root.Children.Skip(1)] }, .. title.Roots.Skip(1)] };
     }

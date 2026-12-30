@@ -60,6 +60,11 @@ sealed partial class PlayerInterface(ClientSession session, Func<float, float, f
     internal Simulation.Player.SeatView Viewer => Session.CurrentSnapshot.Viewer;
 
     /// <summary>
+    /// Whether the viewer plays a character of their own: a game has started and the character editor's creation is over.
+    /// </summary>
+    internal bool HasCharacter => Viewer is { Exists: true, InCreation: false, Starter.IsNone: true, CreationMembers.Count: 0 };
+
+    /// <summary>
     /// Whether <paramref name="c"/> is one of the viewer's own characters, as <see cref="Simulation.Player.PlayerFaction.Includes"/> rules it: a player
     /// character of the viewer's faction, or of a faction no player plays while the viewer plays the first (the host's). Another clan's characters are
     /// player characters too, but not the viewer's. Allocates nothing: every character's HUD and feed asks it every frame.
@@ -455,6 +460,14 @@ sealed partial class PlayerInterface(ClientSession session, Func<float, float, f
     /// The Meitou title's main menu, after the Meitou UI kit (docs/meitou-ui.md, "Layout and states").
     /// </summary>
     internal TitleMenu TitleMenu => field ??= new(this);
+    /// <summary>
+    /// The one server this client plays on, with the map title that enters it; null keeps the Meitou or Faithful title and its Multiplayer window.
+    /// </summary>
+    internal Kenshimo.HomeServer? Home { get; set; }
+    /// <summary>
+    /// The title drawn on the world map, shown while <see cref="Home"/> is set.
+    /// </summary>
+    internal Kenshimo.MapTitle MapTitle => field ??= new(this);
     /// <summary>
     /// Speech bubbles over the characters that speak (docs/game/dialogue.md "Ambient conversations", the bubble).
     /// </summary>
@@ -1094,6 +1107,7 @@ sealed partial class PlayerInterface(ClientSession session, Func<float, float, f
         MessageRoller.PollNotice();
         Chat.Poll();
         Frontend.Poll();
+        Home?.Poll();
         Tickets.Poll();
         Warning.Poll();
         RulesPrompt.Poll();
