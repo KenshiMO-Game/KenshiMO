@@ -65,13 +65,13 @@ sealed class HomeUpdates
     volatile int _percent;
 
     /// <summary>
-    /// The versions in the folder <paramref name="page"/>; none for a game that is not installed or a file that names no folder.
+    /// The versions in the folder <paramref name="page"/>; none for a game that is not installed or a folder asked without https.
     /// </summary>
     internal HomeUpdates(string? page)
     {
-        if (!HomeInstall.Installed || string.IsNullOrWhiteSpace(page)) return;
+        if (!HomeInstall.Installed || !HomeDoor.Is(page)) return;
 
-        _manager = new(new SimpleWebSource(page), new UpdateOptions { AllowVersionDowngrade = true });
+        _manager = new(new SimpleWebSource(page!), new UpdateOptions { AllowVersionDowngrade = true });
     }
 
     /// <summary>

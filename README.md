@@ -1,69 +1,50 @@
 <p align="center">
-  <img src="assets/branding/header.png" alt="MeitouClient" width="100%">
+  <img src="docs/kenshimo-header.png" alt="KenshiMO" width="100%">
 </p>
 
-[![Support me on Ko-fi](https://ko-fi.com/img/githubbutton_sm.svg)](https://ko-fi.com/martinvlcek)
+# KenshiMO
 
-C#/.NET 11 reimplementation of [Kenshi](https://lofigames.com/), aiming to run original content,
-mods and saves unchanged. **No game assets are shipped; an installed legal copy is required.**
-Architecture/research: [docs index](docs/README.md). Website: [meitou.martinvlcek.sk](https://meitou.martinvlcek.sk/).
+The game client of [KenshiMO](https://kenshimo.com), a fan-made MMO for Kenshi: one world, shared with other players, that keeps going when you log
+off. The alpha is not open yet; you can sign up on the site, which also has a [guide](https://kenshimo.com/guia).
 
-[![Contributors](assets/branding/contributors.png?v=307e75af)](https://github.com/VlcekM/MeitouClient/graphs/contributors)
+**You need your own copy of [Kenshi](https://lofigames.com/).** No game files are included here or in the installers.
 
-## Modding
+## Built on MeitouClient
 
-MeitouClient should be fully compatible with Forgotten Construction Set Kenshi mods.
+This is a modified version of [MeitouClient](https://github.com/VlcekM/MeitouClient), a reimplementation of Kenshi's engine in C# by VlcekM and its
+[contributors](https://github.com/VlcekM/MeitouClient/graphs/contributors). Nearly everything here is their work. If you want to play Kenshi on your
+own, with friends or with mods, go there.
 
-We also have a C# modding API, do check out our [Wiki](https://github.com/VlcekM/MeitouClient/wiki/Writing-code-mods) for documentation!
+KenshiMO starts from v0.57.0 (commit `9614fd64c`) and has been changed since 2026-12-29:
 
-## Download and requirements
+- The title is a map, and its main button enters KenshiMO's server. Single player is still there.
+- Own loading screens, guide, connection meter, installer and updates.
+- What our server's rules need from the engine: who may attack whom, building only on your own land, a contracts tab.
+- Players join through the Steam network, so nobody sees anyone else's IP address.
+- Meitou's feedback button is gone: please don't send them reports about KenshiMO.
 
-The easiest way to get the game is the [Meitou Launcher](https://github.com/VlcekM/MeitouClient/releases/latest): it installs and
-updates the game and manages mods. Download the newest one for
-
-[Windows](https://github.com/VlcekM/MeitouClient/releases/latest/download/MeitouLauncher-win-x64-Setup.exe) (Setup.exe),
-
-[Linux](https://github.com/VlcekM/MeitouClient/releases/latest/download/MeitouLauncher-linux-x64.AppImage) (AppImage),
-
-[macOS Apple silicon](https://github.com/VlcekM/MeitouClient/releases/latest/download/MeitouLauncher-osx-arm64-Setup.pkg) or
-
-[macOS Intel](https://github.com/VlcekM/MeitouClient/releases/latest/download/MeitouLauncher-osx-x64-Setup.pkg) (unsigned, Gatekeeper warns).
-
-For macOS 13 Ventura, use the .NET 10 legacy launcher:
-[Intel](https://github.com/VlcekM/MeitouClient/releases/latest/download/MeitouLauncherLegacy-osx-x64-legacy-Setup.pkg) or
-[Apple silicon](https://github.com/VlcekM/MeitouClient/releases/latest/download/MeitouLauncherLegacy-osx-arm64-legacy-Setup.pkg).
-It installs the matching legacy game builds; standard builds use .NET 11 and require macOS 14 or later.
-
-By hand: [releases](https://github.com/VlcekM/MeitouClient/releases) for Windows, Linux and macOS, unzip and run
-
-Steam installs, and GOG installs made by GOG Galaxy, Heroic, Lutris or Bottles, are located automatically; otherwise select the Kenshi folder when prompted,
-set KENSHI_PATH, or create git-ignored meitou.local.json in the repo/working/executable directory (on Linux and macOS also `~/.config/meitou/config.json`, the place the prompt saves to when the executable's folder is read-only):
-
-```json
-{ "kenshiPath": "<your Kenshi install directory>" }
-```
-
-RX 9000 Vulkan frame generation, included in Windows releases: [FSR 4](docs/render-post.md#fsr-4-frame-generation).
+`git diff 9614fd64c` shows every change. The rest of the documentation is Meitou's: [docs](docs/README.md).
 
 ## Build and run
 
-Building requires the [.NET 11 SDK](https://dotnet.microsoft.com/download).
+It needs the .NET SDK in [global.json](global.json) and an installed copy of Kenshi.
 
-```text
-dotnet build -c Release
-dotnet test -c Release --filter "Category!=Slow&Category!=Bench"
-dotnet run -c Release --project src/Meitou.Game
+```sh
+dotnet build -c Release src/Meitou.Game
+dotnet test tests/Meitou.Tests -c Release --filter 'Category!=Slow&Category!=Bench'
 ```
 
-Run the full suite before committing. Slow tests require assets/GPU/long runs; Bench tests assert
-timing and need a quiet machine. Game/viewer share the rendering and data libraries. Use
---help / viewer --world --help for options. Tab opens settings, F10 lists current keys, F11/F12
-show statistics/profiler. Game F5 saves/F9 loads; F2..F4 select1/2/5 speed, Space pauses,
-F6 cinematic camera, F7 hides UI. [Viewer guide](docs/viewer.md), [simulation](docs/simulation.md),
-[UI compatibility](docs/faithful-ui-parity.md).
+The game is then `MeitouClient` in `src/Meitou.Game/bin/Release/net11.0`. It looks for Kenshi by itself; `KENSHI_PATH` tells it where to look.
+A build of your own enters a server on this machine: the address is in [kenshimo.json](assets/kenshimo/kenshimo.json).
 
-## Releases and license
+## Bugs and security
 
-GPL-3.0-or-later, with [license exception](LICENSE-EXCEPTION.md). Readers and game logic use
-interoperability facts; proprietary SDKs/original content/decompiled code are not distributed.
-Contribution rules: [AGENTS.md](AGENTS.md); current choices: [DECISIONS.md](DECISIONS.md).
+Write in the forum at [kenshimo.com](https://kenshimo.com). For a cheat or a security hole, please write to contacto@kenshimo.com instead of
+telling everyone.
+
+## License
+
+GPL-3.0-or-later ([LICENSE](LICENSE)), with Meitou's additional permission for NVIDIA DLSS ([LICENSE-EXCEPTION.md](LICENSE-EXCEPTION.md)).
+Third parties: [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+
+KenshiMO is a fan project, not affiliated with Lo-Fi Games or with MeitouClient. Kenshi belongs to Lo-Fi Games.

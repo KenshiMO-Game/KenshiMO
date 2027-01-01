@@ -4,13 +4,13 @@ using Meitou.Game.Settings;
 namespace Meitou.Game.Kenshimo;
 
 /// <summary>
-/// The settings rows left out while the game plays on the home server: those that do nothing there, and for a player who is not its admin the ones
-/// the server decides, which would only show greyed (<see cref="HostRuledRows"/>). A game of the player's own has them all.
+/// The settings rows left out: those of Meitou's feedback service always, and on the home server, for a player who is not its admin, the ones that do
+/// nothing there or that the server decides, which would only show greyed (<see cref="HostRuledRows"/>).
 /// </summary>
 static class HomeRows
 {
     /// <summary>
-    /// The rows about Meitou's own feedback service, which the home server does not use.
+    /// The rows about Meitou's own feedback service, which KenshiMO does not use: its reports would go to people who did not make it.
     /// </summary>
     static readonly HashSet<string> Feedback = ["Feedback button", "Check my feedback for activity"];
 
@@ -47,7 +47,7 @@ static class HomeRows
     /// </summary>
     internal static void Trim(List<SettingsMenu.Entry> rows, PlayerInterface player)
     {
-        if (!player.OnHomeServer) return;
+        if (player.Home is null) return;
 
         int cut = rows.RemoveAll(row => Feedback.Contains(row.Label));
         if (player.HomeGuest) cut += rows.RemoveAll(row => Useless(row, player));

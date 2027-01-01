@@ -1,5 +1,7 @@
 # Feedback and issue labels
 
+KenshiMO (`PlayerInterface.Home`) shows neither the Feedback button nor its settings: the reports go to Meitou's service.
+
 ## Reports service
 
 `services/Meitou.Services` (ASP.NET minimal API, PostgreSQL), image `ghcr.io/vlcekm/meitou-reports` from `services-image.yml`, runs on
