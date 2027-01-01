@@ -256,6 +256,11 @@ public sealed record GameLanguage(string Code, bool IsDefault, string? OverlayFo
     }
 
     /// <summary>
+    /// The language <paramref name="code"/> with Meitou's built-in texts alone, for words shown before an install is found; null: English.
+    /// </summary>
+    public static GameLanguage BuiltIn(string? code) => new(code ?? DefaultCode, code is null or DefaultCode, null, null, null, null);
+
+    /// <summary>
     /// The language of the install's settings.cfg and the Steam client (<see cref="Choose(string, string, string?, string)"/>).
     /// </summary>
     static (string Code, string SteamLanguage) Choose(GameInstall install)

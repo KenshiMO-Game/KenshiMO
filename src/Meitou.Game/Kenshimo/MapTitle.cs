@@ -662,6 +662,8 @@ sealed class MapTitle(PlayerInterface player)
     /// </summary>
     string State() => Home switch
     {
+        { Updates: { Stage: UpdateStage.Downloading } update } => Loc.Tr("Downloading version {1}", update.Version),
+        { Updates: { Stage: UpdateStage.Ready } update } => Loc.Tr("Version {1} is ready", update.Version),
         { State: HomeState.Asking } => Loc.Tr("Looking for the server…"),
         { State: HomeState.Online, Info: { MaxPlayers: <= 0 } info } => Loc.Tr("Online, players: {1}", info.Players),
         { State: HomeState.Online, Info: { } info } => Loc.Tr("Online, {1} of {2} players", info.Players, info.MaxPlayers),
@@ -676,6 +678,8 @@ sealed class MapTitle(PlayerInterface player)
     (string Title, string Note) PlateText()
     {
         if (Home.Joining) return (Loc.Tr("Connecting…"), Loc.Tr("Click to cancel"));
+        if (Home.Updates is { Stage: UpdateStage.Downloading } coming) return (Loc.Tr("Updating KenshiMO"), Loc.Tr("{1}% downloaded", coming.Percent));
+        if (Home.Updates is { Stage: UpdateStage.Ready } here) return (Loc.Tr("Update KenshiMO"), Loc.Tr("Click to restart with version {1}", here.Version));
 
         return Home.State switch
         {

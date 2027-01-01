@@ -67,6 +67,13 @@ static class ModParityPrompt
     /// </summary>
     static void Show(PlayerInterface player, ModParityRefusal refusal)
     {
+        // KenshiMO's server: its game is the same for everyone, so another version is the game's to update, not the player's mods.
+        if (player.Home is { } home && refusal.Differences.Any(d => d.Kind == ModDifferenceKind.Engine))
+        {
+            home.TurnedAwayForVersion();
+            return;
+        }
+
         bool core = refusal.Differences.Any(d => d.IsCore);
         string title = ModParityText.Title;
 

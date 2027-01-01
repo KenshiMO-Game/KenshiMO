@@ -16,7 +16,7 @@ static class JoinRelaunch
     /// </summary>
     public static bool Start(JoinTarget target)
     {
-        if (Environment.ProcessPath is not { } executable) return false;
+        if (Kenshimo.HomeInstall.Program is not { } executable) return false;
 
         var start = new ProcessStartInfo(executable) { UseShellExecute = false };
         start.Environment.Remove(ServerHubHost.HostTokenVariable);

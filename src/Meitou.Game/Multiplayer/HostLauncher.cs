@@ -154,9 +154,9 @@ sealed class HostLauncher
     const string ServerLogName = "server.log";
 
     /// <summary>
-    /// The server's log: next to the executable, like log.txt.
+    /// The server's log, beside log.txt.
     /// </summary>
-    static string ServerLogPath => Path.Combine(AppContext.BaseDirectory, ServerLogName);
+    static string ServerLogPath => Path.Combine(Kenshimo.HomeInstall.LogFolder, ServerLogName);
 
     /// <summary>
     /// The server process.

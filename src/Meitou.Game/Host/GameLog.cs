@@ -119,14 +119,14 @@ sealed class GameLog : TextWriter
 
     /// <summary>
     /// The log of this run, or null when it cannot be opened (another game has it, or the folder is read-only): log.txt, or another log
-    /// (<paramref name="name"/>, a path relative to the executable's folder, its folder made when missing: log_actions.txt) kept the same way.
+    /// (<paramref name="name"/>, a path relative to <see cref="Kenshimo.HomeInstall.LogFolder"/>, its folder made when missing: log_actions.txt) kept the same way.
     /// When <paramref name="header"/> is false (reopening the same run's log after a failed relaunch), it appends without writing a new run header.
     /// </summary>
     public static GameLog? Open(string name = "log.txt", bool header = true)
     {
         try
         {
-            string path = Path.Combine(AppContext.BaseDirectory, name);
+            string path = Path.Combine(Kenshimo.HomeInstall.LogFolder, name);
             Directory.CreateDirectory(Path.GetDirectoryName(path)!);
             var file = new FileStream(path, FileMode.OpenOrCreate, FileAccess.ReadWrite, FileShare.Read);
             DateTime? previousStart = null;

@@ -1218,6 +1218,36 @@ msgstr "プレイヤー1人 - {1}"
 msgid "{1} players - {2}"
 msgstr "プレイヤー{1}人 - {2}"
 
+msgid "Updating KenshiMO"
+msgstr "KenshiMOを更新中"
+
+msgid "{1}% downloaded"
+msgstr "{1}% ダウンロード済み"
+
+msgid "Update KenshiMO"
+msgstr "KenshiMOを更新"
+
+msgid "Click to restart with version {1}"
+msgstr "クリックするとバージョン{1}で再起動します"
+
+msgid "Downloading version {1}"
+msgstr "バージョン{1}をダウンロード中"
+
+msgid "Version {1} is ready"
+msgstr "バージョン{1}の準備ができました"
+
+msgid "KenshiMO needs Kenshi, and it is not where Steam keeps it. Choose Kenshi's folder: the one with kenshi_x64.exe."
+msgstr "KenshiMOにはKenshiが必要ですが、Steamの保存先に見つかりません。kenshi_x64.exeのあるKenshiのフォルダーを選んでください。"
+
+msgid "That is not Kenshi's folder. Choose the one with kenshi_x64.exe."
+msgstr "これはKenshiのフォルダーではありません。kenshi_x64.exeのあるフォルダーを選んでください。"
+
+msgid "The server runs another version of KenshiMO. Yours updates by itself: wait a moment on the title screen."
+msgstr "サーバーのKenshiMOは別のバージョンです。お使いのものは自動で更新されます。タイトル画面で少しお待ちください。"
+
+msgid "The server runs another version of KenshiMO. Download the new one to play."
+msgstr "サーバーのKenshiMOは別のバージョンです。プレイするには新しいものをダウンロードしてください。"
+
 msgid "Connection meter"
 msgstr "接続メーター"
 

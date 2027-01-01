@@ -99,6 +99,11 @@ sealed class HomeFile
     public string? Server { get; init; }
 
     /// <summary>
+    /// The folder of the site with the installers and their new versions (<see cref="HomeUpdates"/>); empty for none.
+    /// </summary>
+    public string? Updates { get; init; }
+
+    /// <summary>
     /// The map's towns.
     /// </summary>
     public HomeTown[]? Towns { get; init; }
@@ -139,6 +144,7 @@ sealed class HomeFile
         return new()
         {
             Server = own?.Server ?? shipped?.Server ?? "127.0.0.1",
+            Updates = own?.Updates ?? shipped?.Updates,
             Towns = own?.Towns ?? shipped?.Towns ?? [],
             Roads = own?.Roads ?? shipped?.Roads ?? [],
             Tips = own?.Tips ?? shipped?.Tips ?? [],

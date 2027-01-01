@@ -1208,6 +1208,36 @@ msgstr "1 гравець - {1}"
 msgid "{1} players - {2}"
 msgstr "Гравців: {1} - {2}"
 
+msgid "Updating KenshiMO"
+msgstr "Оновлення KenshiMO"
+
+msgid "{1}% downloaded"
+msgstr "Завантажено {1}%"
+
+msgid "Update KenshiMO"
+msgstr "Оновити KenshiMO"
+
+msgid "Click to restart with version {1}"
+msgstr "Натисніть, щоб перезапустити з версією {1}"
+
+msgid "Downloading version {1}"
+msgstr "Завантаження версії {1}"
+
+msgid "Version {1} is ready"
+msgstr "Версія {1} готова"
+
+msgid "KenshiMO needs Kenshi, and it is not where Steam keeps it. Choose Kenshi's folder: the one with kenshi_x64.exe."
+msgstr "KenshiMO потребує Kenshi, але гри немає там, де її зберігає Steam. Виберіть теку Kenshi: ту, де лежить kenshi_x64.exe."
+
+msgid "That is not Kenshi's folder. Choose the one with kenshi_x64.exe."
+msgstr "Це не тека Kenshi. Виберіть ту, де лежить kenshi_x64.exe."
+
+msgid "The server runs another version of KenshiMO. Yours updates by itself: wait a moment on the title screen."
+msgstr "На сервері інша версія KenshiMO. Ваша оновиться сама: зачекайте трохи на головному екрані."
+
+msgid "The server runs another version of KenshiMO. Download the new one to play."
+msgstr "На сервері інша версія KenshiMO. Завантажте нову, щоб грати."
+
 msgid "Connection meter"
 msgstr "Індикатор з’єднання"
 

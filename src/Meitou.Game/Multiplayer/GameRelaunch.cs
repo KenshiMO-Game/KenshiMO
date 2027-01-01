@@ -224,7 +224,7 @@ static class GameRelaunch
     /// </summary>
     static (string? File, string[] Prefix) Executable()
     {
-        string? path = Environment.ProcessPath;
+        string? path = Kenshimo.HomeInstall.Program;
         if (path is null) return (null, []);
 
         bool viaDotnet = Path.GetFileNameWithoutExtension(path).Equals("dotnet", StringComparison.OrdinalIgnoreCase);

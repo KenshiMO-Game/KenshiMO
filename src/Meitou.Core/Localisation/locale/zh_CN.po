@@ -1945,6 +1945,36 @@ msgstr "1名玩家 - {1}"
 msgid "{1} players - {2}"
 msgstr "{1}名玩家 - {2}"
 
+msgid "Updating KenshiMO"
+msgstr "正在更新 KenshiMO"
+
+msgid "{1}% downloaded"
+msgstr "已下载 {1}%"
+
+msgid "Update KenshiMO"
+msgstr "更新 KenshiMO"
+
+msgid "Click to restart with version {1}"
+msgstr "点击以版本 {1} 重新启动"
+
+msgid "Downloading version {1}"
+msgstr "正在下载版本 {1}"
+
+msgid "Version {1} is ready"
+msgstr "版本 {1} 已就绪"
+
+msgid "KenshiMO needs Kenshi, and it is not where Steam keeps it. Choose Kenshi's folder: the one with kenshi_x64.exe."
+msgstr "KenshiMO 需要 Kenshi，但在 Steam 的存放位置没有找到。请选择 Kenshi 的文件夹：包含 kenshi_x64.exe 的那个。"
+
+msgid "That is not Kenshi's folder. Choose the one with kenshi_x64.exe."
+msgstr "这不是 Kenshi 的文件夹。请选择包含 kenshi_x64.exe 的文件夹。"
+
+msgid "The server runs another version of KenshiMO. Yours updates by itself: wait a moment on the title screen."
+msgstr "服务器运行的是另一个版本的 KenshiMO。你的版本会自动更新：请在标题画面稍候。"
+
+msgid "The server runs another version of KenshiMO. Download the new one to play."
+msgstr "服务器运行的是另一个版本的 KenshiMO。请下载新版本再进行游戏。"
+
 msgid "Connection meter"
 msgstr "连接指示器"
 

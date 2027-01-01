@@ -27,6 +27,8 @@
 
   <ItemGroup>
     <PackageReference Include="DiscordRichPresence" Version="1.6.1.70" />
+    <!-- KenshiMO's installers and updates (Kenshimo/HomeInstall.cs), in the launcher's version. -->
+    <PackageReference Include="Velopack" Version="1.2.161" />
     <PackageReference Include="SharpGLTF.Core" Version="1.0.7" />
     <PackageReference Include="Microsoft.Data.Sqlite" Version="11.0.0" />
     <PackageReference Include="Silk.NET.Input" Version="2.23.0" />

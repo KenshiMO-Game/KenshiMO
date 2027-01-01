@@ -94,6 +94,11 @@ sealed class HomeServer(PlayerInterface player, HomeFile file)
     internal HomeFile File => file;
 
     /// <summary>
+    /// The game's new versions.
+    /// </summary>
+    internal HomeUpdates Updates { get; } = new(file.Updates);
+
+    /// <summary>
     /// What the server said of itself last; null while it does not answer.
     /// </summary>
     internal ServerInfo? Info { get; private set; }
@@ -145,6 +150,7 @@ sealed class HomeServer(PlayerInterface player, HomeFile file)
         }
 
         _remembered = false;
+        Updates.Poll();
         TakeAnswer();
         TakeJoinResult();
     }
@@ -163,7 +169,9 @@ sealed class HomeServer(PlayerInterface player, HomeFile file)
         if (!question.Answer.IsCompleted) return;
 
         Info = question.Answer.Result;
+        var before = State;
         State = StateOf(Info);
+        if (State == HomeState.OtherVersion && before != State) Updates.AskAgain();
         if (Stopwatch.GetElapsedTime(question.At) >= (HomeDoor.Is(file.Server) ? AskPageEvery : AskEvery)) _question = null;
     }
 
@@ -232,13 +240,19 @@ sealed class HomeServer(PlayerInterface player, HomeFile file)
     #region Join
 
     /// <summary>
-    /// The title's main button: enters the server, or gives up a join under way.
+    /// The title's main button: enters the server, gives up a join under way, or opens the new version once it is here.
     /// </summary>
     internal void Enter()
     {
         if (Joining)
         {
             player.MultiplayerDialog.Joins?.Cancel();
+            return;
+        }
+
+        if (Updates.Stage != UpdateStage.None)
+        {
+            Update();
             return;
         }
 
@@ -250,6 +264,28 @@ sealed class HomeServer(PlayerInterface player, HomeFile file)
 
         var dialog = player.MultiplayerDialog;
         dialog.WithUsername(() => dialog.Joins?.Start(request, dialog.PlayerId));
+    }
+
+    /// <summary>
+    /// Closes the game for its new version, which then opens; nothing while that is still on its way.
+    /// </summary>
+    void Update()
+    {
+        if (Updates.Stage != UpdateStage.Ready) return;
+
+        Updates.ApplyOnExit();
+        player.RaiseScreenAction(new("menu", "ExitGameButton", "exit"));
+    }
+
+    /// <summary>
+    /// The server turned the game away for its version: says so, and looks for the new one.
+    /// </summary>
+    internal void TurnedAwayForVersion()
+    {
+        Updates.AskAgain();
+        player.PlainMessageBox("KenshiMO", HomeInstall.Installed
+            ? Loc.Tr("The server runs another version of KenshiMO. Yours updates by itself: wait a moment on the title screen.")
+            : Loc.Tr("The server runs another version of KenshiMO. Download the new one to play."));
     }
 
     /// <summary>

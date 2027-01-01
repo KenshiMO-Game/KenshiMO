@@ -1218,6 +1218,36 @@ msgstr "플레이어 1명 - {1}"
 msgid "{1} players - {2}"
 msgstr "플레이어 {1}명 - {2}"
 
+msgid "Updating KenshiMO"
+msgstr "KenshiMO 업데이트 중"
+
+msgid "{1}% downloaded"
+msgstr "{1}% 다운로드됨"
+
+msgid "Update KenshiMO"
+msgstr "KenshiMO 업데이트"
+
+msgid "Click to restart with version {1}"
+msgstr "클릭하면 {1} 버전으로 다시 시작합니다"
+
+msgid "Downloading version {1}"
+msgstr "{1} 버전 다운로드 중"
+
+msgid "Version {1} is ready"
+msgstr "{1} 버전이 준비되었습니다"
+
+msgid "KenshiMO needs Kenshi, and it is not where Steam keeps it. Choose Kenshi's folder: the one with kenshi_x64.exe."
+msgstr "KenshiMO에는 Kenshi가 필요하지만 Steam이 보관하는 위치에 없습니다. kenshi_x64.exe가 있는 Kenshi 폴더를 선택하세요."
+
+msgid "That is not Kenshi's folder. Choose the one with kenshi_x64.exe."
+msgstr "Kenshi 폴더가 아닙니다. kenshi_x64.exe가 있는 폴더를 선택하세요."
+
+msgid "The server runs another version of KenshiMO. Yours updates by itself: wait a moment on the title screen."
+msgstr "서버의 KenshiMO 버전이 다릅니다. 사용 중인 버전은 자동으로 업데이트됩니다. 타이틀 화면에서 잠시 기다려 주세요."
+
+msgid "The server runs another version of KenshiMO. Download the new one to play."
+msgstr "서버의 KenshiMO 버전이 다릅니다. 플레이하려면 새 버전을 다운로드하세요."
+
 msgid "Connection meter"
 msgstr "연결 상태 표시"
 

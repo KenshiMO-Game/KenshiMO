@@ -270,6 +270,7 @@ public sealed class GameInstall
         foreach (var start in new[] { Directory.GetCurrentDirectory(), AppContext.BaseDirectory })
             for (var dir = new DirectoryInfo(start); dir is not null; dir = dir.Parent)
                 yield return ReadLocalConfig(Path.Combine(dir.FullName, LocalConfigFile));
+        yield return ReadLocalConfig(DataFolder.Folder(LocalConfigFile));
         if (GameInstallSources.UserConfigFile(Environment.GetEnvironmentVariable) is { } userConfig)
             yield return ReadLocalConfig(userConfig);
         // The folder this executable sits in, or the one above it (a build dropped into the game's folder).

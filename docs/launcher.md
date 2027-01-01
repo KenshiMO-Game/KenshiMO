@@ -707,3 +707,17 @@ folder, never in the installed versions or Kenshi's save folder:
 - **Verified** (2026-11-23, `BenchmarkSave` run from a scratch program on the published zip, Linux): unpacking, a re-unpack over a changed
   folder and two run copies all give the save hash `ceb2fb18…`. The zip holds the save as its single top folder and stores its folders
   without write permission (`dr-xr-xr-x`), so the launcher adds the owner's after unpacking.
+
+## KenshiMO's own installers
+
+KenshiMO does not use the launcher: its game is installed and updated by Velopack directly (`Kenshimo/HomeInstall`, `HomeUpdates`), a Setup on Windows and an AppImage
+on Linux. Both are made by the server repository's `ops/instaladores.py`, which writes the site's addresses in `kenshimo.json`: `server`, and `updates`, the folder with
+`releases.<channel>.json` and the packages.
+
+- The package id is `KenshiMOClient`, never `KenshiMO`: Velopack installs in `%LocalAppData%\<id>` and removes that whole folder, and `%LocalAppData%\KenshiMO` is the
+  data folder.
+- The title asks `updates` at start, every ten minutes and when the server turns out to run another version; it downloads on its own, and the main button then restarts the
+  game in the new one. The site's version is the one installed, older or newer: the server takes only its own.
+- An installed game (`sq.version` beside the executable) writes its logs in the data folder. Kenshi's folder, when the player chooses it (`KenshiFolder`), is kept in the
+  data folder's `meitou.local.json`.
+- An AppImage is started again, and named in the applications menu, by its own file (`$APPIMAGE`): its mount is gone once it closes.

@@ -359,10 +359,10 @@ sealed class FeedbackCapture(GameHost host)
     }
 
     /// <summary>
-    /// The logs every report sends, those that exist beside the executable: log.txt, then the action and dialogue logs.
+    /// The logs every report sends, those that exist: log.txt, then the action and dialogue logs.
     /// </summary>
     static List<string> Logs() =>
         [.. new[] { "log.txt", "log_actions.txt", "log_dialogue.txt" }
-            .Select(n => Path.Combine(AppContext.BaseDirectory, n))
+            .Select(n => Path.Combine(Kenshimo.HomeInstall.LogFolder, n))
             .Where(File.Exists)];
 }

@@ -4,6 +4,7 @@ using Meitou.Data.Ogre;
 using Meitou.Game.DevTools;
 using Meitou.Game.DevTools.Benchmark;
 using Meitou.Game.Host.Steamworks;
+using Meitou.Game.Kenshimo;
 using Meitou.Game.Rendering.Frame;
 using Meitou.Game.Rendering.Terrain;
 using Meitou.Game.Scenarios;
@@ -45,6 +46,8 @@ static class Program
     /// </summary>
     static int Main(string[] args)
     {
+        HomeInstall.RunHooks(args);   // may end the process: the installer only wanted to tell it something
+
         // The mod sync's child (Meitou.Steam.WorkshopSubscribeProcess): only subscribes to Workshop items, no log, window or game files.
         if (args is [WorkshopSubscribeProcess.Argument, _, _, ..]) return WorkshopSubscribeProcess.RunChild(args[1..]);
 
@@ -95,7 +98,7 @@ static class Program
         if (CheckScreenshotOptions(game, world) is { } screenshotExit) return screenshotExit;
         if (CheckNoGpuOptions(game, world) is { } noGpuExit) return noGpuExit;
         if (StartBenchmark(game, world) is { } benchmarkExit) return benchmarkExit;
-        var install = LocateInstall();
+        var install = LocateInstall(ask: !game.Server && !world.Headless && !world.HiddenWindow && !world.NoGpu && game.Bots == 0);
         if (install is null) return 1;
         if (game.Continue && ContinueSave(game, install) is { } continueExit) return continueExit;
         if (UseModsCfg(game) is { } modsExit) return modsExit;
@@ -262,12 +265,14 @@ static class Program
     }
 
     /// <summary>
-    /// The Kenshi install, asked for at a prompt when it isn't configured; null (with the message printed) when there is none.
+    /// The Kenshi install, asked for when it isn't found: in the system's windows for a game that shows its own (<paramref name="ask"/>), else at a
+    /// prompt; null (with the message printed) when there is none.
     /// </summary>
-    static GameInstall? LocateInstall()
+    static GameInstall? LocateInstall(bool ask)
     {
-        var install = GameInstall.Locate();
-        if (install is null)
+        bool windows = ask && KenshiFolder.CanAsk;
+        var install = GameInstall.Locate() ?? (windows ? KenshiFolder.Ask() : null);
+        if (install is null && !windows)
             using (GameConsole.ForPrompt()) install = GameInstall.LocateOrAsk();
         if (install is null)
             Console.Error.WriteLine($"Kenshi install not found: set {GameInstall.EnvironmentVariable} or create {GameInstall.LocalConfigFile}.");

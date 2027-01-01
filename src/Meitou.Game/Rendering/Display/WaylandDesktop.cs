@@ -1,5 +1,6 @@
 using System.Reflection;
 using Meitou.Desktop;
+using Meitou.Game.Kenshimo;
 using Silk.NET.GLFW;
 using Silk.NET.Windowing;
 
@@ -19,6 +20,11 @@ static class WaylandDesktop
     /// The executable's name in a package (ops/empaqueta.py): that one shows in the applications menu, a development build only gets its icon.
     /// </summary>
     const string PackagedName = "KenshiMO";
+
+    /// <summary>
+    /// Whether this is a package: its folder's executable, or an installed AppImage, whatever its file is called.
+    /// </summary>
+    static bool Packaged => HomeInstall.AppImage is not null || Path.GetFileName(Environment.ProcessPath) == PackagedName;
 
     /// <summary>
     /// GLFW_WAYLAND_APP_ID, introduced in GLFW 3.4 and absent from Silk.NET's window hint enum.
@@ -50,7 +56,7 @@ static class WaylandDesktop
             if (hasAppIdHint) glfw.WindowHintString(WaylandAppIdHint, "");
         }
 
-        if (hasAppIdHint && window.Native?.Wayland is not null) Register();
+        if (Packaged || hasAppIdHint && window.Native?.Wayland is not null) Register();
     }
 
     /// <summary>
@@ -58,15 +64,14 @@ static class WaylandDesktop
     /// </summary>
     static void Register()
     {
-        string? executable = Environment.ProcessPath;
+        string? executable = HomeInstall.Program;
         if (executable is null) return;
 
         string? applications = XdgDesktopEntry.ApplicationsDirectory();
         if (applications is null) return;
 
         string entry = Path.Combine(applications, AppId + ".desktop");
-        bool packaged = Path.GetFileName(executable) == PackagedName;
-        if (!packaged && File.Exists(entry)) return;
+        if (!Packaged && File.Exists(entry)) return;
 
         try
         {
@@ -80,7 +85,7 @@ static class WaylandDesktop
                 command += " " + XdgDesktopEntry.QuoteArgument(typeof(WaylandDesktop).Assembly.Location);
 
             string iconValue = XdgDesktopEntry.EscapeValue(icon);
-            string shown = packaged ? "Categories=Game;\n" : "NoDisplay=true\n";
+            string shown = Packaged ? $"Categories=Game;\nTryExec={XdgDesktopEntry.EscapeValue(executable)}\n" : "NoDisplay=true\n";
             XdgDesktopEntry.WriteEntry(entry, $"[Desktop Entry]\nType=Application\nName=KenshiMO\n{shown}Exec={command}\nIcon={iconValue}\n");
         }
         catch (Exception e) when (e is IOException or UnauthorizedAccessException)

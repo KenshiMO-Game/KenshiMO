@@ -2951,7 +2951,7 @@ sealed class GameLoop(GameHost host)
     void DumpVram(FrameProfiler? profiler)
     {
         if (profiler is null) return;
-        string path = Path.Combine(AppContext.BaseDirectory, $"vram-{DateTime.Now:yyyyMMdd-HHmmss}.txt");
+        string path = Path.Combine(Kenshimo.HomeInstall.LogFolder, $"vram-{DateTime.Now:yyyyMMdd-HHmmss}.txt");
         void Caches(TextWriter w)
         {
             if (host.Gpu.Guard is { } guard)
